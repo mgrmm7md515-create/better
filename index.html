@@ -67,33 +67,36 @@
       z-index: 1;
     }
 
-    /* كل عنصر مقصوص كطبقة تفاعلية مستقلة */
+ /* كل طبقة تأخذ نفس أبعاد اللوحة الأصلية تماماً فتركب بمكانها بالمليمتر */
     .layer-item {
       position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       cursor: pointer;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
       transform-origin: center center;
       will-change: transform, filter;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      pointer-events: none;
     }
 
     .layer-item img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      pointer-events: none;
+      pointer-events: auto;
     }
 
     .layer-item:hover {
-      filter: drop-shadow(0 18px 28px rgba(122, 35, 53, 0.42)) brightness(1.05);
+      filter: drop-shadow(0 16px 26px rgba(122, 35, 53, 0.38)) brightness(1.04);
       z-index: 25 !important;
+      transform: scale(1.03);
     }
 
-    /* تلميح لطيف يظهر فقط عند الوقوف على القطعة */
     .layer-tip {
       position: absolute;
-      bottom: 10px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(6px) scale(0.92);
       background: rgba(24, 19, 38, 0.86);
@@ -114,75 +117,12 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    /* مواقع وحركات كل قطعة حقيقية */
-    .layer-night-right {
-      top: 0;
-      right: 0;
-      width: 24%;
-      z-index: 3;
-      transform: translate3d(var(--p1-x, 0px), var(--p1-y, 0px), 0);
-    }
-    .layer-night-right:hover {
-      transform: translate3d(calc(var(--p1-x, 0px) - 6px), calc(var(--p1-y, 0px) + 6px), 0) scale(1.06);
-    }
-
-    .layer-night-left {
-      bottom: 0;
-      left: 0;
-      width: 28%;
-      z-index: 3;
-      transform: translate3d(calc(var(--p1-x, 0px) * -1), calc(var(--p1-y, 0px) * -1), 0);
-    }
-    .layer-night-left:hover {
-      transform: translate3d(calc(var(--p1-x, 0px) * -1 + 6px), calc(var(--p1-y, 0px) * -1 - 6px), 0) scale(1.06);
-    }
-
-    .layer-title {
-      top: 17%;
-      left: 16%;
-      width: 68%;
-      z-index: 6;
-      transform: translate3d(var(--p2-x, 0px), var(--p2-y, 0px), 0);
-    }
-    .layer-title:hover {
-      transform: translate3d(var(--p2-x, 0px), calc(var(--p2-y, 0px) - 10px), 0) scale(1.05) rotate(-1.2deg);
-    }
-
-    .layer-date {
-      top: 36%;
-      left: 14%;
-      width: 27%;
-      z-index: 8;
-      transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0);
-    }
-    .layer-date:hover {
-      transform: translate3d(var(--p3-x, 0px), calc(var(--p3-y, 0px) - 8px), 0) scale(1.1) rotate(3deg);
-    }
-
-    .layer-flower {
-      top: -1%;
-      right: -1%;
-      width: 42%;
-      z-index: 9;
-      transform-origin: top right;
-      transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0);
-    }
-    .layer-flower:hover {
-      transform: translate3d(calc(var(--p3-x, 0px) - 8px), calc(var(--p3-y, 0px) + 6px), 0) scale(1.08) rotate(-5deg);
-    }
-
-    .layer-couple {
-      bottom: -1%;
-      right: 0;
-      width: 62%;
-      z-index: 10;
-      transform-origin: bottom center;
-      transform: translate3d(calc(var(--p2-x, 0px) * -0.8), calc(var(--p2-y, 0px) * -0.8), 0);
-    }
-    .layer-couple:hover {
-      transform: translate3d(calc(var(--p2-x, 0px) * -0.8), calc(var(--p2-y, 0px) * -0.8 - 10px), 0) scale(1.04);
-    }
-
+    .layer-night-right { z-index: 3; transform: translate3d(var(--p1-x, 0px), var(--p1-y, 0px), 0); }
+    .layer-night-left { z-index: 3; transform: translate3d(calc(var(--p1-x, 0px) * -1), calc(var(--p1-y, 0px) * -1), 0); }
+    .layer-title { z-index: 6; transform: translate3d(var(--p2-x, 0px), var(--p2-y, 0px), 0); }
+    .layer-date { z-index: 8; transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0); }
+    .layer-flower { z-index: 9; transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0); }
+    .layer-couple { z-index: 10; transform: translate3d(calc(var(--p2-x, 0px) * -0.8), calc(var(--p2-y, 0px) * -0.8), 0); }
     /* أثر اللمس */
     .touch-trail { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
     .trail-particle {
