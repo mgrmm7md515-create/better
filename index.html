@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ديسمبر وأنتِ — d &amp; m</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-cream: #fbf4ee;
+      --paper-aged: #efe0d3;
+      --ink-burgundy: #7a2335;
+      --ink-dark: #3f1721;
+      --ink-muted: #7c525d;
+      --night-deep: #181326;
+      --night-mid: #2c2142;
+      --gold-star: #f7e3b5;
+      --border-paper: rgba(122, 35, 53, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background-color: #160e14;
+      color: var(--ink-dark);
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .font-poem { font-family: 'Aref Ruqaa', 'Amiri', serif; }
+    .font-letter { font-family: 'Amiri', serif; }
+
+    /* مسرح الكولاج متعدد الطبقات */
+    .collage-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.68);
+      background-color: #ecd9da;
+      transform-style: preserve-3d;
+    }
+
+    /* الطبقة الخلفية */
+    .layer-bg {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      object-fit: cover;
+      pointer-events: none;
+      transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0) scale(1.03);
+      transition: transform 0.25s ease-out;
+      z-index: 1;
+    }
+
+    /* كل عنصر مقصوص كطبقة تفاعلية مستقلة */
+    .layer-item {
+      position: absolute;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      transform-origin: center center;
+      will-change: transform, filter;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .layer-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .layer-item:hover {
+      filter: drop-shadow(0 18px 28px rgba(122, 35, 53, 0.42)) brightness(1.05);
+      z-index: 25 !important;
+    }
+
+    /* تلميح لطيف يظهر فقط عند الوقوف على القطعة */
+    .layer-tip {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px) scale(0.92);
+      background: rgba(24, 19, 38, 0.86);
+      color: var(--gold-star);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      border: 1px solid rgba(247, 227, 181, 0.32);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .layer-item:hover .layer-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* مواقع وحركات كل قطعة حقيقية */
+    .layer-night-right {
+      top: 0;
+      right: 0;
+      width: 24%;
+      z-index: 3;
+      transform: translate3d(var(--p1-x, 0px), var(--p1-y, 0px), 0);
+    }
+    .layer-night-right:hover {
+      transform: translate3d(calc(var(--p1-x, 0px) - 6px), calc(var(--p1-y, 0px) + 6px), 0) scale(1.06);
+    }
+
+    .layer-night-left {
+      bottom: 0;
+      left: 0;
+      width: 28%;
+      z-index: 3;
+      transform: translate3d(calc(var(--p1-x, 0px) * -1), calc(var(--p1-y, 0px) * -1), 0);
+    }
+    .layer-night-left:hover {
+      transform: translate3d(calc(var(--p1-x, 0px) * -1 + 6px), calc(var(--p1-y, 0px) * -1 - 6px), 0) scale(1.06);
+    }
+
+    .layer-title {
+      top: 17%;
+      left: 16%;
+      width: 68%;
+      z-index: 6;
+      transform: translate3d(var(--p2-x, 0px), var(--p2-y, 0px), 0);
+    }
+    .layer-title:hover {
+      transform: translate3d(var(--p2-x, 0px), calc(var(--p2-y, 0px) - 10px), 0) scale(1.05) rotate(-1.2deg);
+    }
+
+    .layer-date {
+      top: 36%;
+      left: 14%;
+      width: 27%;
+      z-index: 8;
+      transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0);
+    }
+    .layer-date:hover {
+      transform: translate3d(var(--p3-x, 0px), calc(var(--p3-y, 0px) - 8px), 0) scale(1.1) rotate(3deg);
+    }
+
+    .layer-flower {
+      top: -1%;
+      right: -1%;
+      width: 42%;
+      z-index: 9;
+      transform-origin: top right;
+      transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0);
+    }
+    .layer-flower:hover {
+      transform: translate3d(calc(var(--p3-x, 0px) - 8px), calc(var(--p3-y, 0px) + 6px), 0) scale(1.08) rotate(-5deg);
+    }
+
+    .layer-couple {
+      bottom: -1%;
+      right: 0;
+      width: 62%;
+      z-index: 10;
+      transform-origin: bottom center;
+      transform: translate3d(calc(var(--p2-x, 0px) * -0.8), calc(var(--p2-y, 0px) * -0.8), 0);
+    }
+    .layer-couple:hover {
+      transform: translate3d(calc(var(--p2-x, 0px) * -0.8), calc(var(--p2-y, 0px) * -0.8 - 10px), 0) scale(1.04);
+    }
+
+    /* أثر اللمس */
+    .touch-trail { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+    .trail-particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, #fff 0%, #f4b7c9 65%, transparent 100%);
+      animation: trailFade 0.8s ease-out forwards;
+    }
+    @keyframes trailFade {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+      100% { transform: translate(-50%, -65px) scale(0.15); opacity: 0; }
+    }
+
+    /* النوافذ المنبثقة عند الضغط على أي جزء */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(18, 12, 22, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal-overlay.open { display: flex; animation: modalIn 0.3s ease; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-paper {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(170deg, var(--paper-cream), var(--paper-aged));
+      border: 1px solid var(--border-paper);
+      border-radius: 22px;
+      padding: 32px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-night {
+      background: radial-gradient(circle at 50% 25%, var(--night-mid), var(--night-deep));
+      color: var(--gold-star);
+      border-color: rgba(247, 227, 181, 0.25);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-paper);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--ink-burgundy);
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .modal-night .close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--gold-star);
+      border-color: rgba(247, 227, 181, 0.32);
+    }
+
+    .verse-line {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: clamp(1.3rem, 3.6vw, 1.78rem);
+      line-height: 2.1;
+      color: var(--ink-burgundy);
+      margin-bottom: 6px;
+    }
+    .verse-line.synced-dim { opacity: 0.4; transition: opacity 0.4s ease; }
+    .verse-line.synced-active { opacity: 1; transform: scale(1.03); transition: all 0.4s ease; }
+
+    /* التوقيع الخطي */
+    .signature-svg { width: 190px; height: 64px; margin: 12px auto 0; display: block; }
+    .sig-path {
+      fill: none;
+      stroke: var(--ink-burgundy);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 2s ease;
+    }
+    .sig-path.drawn { stroke-dashoffset: 0; }
+
+    /* بطاقات افتحيها عندما */
+    .open-when-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    .open-when-card {
+      padding: 13px 14px;
+      background: #fff9f5;
+      border: 1px solid var(--border-paper);
+      border-radius: 12px;
+      color: var(--ink-dark);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .open-when-card:hover { transform: translateY(-2px); background: #fff; }
+
+    .open-when-note {
+      margin-top: 14px;
+      padding: 14px;
+      background: rgba(122, 35, 53, 0.08);
+      border-right: 3px solid var(--ink-burgundy);
+      border-radius: 10px;
+      color: var(--ink-burgundy);
+      font-family: 'Amiri', serif;
+      font-size: 1.24rem;
+      display: none;
+    }
+    .open-when-note.visible { display: block; }
+
+    /* خريطة النجوم */
+    .sky-container { width: 100%; height: 270px; position: relative; margin-top: 12px; }
+    .sky-svg { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .constellation-line {
+      stroke: #f4b7c9;
+      stroke-width: 2.2;
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      transition: stroke-dashoffset 1s ease;
+    }
+    .constellation-line.connected { stroke-dashoffset: 0; }
+    .interactive-star {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .star-glyph {
+      font-size: 1.25rem;
+      color: rgba(247, 227, 181, 0.7);
+      animation: twinkle 2.4s infinite alternate;
+    }
+    .interactive-star.active .star-glyph {
+      color: #fff;
+      font-size: 1.45rem;
+      text-shadow: 0 0 14px #f7e3b5, 0 0 22px #f4b7c9;
+      animation: none;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+    .star-bubble {
+      position: absolute;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--paper-cream);
+      color: var(--ink-burgundy);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 15;
+    }
+    .interactive-star.active .star-bubble { opacity: 1; }
+
+    .completion-banner {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border: 1px dashed var(--gold-star);
+      border-radius: 10px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.15rem;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-paper);
+      background: var(--ink-burgundy);
+      color: #fff;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.94rem;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+
+    .editor-toggle {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 50;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(24, 19, 38, 0.72);
+      color: #f7e3b5;
+      cursor: pointer;
+    }
+
+    .field-group { margin-bottom: 12px; text-align: right; }
+    label { display: block; margin-bottom: 4px; color: var(--ink-muted); font-size: 0.86rem; }
+    input[type="text"], input[type="range"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-paper);
+      background: #fff;
+      color: var(--ink-dark);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+    }
+    textarea { min-height: 85px; }
+  </style>
+</head>
+<body>
+  <div class="touch-trail" id="touchTrail" aria-hidden="true"></div>
+
+  <!-- مسرح الطبقات الحقيقية المتحركة -->
+  <div class="collage-stage" id="collageStage">
+    <!-- الخلفية الوردية -->
+    <img src="bg.jpeg" alt="خلفية الكولاج" class="layer-bg" />
+
+    <!-- السماء الليلية فوق يمين -->
+    <div class="layer-item layer-night-right" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
+      <img src="night-right.png" alt="السماء الليلية" />
+      <span class="layer-tip">سماء ليلتنا ✦</span>
+    </div>
+
+    <!-- السماء الليلية تحت يسار -->
+    <div class="layer-item layer-night-left" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
+      <img src="night-left.png" alt="السماء الليلية" />
+      <span class="layer-tip">خريطة النجوم ✦</span>
+    </div>
+
+    <!-- قصاصة ديسمبر وأنتِ -->
+    <div class="layer-item layer-title" onclick="openModal('modalLetter')" aria-label="الرسالة">
+      <img src="title-paper.png" alt="ديسمبر وأنتِ" />
+      <span class="layer-tip">اقرئي الرسالة</span>
+    </div>
+
+    <!-- قصاصة التاريخ -->
+    <div class="layer-item layer-date" onclick="openModal('modalOpenWhen')" aria-label="افتحيها عندما">
+      <img src="date-tag.png" alt="١-١٢-٢٠٢٦" />
+      <span class="layer-tip">افتحيها عندما...</span>
+    </div>
+
+    <!-- الوردة الحمراء الكبيرة -->
+    <div class="layer-item layer-flower" onclick="openModal('modalSecret')" aria-label="همسة سرية">
+      <img src="flower-top.png" alt="الوردة الحمراء" />
+      <span class="layer-tip">همسة سرية ✦</span>
+    </div>
+
+    <!-- صورة الحبيبين -->
+    <div class="layer-item layer-couple" onclick="openPoemAndMusic()" aria-label="القصيدة واللحن">
+      <img src="couple.png" alt="الحبيبين" />
+      <span class="layer-tip">القصيدة واللحن ♪</span>
+    </div>
+  </div>
+
+  <!-- نافذة الرسالة -->
+  <div class="modal-overlay" id="modalLetter">
+    <div class="modal-paper">
+      <button type="button" class="close-btn" onclick="closeModal('modalLetter')">×</button>
+      <div id="letterLinesContainer"></div>
+      <svg class="signature-svg" viewBox="0 0 240 80" aria-label="توقيع d و m">
+        <path class="sig-path" d="M35 56 C35 28, 72 28, 72 56 C72 64, 52 64, 52 44 C52 24, 72 18, 72 18 L72 62" />
+        <path class="sig-path" d="M102 60 L114 26 L128 52 L144 26 L156 60" />
+        <path class="sig-path" d="M174 56 C188 52, 204 54, 214 58" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- نافذة القصيدة -->
+  <div class="modal-overlay" id="modalPoem">
+    <div class="modal-paper">
+      <button type="button" class="close-btn" onclick="closeModal('modalPoem')">×</button>
+      <h2 class="font-poem" id="poemTitleDisplay" style="color: var(--ink-burgundy); font-size: 1.9rem; margin-bottom: 12px;"></h2>
+      <div id="poemLinesContainer"></div>
+      <button type="button" class="btn" id="copyPoemBtn">نسخ القصيدة</button>
+    </div>
+  </div>
+
+  <!-- نافذة بطاقات افتحيها عندما -->
+  <div class="modal-overlay" id="modalOpenWhen">
+    <div class="modal-paper">
+      <button type="button" class="close-btn" onclick="closeModal('modalOpenWhen')">×</button>
+      <h2 class="font-poem" style="color: var(--ink-burgundy); font-size: 1.6rem;">افتحيها عندما...</h2>
+      <div class="open-when-grid" id="openWhenGrid"></div>
+      <div class="open-when-note" id="openWhenNote"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الهمسة السرية -->
+  <div class="modal-overlay" id="modalSecret">
+    <div class="modal-paper">
+      <button type="button" class="close-btn" onclick="closeModal('modalSecret')">×</button>
+      <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 8px;">همسة ديسمبر السرية — d &amp; m</p>
+      <p class="font-letter" id="secretNoteText" style="font-size: 1.3rem; color: var(--ink-burgundy);"></p>
+    </div>
+  </div>
+
+  <!-- نافذة خريطة النجوم -->
+  <div class="modal-overlay" id="modalStars">
+    <div class="modal-paper modal-night">
+      <button type="button" class="close-btn" onclick="closeModal('modalStars')">×</button>
+      <h2 class="font-poem" style="font-size: 1.5rem; margin-bottom: 4px;">سماء ليلتنا — كوكبة d &amp; m ✦</h2>
+      <p style="font-size: 0.84rem; color: #dcd0d6;">اضغطي على النجوم لتظهر ذكرياتنا</p>
+      <div class="sky-container">
+        <svg class="sky-svg">
+          <line id="line-0-1" class="constellation-line" x1="50%" y1="18%" x2="72%" y2="28%" />
+          <line id="line-1-2" class="constellation-line" x1="72%" y1="28%" x2="78%" y2="52%" />
+          <line id="line-2-3" class="constellation-line" x1="78%" y1="52%" x2="50%" y2="84%" />
+          <line id="line-3-4" class="constellation-line" x1="50%" y1="84%" x2="22%" y2="52%" />
+          <line id="line-4-5" class="constellation-line" x1="22%" y1="52%" x2="28%" y2="28%" />
+          <line id="line-5-0" class="constellation-line" x1="28%" y1="28%" x2="50%" y2="18%" />
+        </svg>
+        <div class="interactive-star" data-index="0" style="left: 50%; top: 18%;"><span class="star-glyph">✦</span><div class="star-bubble" id="bubble-0"></div></div>
+        <div class="interactive-star" data-index="1" style="left: 72%; top: 28%;"><span class="star-glyph">✦</span><div class="star-bubble" id="bubble-1"></div></div>
+        <div class="interactive-star" data-index="2" style="left: 78%; top: 52%;"><span class="star-glyph">✦</span><div class="star-bubble" id="bubble-2"></div></div>
+        <div class="interactive-star" data-index="3" style="left: 50%; top: 84%;"><span class="star-glyph">✦</span><div class="star-bubble" id="bubble-3"></div></div>
+        <div class="interactive-star" data-index="4" style="left: 22%; top: 52%;"><span class="star-glyph">✦</span><div class="star-bubble" id="bubble-4"></div></div>
+        <div class="interactive-star" data-index="5" style="left: 28%; top: 28%;"><span class="star-glyph">✦</span><div class="star-bubble" id="bubble-5"></div></div>
+      </div>
+      <div class="completion-banner" id="completionBanner">اكتملت سماؤنا — d &amp; m معاً دائماً ✦</div>
+    </div>
+  </div>
+
+  <!-- نافذة التخصيص -->
+  <div class="modal-overlay" id="modalEditor">
+    <div class="modal-paper">
+      <button type="button" class="close-btn" onclick="closeModal('modalEditor')">×</button>
+      <h3 style="color: var(--ink-burgundy); margin-bottom: 12px;">تخصيص المحتوى</h3>
+      <div class="field-group"><label for="audioUrlInput">ملف الصوت (MP3)</label><input type="text" id="audioUrlInput" value="song.mp3" /></div>
+      <div class="field-group"><label for="lockedVolumeRange">مستوى الصوت: <span id="volumeLabel">70%</span></label><input type="range" id="lockedVolumeRange" min="0" max="100" step="5" value="70" /></div>
+      <div class="field-group"><label for="letterLinesInput">أسطر الرسالة</label><textarea id="letterLinesInput"></textarea></div>
+      <div class="field-group"><label for="poemTitleInput">عنوان القصيدة</label><input type="text" id="poemTitleInput" /></div>
+      <div class="field-group"><label for="poemLinesInput">أبيات القصيدة</label><textarea id="poemLinesInput"></textarea></div>
+      <div class="field-group"><label for="secretNoteInput">الهمسة السرية (الوردة)</label><input type="text" id="secretNoteInput" /></div>
+      <div class="field-group"><label for="openWhenMissInput">عندما تشتاقين إليّ</label><input type="text" id="openWhenMissInput" /></div>
+      <div class="field-group"><label for="openWhenTiredInput">عندما يكون يومك متعباً</label><input type="text" id="openWhenTiredInput" /></div>
+      <div class="field-group"><label for="openWhenSmileInput">عندما تبتسمين</label><input type="text" id="openWhenSmileInput" /></div>
+      <div class="field-group"><label for="shareLinkOutput">رابط المشاركة</label><input type="text" id="shareLinkOutput" readonly /></div>
+      <button type="button" class="btn" id="saveAndCopyLinkBtn">حفظ ونسخ الرابط</button>
+    </div>
+  </div>
+
+  <button type="button" class="editor-toggle" onclick="openModal('modalEditor')">تخصيص</button>
+  <audio id="bgAudio" preload="auto" loop></audio>
+
+  <script>
+    const DEFAULT_STATE = {
+      audioUrl: 'song.mp3',
+      lockedVolume: 70,
+      letterLines: [
+        'يجيءُ ديسمبرُ',
+        'وأجيءُ أحمِلُ في يديَّ حكايةً',
+        'خبّأتُها عاماً كاملاً',
+        'كي أقولَ لكِ',
+        'كم كنتِ في أيّامي',
+        'وكم كنتِ في قلبي'
+      ],
+      poemTitle: 'حكاية ديسمبر',
+      poemLines: [
+        'وكم مرّةً',
+        'رأيتُ وجهَكِ في خيالي',
+        'حينَ أشتاقُ إليكِ',
+        'كأنّكِ النورُ الذي لا ينطفئُ في ليلي'
+      ],
+      starMemories: [
+        '✦ ديسمبر جمعنا: أول حديث دافئ',
+        '✦ نبض أول: اليوم الذي أدركت فيه مكانتكِ',
+        '✦ تفاصيلكِ: ضحكتكِ التي تضيء أيامي',
+        '✦ عهد اللقاء: أن نبقى معاً في كل شتاء',
+        '✦ أمان القلب: أنتِ ملاذي الهادئ',
+        '✦ أمنيتي الأولى: أن تدومي لي عمراً'
+      ],
+      secretNote: 'السر الذي لا يُقال بصوتٍ عالٍ: إنكِ أول ما يخطر ببالي وأجمل ما أتمناه في كل يوم.',
+      openWhen: {
+        miss: 'أغمضي عينيكِ لحظة؛ أنا أقرب إليكِ من فكرة الشوق نفسها.',
+        tired: 'خذي نفساً عميقاً، واتركي ثقل اليوم جانباً؛ قلبكِ في أمان هنا.',
+        smile: 'ابتسامتكِ هي أجمل لحنٍ يمكن أن يمرّ على هذا المكان.'
+      }
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let poemSyncTimer = null;
+    const clickedStars = new Set();
+    const audioEl = document.getElementById('bgAudio');
+
+    /* حركة Parallax للطبقات مع الماوس */
+    const root = document.documentElement;
+    window.addEventListener('pointermove', (e) => {
+      const xr = (e.clientX / window.innerWidth) - 0.5;
+      const yr = (e.clientY / window.innerHeight) - 0.5;
+      root.style.setProperty('--bg-x', (-xr * 12).toFixed(1) + 'px');
+      root.style.setProperty('--bg-y', (-yr * 10).toFixed(1) + 'px');
+      root.style.setProperty('--p1-x', (xr * 10).toFixed(1) + 'px');
+      root.style.setProperty('--p1-y', (yr * 8).toFixed(1) + 'px');
+      root.style.setProperty('--p2-x', (xr * 16).toFixed(1) + 'px');
+      root.style.setProperty('--p2-y', (yr * 12).toFixed(1) + 'px');
+      root.style.setProperty('--p3-x', (xr * 22).toFixed(1) + 'px');
+      root.style.setProperty('--p3-y', (yr * 16).toFixed(1) + 'px');
+    }, { passive: true });
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      if (id === 'modalLetter') {
+        document.querySelectorAll('#modalLetter .sig-path').forEach((p) => {
+          p.classList.remove('drawn');
+          void p.offsetWidth;
+          p.classList.add('drawn');
+        });
+      }
+      if (id === 'modalStars') resetStarMap();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'modalPoem' && poemSyncTimer) {
+        clearInterval(poemSyncTimer);
+        poemSyncTimer = null;
+      }
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach((ov) => {
+      ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(ov.id); });
+    });
+
+    async function openPoemAndMusic() {
+      openModal('modalPoem');
+      startPoemSync();
+      if (state.audioUrl) {
+        if (audioEl.getAttribute('src') !== state.audioUrl) audioEl.src = state.audioUrl;
+        audioEl.volume = Math.max(0, Math.min(1, (Number(state.lockedVolume) || 70) / 100));
+        try { await audioEl.play(); } catch (_) {}
+      }
+    }
+
+    function startPoemSync() {
+      if (poemSyncTimer) clearInterval(poemSyncTimer);
+      const els = document.querySelectorAll('#poemLinesContainer .verse-line');
+      if (!els.length) return;
+      let idx = 0;
+      const tick = () => {
+        els.forEach((el, i) => {
+          el.classList.toggle('synced-active', i === idx);
+          el.classList.toggle('synced-dim', i !== idx);
+        });
+        idx = (idx + 1) % els.length;
+      };
+      tick();
+      poemSyncTimer = setInterval(tick, 3000);
+    }
+
+    function initStarMap() {
+      document.querySelectorAll('.interactive-star').forEach((star) => {
+        const idx = parseInt(star.dataset.index, 10);
+        document.getElementById('bubble-' + idx).textContent = (state.starMemories && state.starMemories[idx]) || DEFAULT_STATE.starMemories[idx];
+        star.onclick = () => {
+          if (clickedStars.has(idx)) return;
+          clickedStars.add(idx);
+          star.classList.add('active');
+          const nextIdx = (idx + 1) % 6;
+          const prevIdx = idx === 0 ? 5 : idx - 1;
+          const l1 = document.getElementById('line-' + idx + '-' + nextIdx);
+          const l2 = document.getElementById('line-' + prevIdx + '-' + idx);
+          if (l1 && clickedStars.has(nextIdx)) l1.classList.add('connected');
+          if (l2 && clickedStars.has(prevIdx)) l2.classList.add('connected');
+          if (clickedStars.size === 6) {
+            for (let i = 0; i < 6; i++) {
+              const l = document.getElementById('line-' + i + '-' + ((i + 1) % 6));
+              if (l) l.classList.add('connected');
+            }
+            document.getElementById('completionBanner').style.display = 'block';
+          }
+        };
+      });
+    }
+
+    function resetStarMap() {
+      clickedStars.clear();
+      document.querySelectorAll('.interactive-star').forEach((s) => s.classList.remove('active'));
+      document.querySelectorAll('.constellation-line').forEach((l) => l.classList.remove('connected'));
+      document.getElementById('completionBanner').style.display = 'none';
+    }
+
+    function renderAll() {
+      document.getElementById('secretNoteText').textContent = state.secretNote || DEFAULT_STATE.secretNote;
+      document.getElementById('poemTitleDisplay').textContent = state.poemTitle || DEFAULT_STATE.poemTitle;
+
+      const lCont = document.getElementById('letterLinesContainer');
+      lCont.innerHTML = '';
+      state.letterLines.forEach((line) => {
+        const p = document.createElement('p');
+        p.className = 'verse-line';
+        p.textContent = line;
+        lCont.appendChild(p);
+      });
+
+      const pCont = document.getElementById('poemLinesContainer');
+      pCont.innerHTML = '';
+      state.poemLines.forEach((line) => {
+        const p = document.createElement('p');
+        p.className = 'verse-line';
+        p.textContent = line;
+        pCont.appendChild(p);
+      });
+
+      const grid = document.getElementById('openWhenGrid');
+      const note = document.getElementById('openWhenNote');
+      note.classList.remove('visible');
+      grid.innerHTML = '';
+      [
+        { key: 'miss', label: 'افتحيها عندما تشتاقين إليّ' },
+        { key: 'tired', label: 'افتحيها عندما يكون يومك متعباً' },
+        { key: 'smile', label: 'افتحيها عندما تبتسمين' }
+      ].forEach((c) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'open-when-card';
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          note.textContent = (state.openWhen && state.openWhen[c.key]) || '';
+          note.classList.add('visible');
+        };
+        grid.appendChild(btn);
+      });
+
+      initStarMap();
+      syncEditorFromState();
+    }
+
+    function encodeStateToHash(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return '#data=' + encodeURIComponent(btoa(bin));
+    }
+
+    function decodeStateFromHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#data=')) return null;
+      try {
+        const bin = atob(decodeURIComponent(hash.slice(6)));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (_) { return null; }
+    }
+
+    function syncEditorFromState() {
+      document.getElementById('audioUrlInput').value = state.audioUrl || 'song.mp3';
+      document.getElementById('lockedVolumeRange').value = String(state.lockedVolume ?? 70);
+      document.getElementById('volumeLabel').textContent = (state.lockedVolume ?? 70) + '%';
+      document.getElementById('letterLinesInput').value = state.letterLines.join('\n');
+      document.getElementById('poemTitleInput').value = state.poemTitle;
+      document.getElementById('poemLinesInput').value = state.poemLines.join('\n');
+      document.getElementById('secretNoteInput').value = state.secretNote;
+      document.getElementById('openWhenMissInput').value = state.openWhen.miss;
+      document.getElementById('openWhenTiredInput').value = state.openWhen.tired;
+      document.getElementById('openWhenSmileInput').value = state.openWhen.smile;
+      document.getElementById('shareLinkOutput').value = window.location.href.split('#')[0] + encodeStateToHash(state);
+    }
+
+    document.getElementById('lockedVolumeRange').addEventListener('input', (e) => {
+      document.getElementById('volumeLabel').textContent = e.target.value + '%';
+    });
+
+    document.getElementById('copyPoemBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(state.poemTitle + '\n\n' + state.poemLines.join('\n'));
+        document.getElementById('copyPoemBtn').textContent = 'تم النسخ';
+        setTimeout(() => { document.getElementById('copyPoemBtn').textContent = 'نسخ القصيدة'; }, 1500);
+      } catch (_) {}
+    });
+
+    document.getElementById('saveAndCopyLinkBtn').addEventListener('click', async () => {
+      state.audioUrl = document.getElementById('audioUrlInput').value.trim() || 'song.mp3';
+      state.lockedVolume = Number(document.getElementById('lockedVolumeRange').value) || 70;
+      state.letterLines = document.getElementById('letterLinesInput').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      state.poemTitle = document.getElementById('poemTitleInput').value.trim() || DEFAULT_STATE.poemTitle;
+      state.poemLines = document.getElementById('poemLinesInput').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      state.secretNote = document.getElementById('secretNoteInput').value.trim() || DEFAULT_STATE.secretNote;
+      state.openWhen = {
+        miss: document.getElementById('openWhenMissInput').value.trim() || DEFAULT_STATE.openWhen.miss,
+        tired: document.getElementById('openWhenTiredInput').value.trim() || DEFAULT_STATE.openWhen.tired,
+        smile: document.getElementById('openWhenSmileInput').value.trim() || DEFAULT_STATE.openWhen.smile
+      };
+      renderAll();
+      const link = window.location.href.split('#')[0] + encodeStateToHash(state);
+      window.location.hash = encodeStateToHash(state);
+      document.getElementById('shareLinkOutput').value = link;
+      try { await navigator.clipboard.writeText(link); alert('تم حفظ التعديلات ونسخ الرابط.'); }
+      catch (_) { alert('تم تحديث الرابط.'); }
+    });
+
+    const trail = document.getElementById('touchTrail');
+    let last = 0;
+    window.addEventListener('pointermove', (e) => {
+      const now = Date.now();
+      if (now - last < 45) return;
+      last = now;
+      const p = document.createElement('span');
+      p.className = 'trail-particle';
+      const size = 5 + Math.random() * 6;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = e.clientX + 'px';
+      p.style.top = e.clientY + 'px';
+      trail.appendChild(p);
+      setTimeout(() => p.remove(), 800);
+    }, { passive: true });
+
+    const loaded = decodeStateFromHash();
+    if (loaded) state = Object.assign({}, DEFAULT_STATE, loaded, { openWhen: Object.assign({}, DEFAULT_STATE.openWhen, loaded.openWhen || {}) });
+
+    renderAll();
+  </script>
+</body>
+</html>
