@@ -6,7 +6,7 @@
   <title>ديسمبر وأنتِ — d &amp; m</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper-cream: #fbf4ee;
@@ -39,7 +39,7 @@
       perspective: 1200px;
     }
 
-    .font-poem { font-family: 'Aref Ruqaa', 'Amiri', serif; }
+    .font-poem { font-family: 'Amiri', serif; }
     .font-letter { font-family: 'Amiri', serif; }
 
     /* مسرح الكولاج متعدد الطبقات */
@@ -203,9 +203,9 @@
     }
 
     .verse-line {
-      font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(1.3rem, 3.6vw, 1.78rem);
-      line-height: 2.1;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.35rem, 3.6vw, 1.8rem);
+      line-height: 2.2;
       color: var(--ink-burgundy);
       margin-bottom: 6px;
     }
@@ -253,7 +253,7 @@
     }
     .open-when-note.visible { display: block; }
 
-    /* === تصميم قلب النجوم الجديد === */
+    /* === تصميم قلب النجوم === */
     .sky-container {
       width: 100%;
       max-width: 340px;
@@ -318,7 +318,7 @@
       top: 44%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-family: 'Amiri', serif;
       font-size: 2.1rem;
       letter-spacing: 2px;
       color: var(--gold-star);
@@ -338,8 +338,8 @@
 
     .interactive-star {
       position: absolute;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       transform: translate(-50%, -50%);
       z-index: 10;
       cursor: pointer;
@@ -350,15 +350,21 @@
     }
 
     .star-glyph {
-      font-size: 1.35rem;
-      color: rgba(247, 227, 181, 0.68);
+      font-size: 1.4rem;
+      color: rgba(247, 227, 181, 0.72);
       transition: transform 0.35s ease, color 0.35s ease, text-shadow 0.35s ease;
       animation: twinkle 2.5s infinite alternate;
     }
 
     .interactive-star:hover .star-glyph {
-      transform: scale(1.28);
+      transform: scale(1.25);
       color: #fff;
+    }
+
+    .interactive-star.locked .star-glyph {
+      color: rgba(200, 190, 210, 0.34);
+      font-size: 1.05rem;
+      animation: none;
     }
 
     .interactive-star.active .star-glyph {
@@ -368,17 +374,12 @@
       animation: none;
     }
 
-    .interactive-star.current .star-glyph {
-      transform: scale(1.38);
-      text-shadow: 0 0 16px #fff, 0 0 30px #f4b7c9;
-    }
-
     @keyframes twinkle {
       0% { opacity: 0.45; transform: scale(0.9); }
       100% { opacity: 1; transform: scale(1.12); }
     }
 
-    /* مكان واحد أنيق للرسالة تحت القلب */
+    /* مكان واحد للتنويه تحت القلب */
     .star-message-stage {
       margin: 10px auto 0;
       min-height: 68px;
@@ -394,15 +395,15 @@
     }
 
     .star-message-stage.complete {
-      background: rgba(247, 227, 181, 0.12);
-      border-color: rgba(247, 227, 181, 0.72);
-      box-shadow: 0 0 24px rgba(244, 183, 201, 0.22);
+      background: rgba(247, 227, 181, 0.14);
+      border-color: rgba(247, 227, 181, 0.8);
+      box-shadow: 0 0 28px rgba(244, 183, 201, 0.26);
     }
 
     .star-message-text {
       font-family: 'Amiri', serif;
       font-size: 1.2rem;
-      line-height: 1.6;
+      line-height: 1.7;
       color: var(--gold-star);
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
@@ -414,8 +415,8 @@
 
     .star-progress {
       margin-top: 8px;
-      font-size: 0.78rem;
-      color: rgba(220, 208, 214, 0.72);
+      font-size: 0.8rem;
+      color: rgba(220, 208, 214, 0.78);
     }
 
     .btn {
@@ -549,12 +550,12 @@
     </div>
   </div>
 
-  <!-- نافذة خريطة النجوم (قلب النجوم + d & m) -->
+  <!-- نافذة خريطة النجوم (قلب النجوم + بوابة النجوم) -->
   <div class="modal-overlay" id="modalStars">
     <div class="modal-paper modal-night">
       <button type="button" class="close-btn" onclick="closeModal('modalStars')">×</button>
-      <h2 class="font-poem" style="font-size: 1.6rem; margin-bottom: 4px;">سماء ليلتنا ✦</h2>
-      <p style="font-size: 0.85rem; color: rgba(220, 208, 214, 0.82);">المسي النجوم لتكتمل رسمة قلبنا</p>
+      <h2 class="font-poem" style="font-size: 1.6rem; margin-bottom: 4px;">بوابة سمائنا ✦</h2>
+      <p style="font-size: 0.85rem; color: rgba(220, 208, 214, 0.82);">كل ما تضيء نجمة نقترب من فتح البوابة</p>
 
       <div class="sky-container" id="skyContainer">
         <div class="stardust" aria-hidden="true"></div>
@@ -568,7 +569,6 @@
               <stop offset="100%" stop-color="#f7e3b5" />
             </linearGradient>
           </defs>
-          <!-- إحداثيات شكل القلب المتناسق -->
           <line id="line-0-1" class="constellation-line" x1="50" y1="28" x2="72" y2="14" />
           <line id="line-1-2" class="constellation-line" x1="72" y1="14" x2="88" y2="38" />
           <line id="line-2-3" class="constellation-line" x1="88" y1="38" x2="50" y2="86" />
@@ -585,11 +585,11 @@
         <div class="interactive-star" data-index="5" style="left: 28%; top: 14%;"><span class="star-glyph">✦</span></div>
       </div>
 
-      <!-- مكان واحد أنيق للرسالة تحت القلب -->
+      <!-- مكان واحد للتنويه والرسالة الأخيرة -->
       <div class="star-message-stage" id="starMessageStage">
-        <p class="star-message-text" id="starMessageText">اضغطي على أي نجمة لتضيء أول ذكرى...</p>
+        <p class="star-message-text" id="starMessageText">اضغطي على النجوم المتاحة لإضاءتها...</p>
       </div>
-      <div class="star-progress" id="starProgress">0 من 6 نجوم مضيئة</div>
+      <div class="star-progress" id="starProgress"></div>
     </div>
   </div>
 
@@ -598,6 +598,8 @@
     <div class="modal-paper">
       <button type="button" class="close-btn" onclick="closeModal('modalEditor')">×</button>
       <h3 style="color: var(--ink-burgundy); margin-bottom: 12px;">تخصيص المحتوى</h3>
+      <div class="field-group"><label for="unlockedStarsRange">حد النجوم المفتوحة (على عدد رسائلها): <span id="unlockedStarsLabel">2</span> / 6</label><input type="range" id="unlockedStarsRange" min="1" max="6" step="1" value="2" /></div>
+      <div class="field-group"><label for="finalGateMessageInput">الرسالة الخاصة عند فتح البوابة (بعد اكتمال الـ 6 نجوم)</label><textarea id="finalGateMessageInput"></textarea></div>
       <div class="field-group"><label for="audioUrlInput">ملف الصوت (MP3)</label><input type="text" id="audioUrlInput" value="song.mp3" /></div>
       <div class="field-group"><label for="lockedVolumeRange">مستوى الصوت: <span id="volumeLabel">70%</span></label><input type="range" id="lockedVolumeRange" min="0" max="100" step="5" value="70" /></div>
       <div class="field-group"><label for="letterLinesInput">أسطر الرسالة</label><textarea id="letterLinesInput"></textarea></div>
@@ -617,6 +619,8 @@
 
   <script>
     const DEFAULT_STATE = {
+      unlockedStars: 2,
+      finalGateMessage: 'انفتحت البوابة أخيراً.. شكراً لكل رسالة أهديتِني إياها، أنتِ أجمل ما حدث في ديسمبر وكل عمري — d & m ✦',
       audioUrl: 'song.mp3',
       lockedVolume: 70,
       letterLines: [
@@ -634,14 +638,6 @@
         'حينَ أشتاقُ إليكِ',
         'كأنّكِ النورُ الذي لا ينطفئُ في ليلي'
       ],
-      starMemories: [
-        '✦ ديسمبر جمعنا: أول حديث دافئ',
-        '✦ نبض أول: اليوم الذي أدركت فيه مكانتكِ',
-        '✦ تفاصيلكِ: ضحكتكِ التي تضيء أيامي',
-        '✦ عهد اللقاء: أن نبقى معاً في كل شتاء',
-        '✦ أمان القلب: أنتِ ملاذي الهادئ',
-        '✦ أمنيتي الأولى: أن تدومي لي عمراً'
-      ],
       secretNote: 'السر الذي لا يُقال بصوتٍ عالٍ: إنكِ أول ما يخطر ببالي وأجمل ما أتمناه في كل يوم.',
       openWhen: {
         miss: 'أغمضي عينيكِ لحظة؛ أنا أقرب إليكِ من فكرة الشوق نفسها.',
@@ -652,7 +648,7 @@
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let poemSyncTimer = null;
-    const clickedStars = new Set();
+    const litStars = new Set();
     const audioEl = document.getElementById('bgAudio');
 
     /* حركة Parallax للطبقات مع الماوس */
@@ -720,7 +716,7 @@
       poemSyncTimer = setInterval(tick, 3000);
     }
 
-    function showStarMessage(text, isComplete = false) {
+    function showStarNotice(text, isComplete = false) {
       const stage = document.getElementById('starMessageStage');
       const el = document.getElementById('starMessageText');
       el.classList.add('switching');
@@ -732,6 +728,7 @@
     }
 
     function initStarMap() {
+      const limit = Math.max(1, Math.min(6, Number(state.unlockedStars) || 2));
       const stars = document.querySelectorAll('.interactive-star');
       const initials = document.getElementById('heartInitials');
       const progress = document.getElementById('starProgress');
@@ -739,26 +736,33 @@
 
       stars.forEach((star) => {
         const idx = parseInt(star.dataset.index, 10);
+        const glyph = star.querySelector('.star-glyph');
+        const isLocked = idx >= limit;
+
+        star.classList.toggle('locked', isLocked);
+        glyph.textContent = isLocked ? '🔒' : '✦';
+
         star.onclick = () => {
-          const msg = (state.starMemories && state.starMemories[idx]) || DEFAULT_STATE.starMemories[idx];
+          if (isLocked) {
+            showStarNotice('🔒 هذه النجمة مقفولة حالياً — تفتح لما توصلك النسخة الجديدة بعد ما تكمّلي رسائلك.', false);
+            return;
+          }
 
-          stars.forEach((s) => s.classList.remove('current'));
-          star.classList.add('current');
-
-          if (!clickedStars.has(idx)) {
-            clickedStars.add(idx);
+          if (!litStars.has(idx)) {
+            litStars.add(idx);
             star.classList.add('active');
 
             const nextIdx = (idx + 1) % 6;
             const prevIdx = idx === 0 ? 5 : idx - 1;
             const l1 = document.getElementById('line-' + idx + '-' + nextIdx);
             const l2 = document.getElementById('line-' + prevIdx + '-' + idx);
-            if (l1 && clickedStars.has(nextIdx)) l1.classList.add('connected');
-            if (l2 && clickedStars.has(prevIdx)) l2.classList.add('connected');
+            if (l1 && litStars.has(nextIdx)) l1.classList.add('connected');
+            if (l2 && litStars.has(prevIdx)) l2.classList.add('connected');
 
-            const count = clickedStars.size;
-            progress.textContent = `${count} من 6 نجوم مضيئة`;
+            const count = litStars.size;
+            const remaining = 6 - count;
             initials.style.opacity = String(0.14 + count * 0.14);
+            progress.textContent = `${count} من 6 نجوم مضيئة (المتاح حالياً: ${limit} من 6)`;
 
             if (count === 6) {
               for (let i = 0; i < 6; i++) {
@@ -769,31 +773,34 @@
               skyContainer.classList.remove('heart-complete');
               void skyContainer.offsetWidth;
               skyContainer.classList.add('heart-complete');
-              progress.textContent = 'اكتملت رسمة قلبنا ✦';
-              showStarMessage(msg, false);
-              setTimeout(() => {
-                showStarMessage('اكتمل قلب سمائنا — d & m معاً دائماً ✦', true);
-              }, 2200);
+              progress.textContent = 'انفتحت البوابة ✦';
+              showStarNotice(state.finalGateMessage || DEFAULT_STATE.finalGateMessage, true);
               return;
             }
-          }
 
-          showStarMessage(msg, clickedStars.size === 6);
+            if (count === limit) {
+              showStarNotice(`أضأتِ كل النجوم المتاحة (${limit} من 6) — باقي ${remaining} نجوم وتنفتح البوابة عند وصول الرابط القادم.`, false);
+            } else {
+              showStarNotice(`أضأتِ نجمة جديدة — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
+            }
+          }
         };
       });
     }
 
     function resetStarMap() {
-      clickedStars.clear();
-      document.querySelectorAll('.interactive-star').forEach((s) => s.classList.remove('active', 'current'));
+      const limit = Math.max(1, Math.min(6, Number(state.unlockedStars) || 2));
+      litStars.clear();
+      document.querySelectorAll('.interactive-star').forEach((s) => s.classList.remove('active'));
       document.querySelectorAll('.constellation-line').forEach((l) => l.classList.remove('connected'));
       const initials = document.getElementById('heartInitials');
       initials.classList.remove('glow-max');
       initials.style.opacity = '0.14';
       document.getElementById('skyContainer').classList.remove('heart-complete');
-      document.getElementById('starProgress').textContent = '0 من 6 نجوم مضيئة';
+      document.getElementById('starProgress').textContent = `0 من 6 نجوم مضيئة (المتاح حالياً: ${limit} من 6)`;
       document.getElementById('starMessageStage').classList.remove('complete');
-      document.getElementById('starMessageText').textContent = 'اضغطي على أي نجمة لتضيء أول ذكرى...';
+      document.getElementById('starMessageText').textContent = 'اضغطي على النجوم المتاحة لإضاءتها...';
+      initStarMap();
     }
 
     function renderAll() {
@@ -861,6 +868,10 @@
     }
 
     function syncEditorFromState() {
+      const limit = Math.max(1, Math.min(6, Number(state.unlockedStars) || 2));
+      document.getElementById('unlockedStarsRange').value = String(limit);
+      document.getElementById('unlockedStarsLabel').textContent = String(limit);
+      document.getElementById('finalGateMessageInput').value = state.finalGateMessage || DEFAULT_STATE.finalGateMessage;
       document.getElementById('audioUrlInput').value = state.audioUrl || 'song.mp3';
       document.getElementById('lockedVolumeRange').value = String(state.lockedVolume ?? 70);
       document.getElementById('volumeLabel').textContent = (state.lockedVolume ?? 70) + '%';
@@ -873,6 +884,10 @@
       document.getElementById('openWhenSmileInput').value = state.openWhen.smile;
       document.getElementById('shareLinkOutput').value = window.location.href.split('#')[0] + encodeStateToHash(state);
     }
+
+    document.getElementById('unlockedStarsRange').addEventListener('input', (e) => {
+      document.getElementById('unlockedStarsLabel').textContent = e.target.value;
+    });
 
     document.getElementById('lockedVolumeRange').addEventListener('input', (e) => {
       document.getElementById('volumeLabel').textContent = e.target.value + '%';
@@ -887,6 +902,8 @@
     });
 
     document.getElementById('saveAndCopyLinkBtn').addEventListener('click', async () => {
+      state.unlockedStars = Math.max(1, Math.min(6, Number(document.getElementById('unlockedStarsRange').value) || 2));
+      state.finalGateMessage = document.getElementById('finalGateMessageInput').value.trim() || DEFAULT_STATE.finalGateMessage;
       state.audioUrl = document.getElementById('audioUrlInput').value.trim() || 'song.mp3';
       state.lockedVolume = Number(document.getElementById('lockedVolumeRange').value) || 70;
       state.letterLines = document.getElementById('letterLinesInput').value.split('\n').map((s) => s.trim()).filter(Boolean);
