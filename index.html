@@ -55,27 +55,26 @@
       transform-style: preserve-3d;
     }
 
-    /* الطبقة الخلفية */
+    /* الصورة الكاملة كخلفية أساسية حتى لا ينقص أي تفصيل */
     .layer-bg {
       position: absolute;
-      inset: -3%;
-      width: 106%;
-      height: 106%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       pointer-events: none;
-      transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0) scale(1.03);
-      transition: transform 0.25s ease-out;
+      transform: scale(1.01);
       z-index: 1;
     }
 
-    /* كل طبقة تأخذ نفس أبعاد اللوحة الأصلية تماماً فتركب بمكانها بالمليمتر */
+    /* كل طبقة تفاعلية تأخذ نفس أبعاد اللوحة الأصلية تماماً فتركب فوق مكانها بالمليمتر */
     .layer-item {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
       transform-origin: center center;
       will-change: transform, filter;
       pointer-events: none;
@@ -90,7 +89,7 @@
     }
 
     .layer-item.is-hovered {
-      filter: drop-shadow(0 16px 26px rgba(122, 35, 53, 0.38)) brightness(1.04);
+      filter: drop-shadow(0 16px 26px rgba(122, 35, 53, 0.42)) brightness(1.05);
       z-index: 25 !important;
       transform: scale(1.03);
     }
@@ -100,16 +99,16 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(6px) scale(0.92);
-      background: rgba(24, 19, 38, 0.86);
+      background: rgba(24, 19, 38, 0.88);
       color: var(--gold-star);
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      border: 1px solid rgba(247, 227, 181, 0.32);
+      border: 1px solid rgba(247, 227, 181, 0.35);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
@@ -118,12 +117,11 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    .layer-night-right { z-index: 3; transform: translate3d(var(--p1-x, 0px), var(--p1-y, 0px), 0); }
-    .layer-night-left { z-index: 3; transform: translate3d(calc(var(--p1-x, 0px) * -1), calc(var(--p1-y, 0px) * -1), 0); }
-    .layer-title { z-index: 6; transform: translate3d(var(--p2-x, 0px), var(--p2-y, 0px), 0); }
-    .layer-date { z-index: 8; transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0); }
-    .layer-flower { z-index: 9; transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0); }
-    .layer-couple { z-index: 10; transform: translate3d(calc(var(--p2-x, 0px) * -0.8), calc(var(--p2-y, 0px) * -0.8), 0); }
+    .layer-night-right { z-index: 3; }
+    .layer-night-left { z-index: 3; }
+    .layer-title { z-index: 6; }
+    .layer-flower { z-index: 9; }
+    .layer-couple { z-index: 10; }
 
     /* أثر اللمس */
     .touch-trail { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
@@ -224,34 +222,6 @@
       transition: stroke-dashoffset 2s ease;
     }
     .sig-path.drawn { stroke-dashoffset: 0; }
-
-    /* بطاقات افتحيها عندما */
-    .open-when-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
-    .open-when-card {
-      padding: 13px 14px;
-      background: #fff9f5;
-      border: 1px solid var(--border-paper);
-      border-radius: 12px;
-      color: var(--ink-dark);
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .open-when-card:hover { transform: translateY(-2px); background: #fff; }
-
-    .open-when-note {
-      margin-top: 14px;
-      padding: 14px;
-      background: rgba(122, 35, 53, 0.08);
-      border-right: 3px solid var(--ink-burgundy);
-      border-radius: 10px;
-      color: var(--ink-burgundy);
-      font-family: 'Amiri', serif;
-      font-size: 1.24rem;
-      display: none;
-    }
-    .open-when-note.visible { display: block; }
 
     /* === تصميم قلب النجوم === */
     .sky-container {
@@ -466,33 +436,27 @@
 <body>
   <div class="touch-trail" id="touchTrail" aria-hidden="true"></div>
 
-  <!-- مسرح الطبقات الحقيقية المتحركة -->
+  <!-- مسرح الكولاج: الصورة الكاملة cover.jpeg بالخلف + الطبقات التفاعلية فوقها بالمليمتر -->
   <div class="collage-stage" id="collageStage">
-    <!-- الخلفية الوردية -->
-    <img src="bg.jpeg" alt="خلفية الكولاج" class="layer-bg" />
+    <!-- الصورة الكاملة الأساسية بكل تفاصيلها وورودها وقصاصاتها -->
+    <img src="cover.jpeg" alt="ديسمبر وأنتِ" class="layer-bg" />
 
     <!-- السماء الليلية فوق يمين -->
     <div class="layer-item layer-night-right" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
       <img src="night-right.png" alt="السماء الليلية" />
-      <span class="layer-tip">سماء ليلتنا ✦</span>
+      <span class="layer-tip">بوابة سمائنا ✦</span>
     </div>
 
     <!-- السماء الليلية تحت يسار -->
     <div class="layer-item layer-night-left" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
       <img src="night-left.png" alt="السماء الليلية" />
-      <span class="layer-tip">خريطة النجوم ✦</span>
+      <span class="layer-tip">بوابة سمائنا ✦</span>
     </div>
 
     <!-- قصاصة ديسمبر وأنتِ -->
     <div class="layer-item layer-title" onclick="openModal('modalLetter')" aria-label="الرسالة">
       <img src="title-paper.png" alt="ديسمبر وأنتِ" />
       <span class="layer-tip">اقرئي الرسالة</span>
-    </div>
-
-    <!-- قصاصة التاريخ -->
-    <div class="layer-item layer-date" onclick="openModal('modalOpenWhen')" aria-label="افتحيها عندما">
-      <img src="date-tag.png" alt="١-١٢-٢٠٢٦" />
-      <span class="layer-tip">افتحيها عندما...</span>
     </div>
 
     <!-- الوردة الحمراء الكبيرة -->
@@ -528,16 +492,6 @@
       <h2 class="font-poem" id="poemTitleDisplay" style="color: var(--ink-burgundy); font-size: 1.9rem; margin-bottom: 12px;"></h2>
       <div id="poemLinesContainer"></div>
       <button type="button" class="btn" id="copyPoemBtn">نسخ القصيدة</button>
-    </div>
-  </div>
-
-  <!-- نافذة بطاقات افتحيها عندما -->
-  <div class="modal-overlay" id="modalOpenWhen">
-    <div class="modal-paper">
-      <button type="button" class="close-btn" onclick="closeModal('modalOpenWhen')">×</button>
-      <h2 class="font-poem" style="color: var(--ink-burgundy); font-size: 1.6rem;">افتحيها عندما...</h2>
-      <div class="open-when-grid" id="openWhenGrid"></div>
-      <div class="open-when-note" id="openWhenNote"></div>
     </div>
   </div>
 
@@ -606,9 +560,6 @@
       <div class="field-group"><label for="poemTitleInput">عنوان القصيدة</label><input type="text" id="poemTitleInput" /></div>
       <div class="field-group"><label for="poemLinesInput">أبيات القصيدة</label><textarea id="poemLinesInput"></textarea></div>
       <div class="field-group"><label for="secretNoteInput">الهمسة السرية (الوردة)</label><input type="text" id="secretNoteInput" /></div>
-      <div class="field-group"><label for="openWhenMissInput">عندما تشتاقين إليّ</label><input type="text" id="openWhenMissInput" /></div>
-      <div class="field-group"><label for="openWhenTiredInput">عندما يكون يومك متعباً</label><input type="text" id="openWhenTiredInput" /></div>
-      <div class="field-group"><label for="openWhenSmileInput">عندما تبتسمين</label><input type="text" id="openWhenSmileInput" /></div>
       <div class="field-group"><label for="shareLinkOutput">رابط المشاركة</label><input type="text" id="shareLinkOutput" readonly /></div>
       <button type="button" class="btn" id="saveAndCopyLinkBtn">حفظ ونسخ الرابط</button>
     </div>
@@ -638,33 +589,13 @@
         'حينَ أشتاقُ إليكِ',
         'كأنّكِ النورُ الذي لا ينطفئُ في ليلي'
       ],
-      secretNote: 'السر الذي لا يُقال بصوتٍ عالٍ: إنكِ أول ما يخطر ببالي وأجمل ما أتمناه في كل يوم.',
-      openWhen: {
-        miss: 'أغمضي عينيكِ لحظة؛ أنا أقرب إليكِ من فكرة الشوق نفسها.',
-        tired: 'خذي نفساً عميقاً، واتركي ثقل اليوم جانباً؛ قلبكِ في أمان هنا.',
-        smile: 'ابتسامتكِ هي أجمل لحنٍ يمكن أن يمرّ على هذا المكان.'
-      }
+      secretNote: 'السر الذي لا يُقال بصوتٍ عالٍ: إنكِ أول ما يخطر ببالي وأجمل ما أتمناه في كل يوم.'
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let poemSyncTimer = null;
     const litStars = new Set();
     const audioEl = document.getElementById('bgAudio');
-
-    /* حركة Parallax للطبقات مع الماوس */
-    const root = document.documentElement;
-    window.addEventListener('pointermove', (e) => {
-      const xr = (e.clientX / window.innerWidth) - 0.5;
-      const yr = (e.clientY / window.innerHeight) - 0.5;
-      root.style.setProperty('--bg-x', (-xr * 12).toFixed(1) + 'px');
-      root.style.setProperty('--bg-y', (-yr * 10).toFixed(1) + 'px');
-      root.style.setProperty('--p1-x', (xr * 10).toFixed(1) + 'px');
-      root.style.setProperty('--p1-y', (yr * 8).toFixed(1) + 'px');
-      root.style.setProperty('--p2-x', (xr * 16).toFixed(1) + 'px');
-      root.style.setProperty('--p2-y', (yr * 12).toFixed(1) + 'px');
-      root.style.setProperty('--p3-x', (xr * 22).toFixed(1) + 'px');
-      root.style.setProperty('--p3-y', (yr * 16).toFixed(1) + 'px');
-    }, { passive: true });
 
     function openModal(id) {
       document.getElementById(id).classList.add('open');
@@ -825,26 +756,6 @@
         pCont.appendChild(p);
       });
 
-      const grid = document.getElementById('openWhenGrid');
-      const note = document.getElementById('openWhenNote');
-      note.classList.remove('visible');
-      grid.innerHTML = '';
-      [
-        { key: 'miss', label: 'افتحيها عندما تشتاقين إليّ' },
-        { key: 'tired', label: 'افتحيها عندما يكون يومك متعباً' },
-        { key: 'smile', label: 'افتحيها عندما تبتسمين' }
-      ].forEach((c) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'open-when-card';
-        btn.textContent = c.label;
-        btn.onclick = () => {
-          note.textContent = (state.openWhen && state.openWhen[c.key]) || '';
-          note.classList.add('visible');
-        };
-        grid.appendChild(btn);
-      });
-
       initStarMap();
       syncEditorFromState();
     }
@@ -879,9 +790,6 @@
       document.getElementById('poemTitleInput').value = state.poemTitle;
       document.getElementById('poemLinesInput').value = state.poemLines.join('\n');
       document.getElementById('secretNoteInput').value = state.secretNote;
-      document.getElementById('openWhenMissInput').value = state.openWhen.miss;
-      document.getElementById('openWhenTiredInput').value = state.openWhen.tired;
-      document.getElementById('openWhenSmileInput').value = state.openWhen.smile;
       document.getElementById('shareLinkOutput').value = window.location.href.split('#')[0] + encodeStateToHash(state);
     }
 
@@ -910,11 +818,6 @@
       state.poemTitle = document.getElementById('poemTitleInput').value.trim() || DEFAULT_STATE.poemTitle;
       state.poemLines = document.getElementById('poemLinesInput').value.split('\n').map((s) => s.trim()).filter(Boolean);
       state.secretNote = document.getElementById('secretNoteInput').value.trim() || DEFAULT_STATE.secretNote;
-      state.openWhen = {
-        miss: document.getElementById('openWhenMissInput').value.trim() || DEFAULT_STATE.openWhen.miss,
-        tired: document.getElementById('openWhenTiredInput').value.trim() || DEFAULT_STATE.openWhen.tired,
-        smile: document.getElementById('openWhenSmileInput').value.trim() || DEFAULT_STATE.openWhen.smile
-      };
       renderAll();
       const link = window.location.href.split('#')[0] + encodeStateToHash(state);
       window.location.hash = encodeStateToHash(state);
@@ -987,7 +890,7 @@
     });
 
     const loaded = decodeStateFromHash();
-    if (loaded) state = Object.assign({}, DEFAULT_STATE, loaded, { openWhen: Object.assign({}, DEFAULT_STATE.openWhen, loaded.openWhen || {}) });
+    if (loaded) state = Object.assign({}, DEFAULT_STATE, loaded);
 
     renderAll();
   </script>
