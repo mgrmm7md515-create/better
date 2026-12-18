@@ -418,8 +418,18 @@
       cursor: pointer;
     }
 
+    .section-divider {
+      margin: 16px 0 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-paper);
+      color: var(--ink-burgundy);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: right;
+    }
+
     .field-group { margin-bottom: 12px; text-align: right; }
-    label { display: block; margin-bottom: 4px; color: var(--ink-muted); font-size: 0.86rem; }
+    label { display: block; margin-bottom: 4px; color: var(--ink-muted); font-size: 0.85rem; }
     input[type="text"], input[type="range"], textarea {
       width: 100%;
       padding: 8px 10px;
@@ -430,7 +440,7 @@
       font-family: 'Tajawal', sans-serif;
       font-size: 0.9rem;
     }
-    textarea { min-height: 85px; }
+    textarea { min-height: 82px; }
   </style>
 </head>
 <body>
@@ -539,7 +549,7 @@
         <div class="interactive-star" data-index="5" style="left: 28%; top: 14%;"><span class="star-glyph">✦</span></div>
       </div>
 
-      <!-- مكان واحد للتنويه والرسالة الأخيرة -->
+      <!-- مكان واحد لرسالة النجمة والتنويه والرسالة الأخيرة -->
       <div class="star-message-stage" id="starMessageStage">
         <p class="star-message-text" id="starMessageText">اضغطي على النجوم المتاحة لإضاءتها...</p>
       </div>
@@ -547,13 +557,26 @@
     </div>
   </div>
 
-  <!-- نافذة التخصيص -->
+  <!-- نافذة التخصيص (تحكم كامل في كل شيء) -->
   <div class="modal-overlay" id="modalEditor">
     <div class="modal-paper">
       <button type="button" class="close-btn" onclick="closeModal('modalEditor')">×</button>
       <h3 style="color: var(--ink-burgundy); margin-bottom: 12px;">تخصيص المحتوى</h3>
+
       <div class="field-group"><label for="unlockedStarsRange">حد النجوم المفتوحة (على عدد رسائلها): <span id="unlockedStarsLabel">2</span> / 6</label><input type="range" id="unlockedStarsRange" min="1" max="6" step="1" value="2" /></div>
+
+      <div class="section-divider">رسائل النجوم (اختياري — لو فاضي يطلع التنويه تلقائي)</div>
+      <div class="field-group"><label for="starMsg0">رسالة النجمة 1</label><input type="text" id="starMsg0" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
+      <div class="field-group"><label for="starMsg1">رسالة النجمة 2</label><input type="text" id="starMsg1" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
+      <div class="field-group"><label for="starMsg2">رسالة النجمة 3</label><input type="text" id="starMsg2" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
+      <div class="field-group"><label for="starMsg3">رسالة النجمة 4</label><input type="text" id="starMsg3" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
+      <div class="field-group"><label for="starMsg4">رسالة النجمة 5</label><input type="text" id="starMsg4" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
+      <div class="field-group"><label for="starMsg5">رسالة النجمة 6</label><input type="text" id="starMsg5" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
+
+      <div class="field-group"><label for="lockedStarMsgInput">تنويه النجمة المقفولة (لما تضغط على نجمة فوق الحد)</label><input type="text" id="lockedStarMsgInput" /></div>
       <div class="field-group"><label for="finalGateMessageInput">الرسالة الخاصة عند فتح البوابة (بعد اكتمال الـ 6 نجوم)</label><textarea id="finalGateMessageInput"></textarea></div>
+
+      <div class="section-divider">باقي محتوى الصفحة</div>
       <div class="field-group"><label for="audioUrlInput">ملف الصوت (MP3)</label><input type="text" id="audioUrlInput" value="song.mp3" /></div>
       <div class="field-group"><label for="lockedVolumeRange">مستوى الصوت: <span id="volumeLabel">70%</span></label><input type="range" id="lockedVolumeRange" min="0" max="100" step="5" value="70" /></div>
       <div class="field-group"><label for="letterLinesInput">أسطر الرسالة</label><textarea id="letterLinesInput"></textarea></div>
@@ -571,6 +594,8 @@
   <script>
     const DEFAULT_STATE = {
       unlockedStars: 2,
+      starMessages: ['', '', '', '', '', ''],
+      lockedStarMessage: '🔒 هذه النجمة مقفولة حالياً — تفتح لما توصلك النسخة الجديدة بعد ما تكمّلي رسائلك.',
       finalGateMessage: 'انفتحت البوابة أخيراً.. شكراً لكل رسالة أهديتِني إياها، أنتِ أجمل ما حدث في ديسمبر وكل عمري — d & m ✦',
       audioUrl: 'song.mp3',
       lockedVolume: 70,
@@ -664,6 +689,7 @@
       const initials = document.getElementById('heartInitials');
       const progress = document.getElementById('starProgress');
       const skyContainer = document.getElementById('skyContainer');
+      const customMsgs = Array.isArray(state.starMessages) ? state.starMessages : ['', '', '', '', '', ''];
 
       stars.forEach((star) => {
         const idx = parseInt(star.dataset.index, 10);
@@ -675,9 +701,11 @@
 
         star.onclick = () => {
           if (isLocked) {
-            showStarNotice('🔒 هذه النجمة مقفولة حالياً — تفتح لما توصلك النسخة الجديدة بعد ما تكمّلي رسائلك.', false);
+            showStarNotice(state.lockedStarMessage || DEFAULT_STATE.lockedStarMessage, false);
             return;
           }
+
+          const customText = (customMsgs[idx] || '').trim();
 
           if (!litStars.has(idx)) {
             litStars.add(idx);
@@ -709,11 +737,15 @@
               return;
             }
 
-            if (count === limit) {
+            if (customText) {
+              showStarNotice(`${customText} — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
+            } else if (count === limit) {
               showStarNotice(`أضأتِ كل النجوم المتاحة (${limit} من 6) — باقي ${remaining} نجوم وتنفتح البوابة عند وصول الرابط القادم.`, false);
             } else {
               showStarNotice(`أضأتِ نجمة جديدة — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
             }
+          } else if (customText) {
+            showStarNotice(customText, litStars.size === 6);
           }
         };
       });
@@ -780,8 +812,13 @@
 
     function syncEditorFromState() {
       const limit = Math.max(1, Math.min(6, Number(state.unlockedStars) || 2));
+      const msgs = Array.isArray(state.starMessages) ? state.starMessages : ['', '', '', '', '', ''];
       document.getElementById('unlockedStarsRange').value = String(limit);
       document.getElementById('unlockedStarsLabel').textContent = String(limit);
+      for (let i = 0; i < 6; i++) {
+        document.getElementById('starMsg' + i).value = msgs[i] || '';
+      }
+      document.getElementById('lockedStarMsgInput').value = state.lockedStarMessage || DEFAULT_STATE.lockedStarMessage;
       document.getElementById('finalGateMessageInput').value = state.finalGateMessage || DEFAULT_STATE.finalGateMessage;
       document.getElementById('audioUrlInput').value = state.audioUrl || 'song.mp3';
       document.getElementById('lockedVolumeRange').value = String(state.lockedVolume ?? 70);
@@ -811,6 +848,8 @@
 
     document.getElementById('saveAndCopyLinkBtn').addEventListener('click', async () => {
       state.unlockedStars = Math.max(1, Math.min(6, Number(document.getElementById('unlockedStarsRange').value) || 2));
+      state.starMessages = [0, 1, 2, 3, 4, 5].map((i) => document.getElementById('starMsg' + i).value.trim());
+      state.lockedStarMessage = document.getElementById('lockedStarMsgInput').value.trim() || DEFAULT_STATE.lockedStarMessage;
       state.finalGateMessage = document.getElementById('finalGateMessageInput').value.trim() || DEFAULT_STATE.finalGateMessage;
       state.audioUrl = document.getElementById('audioUrlInput').value.trim() || 'song.mp3';
       state.lockedVolume = Number(document.getElementById('lockedVolumeRange').value) || 70;
