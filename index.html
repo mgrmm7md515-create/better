@@ -67,7 +67,7 @@
       z-index: 1;
     }
 
- /* كل طبقة تأخذ نفس أبعاد اللوحة الأصلية تماماً فتركب بمكانها بالمليمتر */
+    /* كل طبقة تأخذ نفس أبعاد اللوحة الأصلية تماماً فتركب بمكانها بالمليمتر */
     .layer-item {
       position: absolute;
       inset: 0;
@@ -85,10 +85,10 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      pointer-events: auto;
+      pointer-events: none; /* مهم حتى لا تحجب الطبقة الشفافة العناصر اللي تحتها */
     }
 
-    .layer-item:hover {
+    .layer-item.is-hovered {
       filter: drop-shadow(0 16px 26px rgba(122, 35, 53, 0.38)) brightness(1.04);
       z-index: 25 !important;
       transform: scale(1.03);
@@ -112,7 +112,7 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
-    .layer-item:hover .layer-tip {
+    .layer-item.is-hovered .layer-tip {
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
     }
@@ -123,6 +123,7 @@
     .layer-date { z-index: 8; transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0); }
     .layer-flower { z-index: 9; transform: translate3d(var(--p3-x, 0px), var(--p3-y, 0px), 0); }
     .layer-couple { z-index: 10; transform: translate3d(calc(var(--p2-x, 0px) * -0.8), calc(var(--p2-y, 0px) * -0.8), 0); }
+
     /* أثر اللمس */
     .touch-trail { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
     .trail-particle {
@@ -753,6 +754,52 @@
       trail.appendChild(p);
       setTimeout(() => p.remove(), 800);
     }, { passive: true });
+
+    // كشف البكسل الشفاف: الضغطة تذهب فقط للعنصر الفعلي (غير الشفاف) تحت الماوس
+    const stage = document.getElementById('collageStage');
+    const layers = Array.from(stage.querySelectorAll('.layer-item'))
+      .sort((a, b) => (parseInt(getComputedStyle(b).zIndex) || 0) - (parseInt(getComputedStyle(a).zIndex) || 0));
+
+    function getTopVisibleLayer(clientX, clientY) {
+      const rect = stage.getBoundingClientRect();
+      const nx = (clientX - rect.left) / rect.width;
+      const ny = (clientY - rect.top) / rect.height;
+      if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
+
+      for (const layer of layers) {
+        const img = layer.querySelector('img');
+        if (!img || !img.complete || !img.naturalWidth) continue;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1;
+        canvas.height = 1;
+        const ctx = canvas.getContext('2d');
+        const sx = Math.floor(nx * img.naturalWidth);
+        const sy = Math.floor(ny * img.naturalHeight);
+        ctx.drawImage(img, sx, sy, 1, 1, 0, 0, 1, 1);
+        const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
+        if (alpha > 20) return layer;
+      }
+      return null;
+    }
+
+    stage.addEventListener('click', (e) => {
+      const hit = getTopVisibleLayer(e.clientX, e.clientY);
+      if (hit && typeof hit.onclick === 'function') {
+        hit.onclick(e);
+      }
+    });
+
+    let activeHoverLayer = null;
+    stage.addEventListener('pointermove', (e) => {
+      const hit = getTopVisibleLayer(e.clientX, e.clientY);
+      if (hit !== activeHoverLayer) {
+        if (activeHoverLayer) activeHoverLayer.classList.remove('is-hovered');
+        if (hit) hit.classList.add('is-hovered');
+        activeHoverLayer = hit;
+      }
+      stage.style.cursor = hit ? 'pointer' : 'default';
+    });
 
     const loaded = decodeStateFromHash();
     if (loaded) state = Object.assign({}, DEFAULT_STATE, loaded, { openWhen: Object.assign({}, DEFAULT_STATE.openWhen, loaded.openWhen || {}) });
