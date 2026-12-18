@@ -164,10 +164,57 @@
       background: linear-gradient(170deg, var(--paper-cream), var(--paper-aged));
       border: 1px solid var(--border-paper);
       border-radius: 22px;
-      padding: 32px 22px;
+      padding: 36px 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
       text-align: center;
       position: relative;
+    }
+
+    /* زينة فاخرة للرسالة والقصيدة (إطار مزدوج + زوايا زخرفية) */
+    .modal-ornate {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(244, 183, 201, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(122, 35, 53, 0.08), transparent 55%),
+        linear-gradient(170deg, #fffaf5, var(--paper-aged));
+      border: 1.5px solid rgba(122, 35, 53, 0.32);
+      padding: 40px 28px 34px;
+    }
+
+    .ornate-inner {
+      border: 1px solid rgba(122, 35, 53, 0.18);
+      border-radius: 14px;
+      padding: 28px 20px;
+      position: relative;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .corner-ornament {
+      position: absolute;
+      color: rgba(122, 35, 53, 0.55);
+      font-size: 0.95rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .corner-tl { top: 8px; left: 10px; }
+    .corner-tr { top: 8px; right: 10px; }
+    .corner-bl { bottom: 8px; left: 10px; }
+    .corner-br { bottom: 8px; right: 10px; }
+
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto 18px;
+      color: rgba(122, 35, 53, 0.55);
+      font-size: 0.85rem;
+    }
+    .ornate-divider::before,
+    .ornate-divider::after {
+      content: '';
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, rgba(122, 35, 53, 0.45), transparent);
     }
 
     .modal-night {
@@ -188,7 +235,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border-paper);
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.86);
       color: var(--ink-burgundy);
       font-size: 1.05rem;
       cursor: pointer;
@@ -207,11 +254,9 @@
       color: var(--ink-burgundy);
       margin-bottom: 6px;
     }
-    .verse-line.synced-dim { opacity: 0.4; transition: opacity 0.4s ease; }
-    .verse-line.synced-active { opacity: 1; transform: scale(1.03); transition: all 0.4s ease; }
 
     /* التوقيع الخطي */
-    .signature-svg { width: 190px; height: 64px; margin: 12px auto 0; display: block; }
+    .signature-svg { width: 190px; height: 64px; margin: 6px auto 0; display: block; }
     .sig-path {
       fill: none;
       stroke: var(--ink-burgundy);
@@ -482,35 +527,59 @@
     </div>
   </div>
 
-  <!-- نافذة الرسالة -->
+  <!-- نافذة الرسالة (مزينة بإطار مزدوج وزوايا زخرفية) -->
   <div class="modal-overlay" id="modalLetter">
-    <div class="modal-paper">
+    <div class="modal-paper modal-ornate">
       <button type="button" class="close-btn" onclick="closeModal('modalLetter')">×</button>
-      <div id="letterLinesContainer"></div>
-      <svg class="signature-svg" viewBox="0 0 240 80" aria-label="توقيع d و m">
-        <path class="sig-path" d="M35 56 C35 28, 72 28, 72 56 C72 64, 52 64, 52 44 C52 24, 72 18, 72 18 L72 62" />
-        <path class="sig-path" d="M102 60 L114 26 L128 52 L144 26 L156 60" />
-        <path class="sig-path" d="M174 56 C188 52, 204 54, 214 58" />
-      </svg>
+      <div class="ornate-inner">
+        <span class="corner-ornament corner-tl" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-tr" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-bl" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-br" aria-hidden="true">✦</span>
+
+        <div id="letterLinesContainer"></div>
+
+        <div class="ornate-divider" aria-hidden="true">✦</div>
+        <svg class="signature-svg" viewBox="0 0 240 80" aria-label="توقيع d و m">
+          <path class="sig-path" d="M35 56 C35 28, 72 28, 72 56 C72 64, 52 64, 52 44 C52 24, 72 18, 72 18 L72 62" />
+          <path class="sig-path" d="M102 60 L114 26 L128 52 L144 26 L156 60" />
+          <path class="sig-path" d="M174 56 C188 52, 204 54, 214 58" />
+        </svg>
+      </div>
     </div>
   </div>
 
-  <!-- نافذة القصيدة -->
+  <!-- نافذة القصيدة (مزينة بإطار مزدوج وزوايا زخرفية بدون حركة الـ 3 ثوانٍ) -->
   <div class="modal-overlay" id="modalPoem">
-    <div class="modal-paper">
+    <div class="modal-paper modal-ornate">
       <button type="button" class="close-btn" onclick="closeModal('modalPoem')">×</button>
-      <h2 class="font-poem" id="poemTitleDisplay" style="color: var(--ink-burgundy); font-size: 1.9rem; margin-bottom: 12px;"></h2>
-      <div id="poemLinesContainer"></div>
-      <button type="button" class="btn" id="copyPoemBtn">نسخ القصيدة</button>
+      <div class="ornate-inner">
+        <span class="corner-ornament corner-tl" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-tr" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-bl" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-br" aria-hidden="true">✦</span>
+
+        <h2 class="font-poem" id="poemTitleDisplay" style="color: var(--ink-burgundy); font-size: 1.95rem;"></h2>
+        <div class="ornate-divider" aria-hidden="true">✦</div>
+        <div id="poemLinesContainer"></div>
+        <button type="button" class="btn" id="copyPoemBtn">نسخ القصيدة</button>
+      </div>
     </div>
   </div>
 
   <!-- نافذة الهمسة السرية -->
   <div class="modal-overlay" id="modalSecret">
-    <div class="modal-paper">
+    <div class="modal-paper modal-ornate">
       <button type="button" class="close-btn" onclick="closeModal('modalSecret')">×</button>
-      <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 8px;">همسة ديسمبر السرية — d &amp; m</p>
-      <p class="font-letter" id="secretNoteText" style="font-size: 1.3rem; color: var(--ink-burgundy);"></p>
+      <div class="ornate-inner">
+        <span class="corner-ornament corner-tl" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-tr" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-bl" aria-hidden="true">✦</span>
+        <span class="corner-ornament corner-br" aria-hidden="true">✦</span>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 6px;">همسة ديسمبر السرية — d &amp; m</p>
+        <div class="ornate-divider" aria-hidden="true">✦</div>
+        <p class="font-letter" id="secretNoteText" style="font-size: 1.32rem; color: var(--ink-burgundy); line-height: 1.9;"></p>
+      </div>
     </div>
   </div>
 
@@ -618,7 +687,6 @@
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    let poemSyncTimer = null;
     const litStars = new Set();
     const audioEl = document.getElementById('bgAudio');
 
@@ -636,10 +704,6 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
-      if (id === 'modalPoem' && poemSyncTimer) {
-        clearInterval(poemSyncTimer);
-        poemSyncTimer = null;
-      }
     }
 
     document.querySelectorAll('.modal-overlay').forEach((ov) => {
@@ -648,28 +712,11 @@
 
     async function openPoemAndMusic() {
       openModal('modalPoem');
-      startPoemSync();
       if (state.audioUrl) {
         if (audioEl.getAttribute('src') !== state.audioUrl) audioEl.src = state.audioUrl;
         audioEl.volume = Math.max(0, Math.min(1, (Number(state.lockedVolume) || 70) / 100));
         try { await audioEl.play(); } catch (_) {}
       }
-    }
-
-    function startPoemSync() {
-      if (poemSyncTimer) clearInterval(poemSyncTimer);
-      const els = document.querySelectorAll('#poemLinesContainer .verse-line');
-      if (!els.length) return;
-      let idx = 0;
-      const tick = () => {
-        els.forEach((el, i) => {
-          el.classList.toggle('synced-active', i === idx);
-          el.classList.toggle('synced-dim', i !== idx);
-        });
-        idx = (idx + 1) % els.length;
-      };
-      tick();
-      poemSyncTimer = setInterval(tick, 3000);
     }
 
     function showStarNotice(text, isComplete = false) {
