@@ -55,7 +55,6 @@
       transform-style: preserve-3d;
     }
 
-    /* الصورة الكاملة كخلفية أساسية حتى لا ينقص أي تفصيل */
     .layer-bg {
       position: absolute;
       inset: 0;
@@ -67,7 +66,6 @@
       z-index: 1;
     }
 
-    /* كل طبقة تفاعلية تأخذ نفس أبعاد اللوحة الأصلية تماماً فتركب فوق مكانها بالمليمتر */
     .layer-item {
       position: absolute;
       inset: 0;
@@ -170,7 +168,7 @@
       position: relative;
     }
 
-    /* زينة فاخرة للرسالة والقصيدة (إطار مزدوج + زوايا زخرفية) */
+    /* زينة فاخرة للرسالة والهمسة السرية */
     .modal-ornate {
       background:
         radial-gradient(circle at 50% 0%, rgba(244, 183, 201, 0.22), transparent 55%),
@@ -255,6 +253,167 @@
       margin-bottom: 6px;
     }
 
+    /* === نافذة القصيدة المظلمة مع نور الماوس والنجوم العابرة (خاصة بالقصيدة فقط) === */
+    #modalPoem {
+      background: #050308;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      cursor: none;
+      overflow: hidden;
+    }
+
+    #modalPoem .poem-dark-paper {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      max-width: 600px;
+      width: 100%;
+      padding: 40px 24px;
+      position: relative;
+      z-index: 3;
+      overflow: visible;
+    }
+
+    #modalPoem .close-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      background: rgba(247, 227, 181, 0.08);
+      color: rgba(247, 227, 181, 0.65);
+      border-color: rgba(247, 227, 181, 0.2);
+      cursor: pointer;
+      z-index: 30;
+    }
+
+    .poem-ambient-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .poem-mini-star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #f7e3b5;
+      box-shadow: 0 0 5px rgba(247, 227, 181, 0.45);
+      opacity: 0;
+      animation: poemStarFloatFade var(--life) ease-in-out forwards;
+    }
+
+    @keyframes poemStarFloatFade {
+      0% { opacity: 0; transform: translateY(8px) scale(0.4); }
+      35% { opacity: 0.45; transform: translateY(0) scale(1); }
+      75% { opacity: 0.25; transform: translateY(-10px) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-20px) scale(0.3); }
+    }
+
+    .poem-cursor-light {
+      position: fixed;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(247, 227, 181, 0.08) 0%,
+        rgba(244, 183, 201, 0.03) 38%,
+        transparent 70%
+      );
+      z-index: 2;
+    }
+
+    .poem-cursor-core {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 248, 231, 0.55);
+      box-shadow: 0 0 7px 1px rgba(247, 227, 181, 0.3);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+    }
+
+    .poem-traveling-star {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 248, 231, 0.85);
+      box-shadow:
+        0 0 8px 2px rgba(247, 227, 181, 0.45),
+        0 0 22px 6px rgba(247, 227, 181, 0.1);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+    }
+
+    .poem-traveling-star::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 135px;
+      height: 135px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(247, 227, 181, 0.08) 0%,
+        rgba(244, 183, 201, 0.025) 40%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    #modalPoem .poem-title-dark {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: rgba(247, 227, 181, 0.07);
+      margin-bottom: 24px;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    #modalPoem .verse-line {
+      font-size: clamp(1.45rem, 3.8vw, 1.95rem);
+      line-height: 2.3;
+      color: rgba(247, 227, 181, 0.05);
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+      user-select: none;
+      padding: 4px 0;
+    }
+
+    #modalPoem .copy-poem-btn-dark {
+      margin-top: 26px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 227, 181, 0.22);
+      background: rgba(247, 227, 181, 0.06);
+      color: rgba(247, 227, 181, 0.55);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .poem-hint {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(247, 227, 181, 0.18);
+      pointer-events: none;
+      z-index: 4;
+      white-space: nowrap;
+    }
+
     /* التوقيع الخطي */
     .signature-svg { width: 190px; height: 64px; margin: 6px auto 0; display: block; }
     .sig-path {
@@ -311,7 +470,6 @@
     }
     .constellation-line.connected { stroke-dashoffset: 0; }
 
-    /* غبار النجوم الخلفي */
     .stardust {
       position: absolute;
       inset: 0;
@@ -327,7 +485,6 @@
         radial-gradient(1px 1px at 48% 10%, rgba(255,255,255,0.55), transparent);
     }
 
-    /* حروفكم في قلب الشكل */
     .heart-initials {
       position: absolute;
       top: 44%;
@@ -394,7 +551,6 @@
       100% { opacity: 1; transform: scale(1.12); }
     }
 
-    /* مكان واحد للتنويه تحت القلب */
     .star-message-stage {
       margin: 10px auto 0;
       min-height: 68px;
@@ -491,43 +647,36 @@
 <body>
   <div class="touch-trail" id="touchTrail" aria-hidden="true"></div>
 
-  <!-- مسرح الكولاج: الصورة الكاملة cover.jpeg بالخلف + الطبقات التفاعلية فوقها بالمليمتر -->
   <div class="collage-stage" id="collageStage">
-    <!-- الصورة الكاملة الأساسية بكل تفاصيلها وورودها وقصاصاتها -->
     <img src="cover.jpeg" alt="ديسمبر وأنتِ" class="layer-bg" />
 
-    <!-- السماء الليلية فوق يمين -->
     <div class="layer-item layer-night-right" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
       <img src="night-right.png" alt="السماء الليلية" />
       <span class="layer-tip">بوابة سمائنا ✦</span>
     </div>
 
-    <!-- السماء الليلية تحت يسار -->
     <div class="layer-item layer-night-left" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
       <img src="night-left.png" alt="السماء الليلية" />
       <span class="layer-tip">بوابة سمائنا ✦</span>
     </div>
 
-    <!-- قصاصة ديسمبر وأنتِ -->
     <div class="layer-item layer-title" onclick="openModal('modalLetter')" aria-label="الرسالة">
       <img src="title-paper.png" alt="ديسمبر وأنتِ" />
       <span class="layer-tip">اقرئي الرسالة</span>
     </div>
 
-    <!-- الوردة الحمراء الكبيرة -->
     <div class="layer-item layer-flower" onclick="openModal('modalSecret')" aria-label="همسة سرية">
       <img src="flower-top.png" alt="الوردة الحمراء" />
       <span class="layer-tip">همسة سرية ✦</span>
     </div>
 
-    <!-- صورة الحبيبين -->
     <div class="layer-item layer-couple" onclick="openPoemAndMusic()" aria-label="القصيدة واللحن">
       <img src="couple.png" alt="الحبيبين" />
       <span class="layer-tip">القصيدة واللحن ♪</span>
     </div>
   </div>
 
-  <!-- نافذة الرسالة (مزينة بإطار مزدوج وزوايا زخرفية) -->
+  <!-- نافذة الرسالة -->
   <div class="modal-overlay" id="modalLetter">
     <div class="modal-paper modal-ornate">
       <button type="button" class="close-btn" onclick="closeModal('modalLetter')">×</button>
@@ -549,22 +698,20 @@
     </div>
   </div>
 
-  <!-- نافذة القصيدة (مزينة بإطار مزدوج وزوايا زخرفية بدون حركة الـ 3 ثوانٍ) -->
+  <!-- نافذة القصيدة (مظلمة + نور الماوس الخافت + نجوم عابرة من كل الجهات كل 10 ثوانٍ) -->
   <div class="modal-overlay" id="modalPoem">
-    <div class="modal-paper modal-ornate">
-      <button type="button" class="close-btn" onclick="closeModal('modalPoem')">×</button>
-      <div class="ornate-inner">
-        <span class="corner-ornament corner-tl" aria-hidden="true">✦</span>
-        <span class="corner-ornament corner-tr" aria-hidden="true">✦</span>
-        <span class="corner-ornament corner-bl" aria-hidden="true">✦</span>
-        <span class="corner-ornament corner-br" aria-hidden="true">✦</span>
+    <div class="poem-ambient-stars" id="poemAmbientStars" aria-hidden="true"></div>
+    <div class="poem-cursor-light" id="poemCursorLight" aria-hidden="true"></div>
+    <div class="poem-cursor-core" id="poemCursorCore" aria-hidden="true"></div>
+    <button type="button" class="close-btn" onclick="closeModal('modalPoem')">×</button>
 
-        <h2 class="font-poem" id="poemTitleDisplay" style="color: var(--ink-burgundy); font-size: 1.95rem;"></h2>
-        <div class="ornate-divider" aria-hidden="true">✦</div>
-        <div id="poemLinesContainer"></div>
-        <button type="button" class="btn" id="copyPoemBtn">نسخ القصيدة</button>
-      </div>
+    <div class="modal-paper poem-dark-paper" id="poemBox">
+      <h2 class="poem-title-dark poem-lightable" id="poemTitleDisplay"></h2>
+      <div id="poemLinesContainer"></div>
+      <button type="button" class="copy-poem-btn-dark" id="copyPoemBtn">نسخ القصيدة</button>
     </div>
+
+    <div class="poem-hint">حرّكي الماوس أو إصبعك على الأبيات لتضيء ✦</div>
   </div>
 
   <!-- نافذة الهمسة السرية -->
@@ -583,7 +730,7 @@
     </div>
   </div>
 
-  <!-- نافذة خريطة النجوم (قلب النجوم + بوابة النجوم) -->
+  <!-- نافذة خريطة النجوم -->
   <div class="modal-overlay" id="modalStars">
     <div class="modal-paper modal-night">
       <button type="button" class="close-btn" onclick="closeModal('modalStars')">×</button>
@@ -618,7 +765,6 @@
         <div class="interactive-star" data-index="5" style="left: 28%; top: 14%;"><span class="star-glyph">✦</span></div>
       </div>
 
-      <!-- مكان واحد لرسالة النجمة والتنويه والرسالة الأخيرة -->
       <div class="star-message-stage" id="starMessageStage">
         <p class="star-message-text" id="starMessageText">اضغطي على النجوم المتاحة لإضاءتها...</p>
       </div>
@@ -626,7 +772,7 @@
     </div>
   </div>
 
-  <!-- نافذة التخصيص (تحكم كامل في كل شيء) -->
+  <!-- نافذة التخصيص -->
   <div class="modal-overlay" id="modalEditor">
     <div class="modal-paper">
       <button type="button" class="close-btn" onclick="closeModal('modalEditor')">×</button>
@@ -690,6 +836,162 @@
     const litStars = new Set();
     const audioEl = document.getElementById('bgAudio');
 
+    /* === تحكم إضاءة ونجوم نافذة القصيدة فقط === */
+    const poemModalEl = document.getElementById('modalPoem');
+    const poemLightEl = document.getElementById('poemCursorLight');
+    const poemCoreEl = document.getElementById('poemCursorCore');
+    const poemAmbientEl = document.getElementById('poemAmbientStars');
+    const poemPointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const poemTravelers = [];
+    let poemRafId = null;
+    let poemMiniTimer = null;
+    let poemTravelTimer = null;
+    let poemFirstTravelTimeout = null;
+
+    function movePoemPointer(x, y) {
+      poemPointer.x = x;
+      poemPointer.y = y;
+      poemLightEl.style.left = x + 'px';
+      poemLightEl.style.top = y + 'px';
+      poemCoreEl.style.left = x + 'px';
+      poemCoreEl.style.top = y + 'px';
+    }
+
+    poemModalEl.addEventListener('pointermove', (e) => {
+      movePoemPointer(e.clientX, e.clientY);
+    }, { passive: true });
+
+    function updatePoemLighting() {
+      if (!poemModalEl.classList.contains('open')) {
+        poemRafId = null;
+        return;
+      }
+
+      const els = poemModalEl.querySelectorAll('.poem-lightable');
+      els.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+
+        // 1) نور الماوس (خافت)
+        const px = Math.max(rect.left, Math.min(poemPointer.x, rect.right));
+        const py = Math.max(rect.top, Math.min(poemPointer.y, rect.bottom));
+        const pDist = Math.hypot(poemPointer.x - px, poemPointer.y - py);
+        let intensity = Math.max(0, 1 - pDist / 120) * 0.58;
+
+        // 2) نور النجوم العابرة (خافت)
+        for (const st of poemTravelers) {
+          const sx = Math.max(rect.left, Math.min(st.x, rect.right));
+          const sy = Math.max(rect.top, Math.min(st.y, rect.bottom));
+          const sDist = Math.hypot(st.x - sx, st.y - sy);
+          const sIntensity = Math.max(0, 1 - sDist / 110) * 0.52 * st.opacity;
+          if (sIntensity > intensity) intensity = sIntensity;
+        }
+
+        const base = el.classList.contains('poem-title-dark') ? 0.07 : 0.05;
+        if (intensity > 0.01) {
+          const alpha = Math.min(0.75, base + intensity * 0.72).toFixed(2);
+          const glow = (intensity * 10).toFixed(1);
+          el.style.color = `rgba(247, 227, 181, ${alpha})`;
+          el.style.textShadow = `0 0 ${glow}px rgba(247, 227, 181, ${(intensity * 0.38).toFixed(2)})`;
+        } else {
+          el.style.color = `rgba(247, 227, 181, ${base})`;
+          el.style.textShadow = 'none';
+        }
+      });
+
+      poemRafId = requestAnimationFrame(updatePoemLighting);
+    }
+
+    function spawnPoemMiniStar() {
+      if (!poemModalEl.classList.contains('open')) return;
+      const s = document.createElement('span');
+      s.className = 'poem-mini-star';
+      const size = (Math.random() * 1.6 + 1.1).toFixed(1);
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = (Math.random() * 96 + 2) + '%';
+      s.style.top = (Math.random() * 96 + 2) + '%';
+      const life = Math.random() * 3 + 3.5;
+      s.style.setProperty('--life', life.toFixed(1) + 's');
+      poemAmbientEl.appendChild(s);
+      setTimeout(() => s.remove(), life * 1000);
+    }
+
+    function spawnPoemTravelingStar() {
+      if (!poemModalEl.classList.contains('open')) return;
+      const box = document.getElementById('poemBox').getBoundingClientRect();
+      const targetX = box.left + box.width * (0.15 + Math.random() * 0.7);
+      const targetY = box.top + box.height * (0.15 + Math.random() * 0.7);
+
+      const angle = Math.random() * Math.PI * 2;
+      const travelDist = Math.hypot(window.innerWidth, window.innerHeight) * 0.65;
+
+      const startX = targetX - Math.cos(angle) * travelDist;
+      const startY = targetY - Math.sin(angle) * travelDist;
+      const endX = targetX + Math.cos(angle) * travelDist;
+      const endY = targetY + Math.sin(angle) * travelDist;
+
+      const perpX = -Math.sin(angle);
+      const perpY = Math.cos(angle);
+      const curve = (Math.random() - 0.5) * 90;
+
+      const duration = 5200 + Math.random() * 1400;
+      const startTime = performance.now();
+
+      const el = document.createElement('div');
+      el.className = 'poem-traveling-star';
+      poemModalEl.appendChild(el);
+
+      const starState = { x: startX, y: startY, opacity: 0 };
+      poemTravelers.push(starState);
+
+      function step(now) {
+        if (!poemModalEl.classList.contains('open')) {
+          el.remove();
+          const idx = poemTravelers.indexOf(starState);
+          if (idx > -1) poemTravelers.splice(idx, 1);
+          return;
+        }
+        const t = Math.min(1, (now - startTime) / duration);
+        const arc = Math.sin(t * Math.PI) * curve;
+        starState.x = startX + (endX - startX) * t + perpX * arc;
+        starState.y = startY + (endY - startY) * t + perpY * arc;
+        starState.opacity = Math.sin(t * Math.PI);
+
+        el.style.left = starState.x + 'px';
+        el.style.top = starState.y + 'px';
+        el.style.opacity = starState.opacity.toFixed(2);
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.remove();
+          const idx = poemTravelers.indexOf(starState);
+          if (idx > -1) poemTravelers.splice(idx, 1);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function startPoemEffects() {
+      stopPoemEffects();
+      movePoemPointer(window.innerWidth / 2, window.innerHeight / 2);
+      poemRafId = requestAnimationFrame(updatePoemLighting);
+      for (let i = 0; i < 4; i++) setTimeout(spawnPoemMiniStar, i * 250);
+      poemMiniTimer = setInterval(spawnPoemMiniStar, 750);
+      poemFirstTravelTimeout = setTimeout(spawnPoemTravelingStar, 2000);
+      poemTravelTimer = setInterval(spawnPoemTravelingStar, 10000);
+    }
+
+    function stopPoemEffects() {
+      if (poemRafId) { cancelAnimationFrame(poemRafId); poemRafId = null; }
+      if (poemMiniTimer) { clearInterval(poemMiniTimer); poemMiniTimer = null; }
+      if (poemTravelTimer) { clearInterval(poemTravelTimer); poemTravelTimer = null; }
+      if (poemFirstTravelTimeout) { clearTimeout(poemFirstTravelTimeout); poemFirstTravelTimeout = null; }
+      poemAmbientEl.innerHTML = '';
+      poemModalEl.querySelectorAll('.poem-traveling-star').forEach((el) => el.remove());
+      poemTravelers.length = 0;
+    }
+
     function openModal(id) {
       document.getElementById(id).classList.add('open');
       if (id === 'modalLetter') {
@@ -700,10 +1002,12 @@
         });
       }
       if (id === 'modalStars') resetStarMap();
+      if (id === 'modalPoem') startPoemEffects();
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
+      if (id === 'modalPoem') stopPoemEffects();
     }
 
     document.querySelectorAll('.modal-overlay').forEach((ov) => {
@@ -830,7 +1134,7 @@
       pCont.innerHTML = '';
       state.poemLines.forEach((line) => {
         const p = document.createElement('p');
-        p.className = 'verse-line';
+        p.className = 'verse-line poem-lightable';
         p.textContent = line;
         pCont.appendChild(p);
       });
@@ -929,7 +1233,6 @@
       setTimeout(() => p.remove(), 800);
     }, { passive: true });
 
-    // كشف البكسل الشفاف: الضغطة تذهب فقط للعنصر الفعلي (غير الشفاف) تحت الماوس
     const stage = document.getElementById('collageStage');
     const layers = Array.from(stage.querySelectorAll('.layer-item'))
       .sort((a, b) => (parseInt(getComputedStyle(b).zIndex) || 0) - (parseInt(getComputedStyle(a).zIndex) || 0));
