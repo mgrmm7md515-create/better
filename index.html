@@ -19,12 +19,13 @@
       --gold-star: #f7e3b5;
       --rose-glow: #f4b7c9;
       --border-paper: rgba(122, 35, 53, 0.24);
-      /* ألوان نافذة القصيدة الدافئة المستوحاة من التصميم المرجعي */
-      --poem-bg: #120d09;
-      --poem-bar-bg: #0f0b07;
-      --poem-text: #e6dac4;
-      --poem-bronze: #c6a876;
-      --poem-line: rgba(198, 168, 118, 0.28);
+      /* ألوان نافذة القصيدة الدافئة */
+      --poem-sky: #070504;
+      --poem-card-bg: #0e0a07;
+      --poem-text: #ebe0cc;
+      --poem-verse: #e4d6bf;
+      --poem-gold: #ceb382;
+      --poem-line: rgba(206, 179, 130, 0.36);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -259,85 +260,148 @@
       margin-bottom: 6px;
     }
 
-    /* === نافذة القصيدة: نجوم متحركة بالخلفية لوحدها (بدون وهج) + مربع دافئ مزخرف === */
+    /* === نافذة القصيدة: نجوم متحركة بوضوح بالخلفية لوحدها (بدون وهج) + مربع دافئ نظيف بزخارف دقيقة === */
     #modalPoem {
-      background: #080604;
+      background: var(--poem-sky);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       overflow: hidden;
+      padding: 24px 18px;
     }
 
-    /* طبقة النجوم المتحركة في الخلفية الكاملة وراء المربع فقط */
-    #poemBgCanvas {
+    /* طبقة النجوم المتحركة (CSS GPU بدون أي وهج أو انقطاع) */
+    .poem-stars-layer {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      overflow: hidden;
       pointer-events: none;
       z-index: 1;
+    }
+
+    .star-plane {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      will-change: transform;
+      animation-name: starDriftDiag;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .star-plane.slow   { animation-duration: 44s; }
+    .star-plane.medium { animation-duration: 24s; }
+    .star-plane.fast   { animation-duration: 14s; }
+
+    @keyframes starDriftDiag {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-50%, 50%, 0); }
+    }
+
+    .p-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #efe2c8;
       display: block;
     }
 
-    /* مربع القصيدة المستقل بتصميم دافئ وأنيق (بدون نجوم بداخله وبدون وهج) */
-    #modalPoem .poem-dark-paper {
+    .p-star-cross {
+      position: absolute;
+      color: #f3e6cc;
+      line-height: 1;
+      font-family: serif;
+      user-select: none;
+      transform: translate(-50%, -50%);
+    }
+
+    /* غلاف النافذة: شريط أزرار خفيف خارج المربع + مربع القصيدة النظيف */
+    .poem-window-wrap {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 600px;
-      max-height: 86vh;
-      max-height: 86dvh;
-      padding: 0;
+      max-width: 530px;
+      max-height: 82vh;
+      max-height: 82dvh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      border-radius: 14px;
-      border: 1px solid rgba(198, 168, 118, 0.32);
-      background: var(--poem-bg);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+      gap: 10px;
     }
 
-    /* شريط علوي رفيع بأزرار محددة بإطار خفيف مثل التصميم المرجعي */
-    .poem-topbar {
+    /* شريط أزرار رفيع وهادئ خارج إطار القصيدة */
+    .poem-actions-row {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--poem-bar-bg);
-      border-bottom: 1px solid rgba(198, 168, 118, 0.16);
+      padding: 0 2px;
       direction: rtl;
     }
 
-    .poem-bar-btn {
+    .poem-action-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       height: 32px;
       padding: 0 14px;
       border-radius: 6px;
-      border: 1px solid rgba(198, 168, 118, 0.3);
-      background: transparent;
+      border: 1px solid rgba(206, 179, 130, 0.34);
+      background: rgba(14, 10, 7, 0.88);
       color: var(--poem-text);
       font-family: 'Tajawal', sans-serif;
       font-size: 0.82rem;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .poem-bar-btn:hover {
-      background: rgba(198, 168, 118, 0.1);
-      border-color: rgba(198, 168, 118, 0.52);
+    .poem-action-btn:hover {
+      background: rgba(206, 179, 130, 0.14);
+      border-color: rgba(206, 179, 130, 0.62);
     }
 
-    .poem-bar-close {
+    .poem-close-btn {
       width: 32px;
       padding: 0;
       font-size: 1.15rem;
       line-height: 1;
     }
 
-    /* منطقة النص القابلة للتمرير للأسفل بسلاسة */
+    /* مربع القصيدة الواحد النظيف (بدون تداخل إطارات) */
+    .poem-card {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(206, 179, 130, 0.32);
+      background: var(--poem-card-bg);
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.82);
+    }
+
+    /* زخارف زوايا رقيقة وهادئة */
+    .poem-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      color: rgba(206, 179, 130, 0.62);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .poem-corner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .poem-corner-tl { top: 8px; left: 8px; }
+    .poem-corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .poem-corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .poem-corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* مساحة القراءة القابلة للتمرير للأسفل بسلاسة */
     .poem-scroll-body {
       position: relative;
+      z-index: 3;
       flex: 1 1 auto;
       min-height: 0;
       width: 100%;
@@ -346,115 +410,84 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       touch-action: pan-y;
-      padding: 18px 18px 22px;
+      padding: 34px 28px 34px;
       text-align: center;
       scrollbar-width: thin;
-      scrollbar-color: rgba(198, 168, 118, 0.36) rgba(255, 255, 255, 0.02);
+      scrollbar-color: rgba(206, 179, 130, 0.34) transparent;
     }
 
-    .poem-scroll-body::-webkit-scrollbar { width: 6px; }
+    .poem-scroll-body::-webkit-scrollbar { width: 5px; }
     .poem-scroll-body::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 999px;
-      margin: 14px 0;
+      background: transparent;
+      margin: 16px 0;
     }
     .poem-scroll-body::-webkit-scrollbar-thumb {
-      background: rgba(198, 168, 118, 0.36);
+      background: rgba(206, 179, 130, 0.34);
       border-radius: 999px;
     }
     .poem-scroll-body::-webkit-scrollbar-thumb:hover {
-      background: rgba(198, 168, 118, 0.58);
+      background: rgba(206, 179, 130, 0.58);
     }
 
-    /* إطار داخلي كلاسيكي مع زخارف أرابيسك في الزوايا الأربع */
-    .poem-inner-frame {
-      position: relative;
-      border: 1px solid rgba(198, 168, 118, 0.22);
-      border-radius: 10px;
-      padding: 36px 26px 30px;
-      background: rgba(255, 255, 255, 0.01);
+    .poem-finial-top {
+      display: flex;
+      justify-content: center;
+      color: rgba(206, 179, 130, 0.62);
+      margin-bottom: 10px;
     }
 
-    .poem-corner {
-      position: absolute;
-      width: 30px;
-      height: 30px;
-      color: rgba(198, 168, 118, 0.68);
-      pointer-events: none;
-    }
-    .poem-corner svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .poem-corner-tl { top: 7px; left: 7px; }
-    .poem-corner-tr { top: 7px; right: 7px; transform: scaleX(-1); }
-    .poem-corner-bl { bottom: 7px; left: 7px; transform: scaleY(-1); }
-    .poem-corner-br { bottom: 7px; right: 7px; transform: scale(-1, -1); }
-
-    #modalPoem .poem-title-night {
+    .poem-title-text {
       font-family: 'Amiri', serif;
       font-weight: 400;
-      font-size: clamp(1.85rem, 4.6vw, 2.25rem);
-      line-height: 1.5;
+      font-size: clamp(1.85rem, 4.8vw, 2.3rem);
+      line-height: 1.45;
       color: var(--poem-text);
-      margin-bottom: 4px;
+      margin-bottom: 14px;
     }
 
-    /* خط أفقي ممتد تحت العنوان مع زخرفة ناعمة في الوسط */
-    .poem-divider-night {
+    /* خط أفقي ممتد وناعم تحت العنوان */
+    .poem-rule {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
-      margin: 14px auto 26px;
-      color: rgba(198, 168, 118, 0.68);
+      margin: 0 auto 28px;
+      color: rgba(206, 179, 130, 0.62);
     }
-    .poem-divider-night::before,
-    .poem-divider-night::after {
+    .poem-rule::before,
+    .poem-rule::after {
       content: '';
       flex: 1;
       height: 1px;
       background: var(--poem-line);
     }
-    .poem-divider-night svg {
-      flex: 0 0 auto;
-      display: block;
-    }
 
-    #modalPoem .verse-line {
+    .poem-card .verse-line {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.36rem, 3.8vw, 1.78rem);
+      font-weight: 400;
+      font-size: clamp(1.36rem, 3.9vw, 1.8rem);
       line-height: 2.15;
-      color: var(--poem-text);
+      color: var(--poem-verse);
       margin-bottom: 6px;
       overflow-wrap: break-word;
     }
 
     .poem-stanza-gap {
-      height: 22px;
+      height: 24px;
     }
 
-    .poem-footer-ornament {
+    .poem-finial-bottom {
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 26px auto 4px;
-      color: rgba(198, 168, 118, 0.58);
-    }
-    .poem-footer-ornament::before,
-    .poem-footer-ornament::after {
-      content: '';
-      width: 58px;
-      height: 1px;
-      background: var(--poem-line);
+      color: rgba(206, 179, 130, 0.58);
+      margin-top: 28px;
     }
 
     @media (max-width: 480px) {
-      .poem-scroll-body { padding: 14px 12px 18px; }
-      .poem-inner-frame { padding: 32px 18px 26px; }
+      #modalPoem { padding: 18px 16px; }
+      .poem-window-wrap { max-height: 78dvh; }
+      .poem-scroll-body { padding: 28px 20px 28px; }
       .poem-corner { width: 24px; height: 24px; }
     }
 
@@ -742,72 +775,81 @@
     </div>
   </div>
 
-  <!-- نافذة القصيدة: نجوم متحركة بالخلفية لوحدها (بدون وهج) + مربع دافئ مزخرف -->
+  <!-- نافذة القصيدة: نجوم متحركة بوضوح بالخلفية لوحدها + مربع دافئ هادئ بزخارف ناعمة -->
   <div class="modal-overlay" id="modalPoem">
-    <canvas id="poemBgCanvas" aria-hidden="true"></canvas>
+    <div class="poem-stars-layer" id="poemStarsLayer" aria-hidden="true">
+      <div class="star-plane slow" id="starPlaneSlow"></div>
+      <div class="star-plane medium" id="starPlaneMedium"></div>
+      <div class="star-plane fast" id="starPlaneFast"></div>
+    </div>
 
-    <div class="modal-paper poem-dark-paper" id="poemCard">
-      <div class="poem-topbar">
-        <button type="button" class="poem-bar-btn" id="copyPoemBtn">نسخ القصيدة</button>
-        <button type="button" class="poem-bar-btn poem-bar-close" onclick="closeModal('modalPoem')" aria-label="إغلاق">×</button>
+    <div class="poem-window-wrap">
+      <div class="poem-actions-row">
+        <button type="button" class="poem-action-btn" id="copyPoemBtn">نسخ القصيدة</button>
+        <button type="button" class="poem-action-btn poem-close-btn" onclick="closeModal('modalPoem')" aria-label="إغلاق">×</button>
       </div>
 
-      <div class="poem-scroll-body" id="poemScrollBody">
-        <div class="poem-inner-frame">
-          <span class="poem-corner poem-corner-tl" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 37 V10 C3 5 5 3 10 3 H37" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M8 31 V14 C8 10 10 8 14 8 H31" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6"/>
-              <path d="M3 16 C8 16 16 8 16 3" stroke="currentColor" stroke-width="1"/>
-              <path d="M13 13 L17 11 L15 15 L11 17 Z" fill="currentColor" fill-opacity="0.7"/>
-              <circle cx="7" cy="7" r="1.4" fill="currentColor" fill-opacity="0.85"/>
-            </svg>
-          </span>
-          <span class="poem-corner poem-corner-tr" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 37 V10 C3 5 5 3 10 3 H37" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M8 31 V14 C8 10 10 8 14 8 H31" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6"/>
-              <path d="M3 16 C8 16 16 8 16 3" stroke="currentColor" stroke-width="1"/>
-              <path d="M13 13 L17 11 L15 15 L11 17 Z" fill="currentColor" fill-opacity="0.7"/>
-              <circle cx="7" cy="7" r="1.4" fill="currentColor" fill-opacity="0.85"/>
-            </svg>
-          </span>
-          <span class="poem-corner poem-corner-bl" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 37 V10 C3 5 5 3 10 3 H37" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M8 31 V14 C8 10 10 8 14 8 H31" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6"/>
-              <path d="M3 16 C8 16 16 8 16 3" stroke="currentColor" stroke-width="1"/>
-              <path d="M13 13 L17 11 L15 15 L11 17 Z" fill="currentColor" fill-opacity="0.7"/>
-              <circle cx="7" cy="7" r="1.4" fill="currentColor" fill-opacity="0.85"/>
-            </svg>
-          </span>
-          <span class="poem-corner poem-corner-br" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 37 V10 C3 5 5 3 10 3 H37" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M8 31 V14 C8 10 10 8 14 8 H31" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6"/>
-              <path d="M3 16 C8 16 16 8 16 3" stroke="currentColor" stroke-width="1"/>
-              <path d="M13 13 L17 11 L15 15 L11 17 Z" fill="currentColor" fill-opacity="0.7"/>
-              <circle cx="7" cy="7" r="1.4" fill="currentColor" fill-opacity="0.85"/>
-            </svg>
-          </span>
+      <div class="poem-card" id="poemCard">
+        <!-- زخارف زوايا رقيقة وناعمة -->
+        <span class="poem-corner poem-corner-tl" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
+            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
+            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
+          </svg>
+        </span>
+        <span class="poem-corner poem-corner-tr" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
+            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
+            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
+          </svg>
+        </span>
+        <span class="poem-corner poem-corner-bl" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
+            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
+            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
+          </svg>
+        </span>
+        <span class="poem-corner poem-corner-br" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
+            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
+            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
+          </svg>
+        </span>
 
-          <h2 class="poem-title-night" id="poemTitleDisplay"></h2>
+        <div class="poem-scroll-body" id="poemScrollBody">
+          <!-- زخرفة علوية ناعمة -->
+          <div class="poem-finial-top" aria-hidden="true">
+            <svg width="160" height="20" viewBox="0 0 160 20" fill="none">
+              <path d="M10 10 C32 10 42 4 58 10 C68 13.5 74 10 80 10" stroke="currentColor" stroke-width="0.9"/>
+              <path d="M150 10 C128 10 118 4 102 10 C92 13.5 86 10 80 10" stroke="currentColor" stroke-width="0.9"/>
+              <path d="M80 3.5 L85.5 10 L80 16.5 L74.5 10 Z" stroke="currentColor" stroke-width="0.9"/>
+              <circle cx="80" cy="10" r="1.3" fill="currentColor"/>
+              <circle cx="4" cy="10" r="1" fill="currentColor" fill-opacity="0.6"/>
+              <circle cx="156" cy="10" r="1" fill="currentColor" fill-opacity="0.6"/>
+            </svg>
+          </div>
 
-          <div class="poem-divider-night" aria-hidden="true">
-            <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
-              <path d="M17 1.5 L22.5 7 L17 12.5 L11.5 7 Z" stroke="currentColor" stroke-width="1"/>
-              <circle cx="17" cy="7" r="1.6" fill="currentColor"/>
-              <circle cx="5" cy="7" r="1.2" fill="currentColor" fill-opacity="0.7"/>
-              <circle cx="29" cy="7" r="1.2" fill="currentColor" fill-opacity="0.7"/>
+          <h2 class="poem-title-text" id="poemTitleDisplay"></h2>
+
+          <div class="poem-rule" aria-hidden="true">
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+              <path d="M8 1 L13 5 L8 9 L3 5 Z" stroke="currentColor" stroke-width="0.9"/>
             </svg>
           </div>
 
           <div id="poemLinesContainer"></div>
 
-          <div class="poem-footer-ornament" aria-hidden="true">
-            <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
-              <path d="M12 1 L16 6 L12 11 L8 6 Z" stroke="currentColor" stroke-width="0.9"/>
-              <circle cx="12" cy="6" r="1.3" fill="currentColor"/>
+          <!-- زخرفة ختامية ناعمة -->
+          <div class="poem-finial-bottom" aria-hidden="true">
+            <svg width="120" height="18" viewBox="0 0 120 18" fill="none">
+              <path d="M8 9 C26 9 36 14 48 9 C53 7 57 9 60 9" stroke="currentColor" stroke-width="0.85"/>
+              <path d="M112 9 C94 9 84 14 72 9 C67 7 63 9 60 9" stroke="currentColor" stroke-width="0.85"/>
+              <path d="M60 4 L64.5 9 L60 14 L55.5 9 Z" stroke="currentColor" stroke-width="0.85"/>
+              <circle cx="60" cy="9" r="1.2" fill="currentColor"/>
             </svg>
           </div>
         </div>
@@ -937,127 +979,61 @@
     const litStars = new Set();
     const audioEl = document.getElementById('bgAudio');
 
-    /* === النجوم المتحركة في خلفية نافذة القصيدة (بدون وهج) === */
+    /* === توليد 3 طبقات نجوم CSS سلسة تتحرك قطرياً بلا توقف وبدون أي وهج === */
     const poemModalEl = document.getElementById('modalPoem');
     const poemScrollEl = document.getElementById('poemScrollBody');
-    const poemBgCanvas = document.getElementById('poemBgCanvas');
-    const poemBgCtx = poemBgCanvas.getContext('2d');
-    let poemStars = [];
-    let poemStarRaf = null;
-    let poemStarLastTime = 0;
-    let poemCanvasW = 0;
-    let poemCanvasH = 0;
+    const planeSlow = document.getElementById('starPlaneSlow');
+    const planeMedium = document.getElementById('starPlaneMedium');
+    const planeFast = document.getElementById('starPlaneFast');
 
-    function resizePoemCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      poemCanvasW = window.innerWidth;
-      poemCanvasH = window.innerHeight;
-      poemBgCanvas.width = Math.floor(poemCanvasW * dpr);
-      poemBgCanvas.height = Math.floor(poemCanvasH * dpr);
-      poemBgCanvas.style.width = poemCanvasW + 'px';
-      poemBgCanvas.style.height = poemCanvasH + 'px';
-      poemBgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    function populateStarPlane(planeEl, count, minSize, maxSize, crossChance) {
+      planeEl.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      const colors = ['#f4e8d2', '#e5d1ac', '#d7be92', '#ffffff'];
 
-    function initPoemStars() {
-      resizePoemCanvas();
-      const count = Math.min(130, Math.max(65, Math.floor((poemCanvasW * poemCanvasH) / 9000)));
-      const tints = ['#efe2c8', '#e3cfa9', '#d6bd92', '#f7f0e2'];
-      poemStars = [];
       for (let i = 0; i < count; i++) {
-        const depth = 0.35 + Math.random() * 0.9;
-        poemStars.push({
-          x: Math.random() * poemCanvasW,
-          y: Math.random() * poemCanvasH,
-          r: 0.6 + depth * 0.95,
-          vx: -14 * depth - Math.random() * 6,
-          vy: 9 * depth + Math.random() * 5,
-          alpha: 0.25 + Math.random() * 0.6,
-          twinkleSpeed: 0.8 + Math.random() * 1.6,
-          twinklePhase: Math.random() * Math.PI * 2,
-          sparkle: Math.random() < 0.14,
-          color: tints[i % tints.length]
-        });
-      }
-    }
+        const x = Math.random() * 50;
+        const y = Math.random() * 50;
+        const isCross = Math.random() < crossChance;
+        const size = minSize + Math.random() * (maxSize - minSize);
+        const opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+        const color = colors[i % colors.length];
 
-    function drawMiniSparkle(ctx, x, y, size) {
-      ctx.beginPath();
-      ctx.moveTo(x, y - size);
-      ctx.lineTo(x + size * 0.28, y - size * 0.28);
-      ctx.lineTo(x + size, y);
-      ctx.lineTo(x + size * 0.28, y + size * 0.28);
-      ctx.lineTo(x, y + size);
-      ctx.lineTo(x - size * 0.28, y + size * 0.28);
-      ctx.lineTo(x - size, y);
-      ctx.lineTo(x - size * 0.28, y - size * 0.28);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    function animatePoemStars(now) {
-      if (!poemModalEl.classList.contains('open')) {
-        poemStarRaf = null;
-        return;
-      }
-      const dt = poemStarLastTime ? Math.min(0.05, (now - poemStarLastTime) / 1000) : 0.016;
-      poemStarLastTime = now;
-
-      poemBgCtx.clearRect(0, 0, poemCanvasW, poemCanvasH);
-      const tSec = now / 1000;
-
-      for (const s of poemStars) {
-        s.x += s.vx * dt;
-        s.y += s.vy * dt;
-
-        if (s.x < -8) s.x = poemCanvasW + 8;
-        if (s.x > poemCanvasW + 8) s.x = -8;
-        if (s.y > poemCanvasH + 8) s.y = -8;
-        if (s.y < -8) s.y = poemCanvasH + 8;
-
-        const twinkle = 0.65 + 0.35 * Math.sin(tSec * s.twinkleSpeed + s.twinklePhase);
-        poemBgCtx.globalAlpha = Math.max(0.12, Math.min(0.92, s.alpha * twinkle));
-        poemBgCtx.fillStyle = s.color;
-
-        if (s.sparkle) {
-          drawMiniSparkle(poemBgCtx, s.x, s.y, s.r * 2.3);
-        } else {
-          poemBgCtx.beginPath();
-          poemBgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          poemBgCtx.fill();
+        // 4 نسخ متماثلة لضمان انتقال لا نهائي ناعم بدون أي قفزة
+        const offsets = [[0, 0], [50, 0], [0, 50], [50, 50]];
+        for (const [ox, oy] of offsets) {
+          const el = document.createElement('span');
+          if (isCross) {
+            el.className = 'p-star-cross';
+            el.textContent = '✦';
+            el.style.fontSize = (size * 3.8).toFixed(1) + 'px';
+          } else {
+            el.className = 'p-star';
+            el.style.width = size.toFixed(1) + 'px';
+            el.style.height = size.toFixed(1) + 'px';
+            el.style.background = color;
+          }
+          el.style.left = (x + ox).toFixed(2) + '%';
+          el.style.top = (y + oy).toFixed(2) + '%';
+          el.style.opacity = opacity;
+          el.style.color = color;
+          frag.appendChild(el);
         }
       }
-
-      poemBgCtx.globalAlpha = 1;
-      poemStarRaf = requestAnimationFrame(animatePoemStars);
+      planeEl.appendChild(frag);
     }
 
-    function startPoemStars() {
-      stopPoemStars();
-      initPoemStars();
-      poemStarLastTime = 0;
-      poemStarRaf = requestAnimationFrame(animatePoemStars);
+    function buildPoemStars() {
+      populateStarPlane(planeSlow, 22, 1.4, 2.0, 0.08);
+      populateStarPlane(planeMedium, 18, 1.8, 2.6, 0.14);
+      populateStarPlane(planeFast, 12, 2.2, 3.2, 0.22);
     }
 
-    function stopPoemStars() {
-      if (poemStarRaf) {
-        cancelAnimationFrame(poemStarRaf);
-        poemStarRaf = null;
-      }
-      poemBgCtx.clearRect(0, 0, poemBgCanvas.width, poemBgCanvas.height);
+    function clearPoemStars() {
+      planeSlow.innerHTML = '';
+      planeMedium.innerHTML = '';
+      planeFast.innerHTML = '';
     }
-
-    window.addEventListener('resize', () => {
-      if (poemModalEl.classList.contains('open')) {
-        const oldW = poemCanvasW || 1;
-        const oldH = poemCanvasH || 1;
-        resizePoemCanvas();
-        poemStars.forEach((s) => {
-          s.x = (s.x / oldW) * poemCanvasW;
-          s.y = (s.y / oldH) * poemCanvasH;
-        });
-      }
-    });
 
     function openModal(id) {
       document.getElementById(id).classList.add('open');
@@ -1071,14 +1047,14 @@
       if (id === 'modalStars') resetStarMap();
       if (id === 'modalPoem') {
         poemScrollEl.scrollTop = 0;
-        startPoemStars();
+        buildPoemStars();
       }
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
       if (id === 'modalPoem') {
-        stopPoemStars();
+        clearPoemStars();
       }
     }
 
