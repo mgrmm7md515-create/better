@@ -19,7 +19,6 @@
       --gold-star: #f7e3b5;
       --rose-glow: #f4b7c9;
       --border-paper: rgba(122, 35, 53, 0.24);
-      /* ألوان نافذة القصيدة وشاشة التحميل الدافئة */
       --poem-sky: #070504;
       --poem-card-bg: #0e0a07;
       --poem-text: #ebe0cc;
@@ -46,14 +45,13 @@
       perspective: 1200px;
     }
 
-    body.is-loading {
-      overflow: hidden;
-    }
+    body.is-loading { overflow: hidden; }
+    body.is-recipient .editor-toggle { display: none !important; }
 
     .font-poem { font-family: 'Amiri', serif; }
     .font-letter { font-family: 'Amiri', serif; }
 
-    /* === شاشة التحميل قبل الدخول على الصورة === */
+    /* شاشة التحميل */
     .preloader-screen {
       position: fixed;
       inset: 0;
@@ -84,81 +82,17 @@
       align-items: center;
     }
 
-    .preloader-ornament {
-      color: rgba(206, 179, 130, 0.65);
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: center;
-    }
+    .preloader-ornament { color: rgba(206, 179, 130, 0.65); margin-bottom: 14px; display: flex; justify-content: center; }
+    .preloader-initials { font-family: 'Amiri', serif; font-size: clamp(2.1rem, 6vw, 2.7rem); letter-spacing: 3px; color: var(--poem-text); direction: ltr; line-height: 1.2; margin-bottom: 6px; }
+    .preloader-title { font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(1.3rem, 4vw, 1.55rem); color: var(--poem-gold); margin-bottom: 18px; }
+    .preloader-divider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 150px; margin-bottom: 24px; color: rgba(206, 179, 130, 0.55); }
+    .preloader-divider::before, .preloader-divider::after { content: ''; flex: 1; height: 1px; background: var(--poem-line); }
+    .preloader-bar-track { width: min(240px, 72vw); height: 2px; background: rgba(206, 179, 130, 0.18); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .preloader-bar-fill { width: 0%; height: 100%; background: var(--poem-gold); border-radius: 999px; transition: width 0.35s ease; }
+    .preloader-meta { display: flex; align-items: center; justify-content: space-between; width: min(240px, 72vw); font-size: 0.82rem; color: rgba(235, 224, 204, 0.72); }
+    .preloader-percent { direction: ltr; font-variant-numeric: tabular-nums; color: var(--poem-gold); }
 
-    .preloader-initials {
-      font-family: 'Amiri', serif;
-      font-size: clamp(2.1rem, 6vw, 2.7rem);
-      letter-spacing: 3px;
-      color: var(--poem-text);
-      direction: ltr;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .preloader-title {
-      font-family: 'Amiri', serif;
-      font-weight: 400;
-      font-size: clamp(1.3rem, 4vw, 1.55rem);
-      color: var(--poem-gold);
-      margin-bottom: 18px;
-    }
-
-    .preloader-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 150px;
-      margin-bottom: 24px;
-      color: rgba(206, 179, 130, 0.55);
-    }
-    .preloader-divider::before,
-    .preloader-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--poem-line);
-    }
-
-    .preloader-bar-track {
-      width: min(240px, 72vw);
-      height: 2px;
-      background: rgba(206, 179, 130, 0.18);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .preloader-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--poem-gold);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .preloader-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: min(240px, 72vw);
-      font-size: 0.82rem;
-      color: rgba(235, 224, 204, 0.72);
-    }
-
-    .preloader-percent {
-      direction: ltr;
-      font-variant-numeric: tabular-nums;
-      color: var(--poem-gold);
-    }
-
-    /* مسرح الكولاج متعدد الطبقات */
+    /* مسرح الكولاج */
     .collage-stage {
       position: relative;
       width: 100%;
@@ -174,48 +108,11 @@
       transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    body.is-loading .collage-stage {
-      opacity: 0;
-      transform: scale(0.985);
-      pointer-events: none;
-    }
-
-    .layer-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-      transform: scale(1.01);
-      z-index: 1;
-    }
-
-    .layer-item {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
-      transform-origin: center center;
-      will-change: transform, filter;
-      pointer-events: none;
-    }
-
-    .layer-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-    }
-
-    .layer-item.is-hovered {
-      filter: drop-shadow(0 16px 26px rgba(122, 35, 53, 0.42)) brightness(1.05);
-      z-index: 25 !important;
-      transform: scale(1.03);
-    }
+    body.is-loading .collage-stage { opacity: 0; transform: scale(0.985); pointer-events: none; }
+    .layer-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform: scale(1.01); z-index: 1; }
+    .layer-item { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease; transform-origin: center center; will-change: transform, filter; pointer-events: none; }
+    .layer-item img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .layer-item.is-hovered { filter: drop-shadow(0 16px 26px rgba(122, 35, 53, 0.42)) brightness(1.05); z-index: 25 !important; transform: scale(1.03); }
 
     .layer-tip {
       position: absolute;
@@ -235,30 +132,16 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
-    .layer-item.is-hovered .layer-tip {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-
-    .layer-night-right { z-index: 3; }
-    .layer-night-left { z-index: 3; }
+    .layer-item.is-hovered .layer-tip { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    .layer-night-right, .layer-night-left { z-index: 3; }
     .layer-title { z-index: 6; }
     .layer-flower { z-index: 9; }
     .layer-couple { z-index: 10; }
 
     /* أثر اللمس */
     .touch-trail { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
-    .trail-particle {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      background: radial-gradient(circle, #fff 0%, #f4b7c9 65%, transparent 100%);
-      animation: trailFade 0.8s ease-out forwards;
-    }
-    @keyframes trailFade {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
-      100% { transform: translate(-50%, -65px) scale(0.15); opacity: 0; }
-    }
+    .trail-particle { position: fixed; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fff 0%, #f4b7c9 65%, transparent 100%); animation: trailFade 0.8s ease-out forwards; }
+    @keyframes trailFade { 0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; } 100% { transform: translate(-50%, -65px) scale(0.15); opacity: 0; } }
 
     /* النوافذ المنبثقة */
     .modal-overlay {
@@ -274,10 +157,7 @@
       -webkit-backdrop-filter: blur(6px);
     }
     .modal-overlay.open { display: flex; animation: modalIn 0.3s ease; }
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
 
     .modal-paper {
       width: 100%;
@@ -293,314 +173,59 @@
       position: relative;
     }
 
-    /* زينة فاخرة للرسالة والهمسة السرية */
     .modal-ornate {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(244, 183, 201, 0.22), transparent 55%),
-        radial-gradient(circle at 50% 100%, rgba(122, 35, 53, 0.08), transparent 55%),
-        linear-gradient(170deg, #fffaf5, var(--paper-aged));
+      background: radial-gradient(circle at 50% 0%, rgba(244, 183, 201, 0.22), transparent 55%), radial-gradient(circle at 50% 100%, rgba(122, 35, 53, 0.08), transparent 55%), linear-gradient(170deg, #fffaf5, var(--paper-aged));
       border: 1.5px solid rgba(122, 35, 53, 0.32);
       padding: 40px 28px 34px;
     }
 
-    .ornate-inner {
-      border: 1px solid rgba(122, 35, 53, 0.18);
-      border-radius: 14px;
-      padding: 28px 20px;
-      position: relative;
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .corner-ornament {
-      position: absolute;
-      color: rgba(122, 35, 53, 0.55);
-      font-size: 0.95rem;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .corner-tl { top: 8px; left: 10px; }
-    .corner-tr { top: 8px; right: 10px; }
-    .corner-bl { bottom: 8px; left: 10px; }
-    .corner-br { bottom: 8px; right: 10px; }
-
-    .ornate-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px auto 18px;
-      color: rgba(122, 35, 53, 0.55);
-      font-size: 0.85rem;
-    }
-    .ornate-divider::before,
-    .ornate-divider::after {
-      content: '';
-      height: 1px;
-      width: 56px;
-      background: linear-gradient(90deg, transparent, rgba(122, 35, 53, 0.45), transparent);
-    }
+    .ornate-inner { border: 1px solid rgba(122, 35, 53, 0.18); border-radius: 14px; padding: 28px 20px; position: relative; background: rgba(255, 255, 255, 0.35); }
+    .corner-ornament { position: absolute; color: rgba(122, 35, 53, 0.55); font-size: 0.95rem; line-height: 1; pointer-events: none; }
+    .corner-tl { top: 8px; left: 10px; } .corner-tr { top: 8px; right: 10px; } .corner-bl { bottom: 8px; left: 10px; } .corner-br { bottom: 8px; right: 10px; }
+    .ornate-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto 18px; color: rgba(122, 35, 53, 0.55); font-size: 0.85rem; }
+    .ornate-divider::before, .ornate-divider::after { content: ''; height: 1px; width: 56px; background: linear-gradient(90deg, transparent, rgba(122, 35, 53, 0.45), transparent); }
 
     .modal-night {
-      background:
-        radial-gradient(circle at 20% 20%, rgba(244, 183, 201, 0.08), transparent 40%),
-        radial-gradient(circle at 80% 75%, rgba(247, 227, 181, 0.08), transparent 45%),
-        radial-gradient(circle at 50% 35%, var(--night-mid), var(--night-deep));
+      background: radial-gradient(circle at 20% 20%, rgba(244, 183, 201, 0.08), transparent 40%), radial-gradient(circle at 80% 75%, rgba(247, 227, 181, 0.08), transparent 45%), radial-gradient(circle at 50% 35%, var(--night-mid), var(--night-deep));
       color: var(--gold-star);
       border-color: rgba(247, 227, 181, 0.28);
       overflow: hidden;
     }
 
-    .close-btn {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border-paper);
-      background: rgba(255, 255, 255, 0.86);
-      color: var(--ink-burgundy);
-      font-size: 1.05rem;
-      cursor: pointer;
-      z-index: 20;
-    }
-    .modal-night .close-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--gold-star);
-      border-color: rgba(247, 227, 181, 0.32);
-    }
+    .close-btn { position: absolute; top: 14px; left: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-paper); background: rgba(255, 255, 255, 0.86); color: var(--ink-burgundy); font-size: 1.05rem; cursor: pointer; z-index: 20; }
+    .modal-night .close-btn { background: rgba(255, 255, 255, 0.14); color: var(--gold-star); border-color: rgba(247, 227, 181, 0.32); }
+    .verse-line { font-family: 'Amiri', serif; font-size: clamp(1.35rem, 3.6vw, 1.8rem); line-height: 2.2; color: var(--ink-burgundy); margin-bottom: 6px; }
 
-    .verse-line {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.35rem, 3.6vw, 1.8rem);
-      line-height: 2.2;
-      color: var(--ink-burgundy);
-      margin-bottom: 6px;
-    }
+    /* نافذة القصيدة */
+    #modalPoem { background: var(--poem-sky); backdrop-filter: none; -webkit-backdrop-filter: none; overflow: hidden; padding: 24px 18px; }
+    .poem-stars-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    .star-plane { position: absolute; top: -100%; left: 0; width: 200%; height: 200%; will-change: transform; animation-name: starDriftDiag; animation-timing-function: linear; animation-iteration-count: infinite; }
+    .star-plane.slow { animation-duration: 44s; } .star-plane.medium { animation-duration: 24s; } .star-plane.fast { animation-duration: 14s; }
+    @keyframes starDriftDiag { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 50%, 0); } }
+    .p-star { position: absolute; border-radius: 50%; background: #efe2c8; display: block; }
+    .p-star-cross { position: absolute; color: #f3e6cc; line-height: 1; font-family: serif; user-select: none; transform: translate(-50%, -50%); }
 
-    /* === نافذة القصيدة: نجوم متحركة بوضوح بالخلفية لوحدها (بدون وهج) + مربع دافئ نظيف بزخارف دقيقة === */
-    #modalPoem {
-      background: var(--poem-sky);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      overflow: hidden;
-      padding: 24px 18px;
-    }
+    .poem-window-wrap { position: relative; z-index: 2; width: 100%; max-width: 530px; max-height: 82vh; max-height: 82dvh; display: flex; flex-direction: column; gap: 10px; }
+    .poem-actions-row { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; direction: rtl; }
+    .poem-actions-group { display: flex; align-items: center; gap: 8px; }
+    .poem-action-btn { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(206, 179, 130, 0.34); background: rgba(14, 10, 7, 0.88); color: var(--poem-text); font-family: 'Tajawal', sans-serif; font-size: 0.82rem; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+    .poem-action-btn:hover { background: rgba(206, 179, 130, 0.14); border-color: rgba(206, 179, 130, 0.62); }
+    .poem-close-btn { width: 32px; padding: 0; font-size: 1.15rem; line-height: 1; }
 
-    /* طبقة النجوم المتحركة (CSS GPU بدون أي وهج أو انقطاع) */
-    .poem-stars-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
+    .poem-card { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; border: 1px solid rgba(206, 179, 130, 0.32); background: var(--poem-card-bg); box-shadow: 0 22px 58px rgba(0, 0, 0, 0.82); }
+    .poem-corner { position: absolute; width: 28px; height: 28px; color: rgba(206, 179, 130, 0.62); pointer-events: none; z-index: 4; }
+    .poem-corner svg { width: 100%; height: 100%; display: block; }
+    .poem-corner-tl { top: 8px; left: 8px; } .poem-corner-tr { top: 8px; right: 8px; transform: scaleX(-1); } .poem-corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); } .poem-corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
-    .star-plane {
-      position: absolute;
-      top: -100%;
-      left: 0;
-      width: 200%;
-      height: 200%;
-      will-change: transform;
-      animation-name: starDriftDiag;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
-
-    .star-plane.slow   { animation-duration: 44s; }
-    .star-plane.medium { animation-duration: 24s; }
-    .star-plane.fast   { animation-duration: 14s; }
-
-    @keyframes starDriftDiag {
-      from { transform: translate3d(0, 0, 0); }
-      to   { transform: translate3d(-50%, 50%, 0); }
-    }
-
-    .p-star {
-      position: absolute;
-      border-radius: 50%;
-      background: #efe2c8;
-      display: block;
-    }
-
-    .p-star-cross {
-      position: absolute;
-      color: #f3e6cc;
-      line-height: 1;
-      font-family: serif;
-      user-select: none;
-      transform: translate(-50%, -50%);
-    }
-
-    /* غلاف النافذة: شريط أزرار خفيف خارج المربع + مربع القصيدة النظيف */
-    .poem-window-wrap {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 530px;
-      max-height: 82vh;
-      max-height: 82dvh;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* شريط أزرار رفيع وهادئ خارج إطار القصيدة */
-    .poem-actions-row {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2px;
-      direction: rtl;
-    }
-
-    .poem-action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 32px;
-      padding: 0 14px;
-      border-radius: 6px;
-      border: 1px solid rgba(206, 179, 130, 0.34);
-      background: rgba(14, 10, 7, 0.88);
-      color: var(--poem-text);
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .poem-action-btn:hover {
-      background: rgba(206, 179, 130, 0.14);
-      border-color: rgba(206, 179, 130, 0.62);
-    }
-
-    .poem-close-btn {
-      width: 32px;
-      padding: 0;
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-
-    /* مربع القصيدة الواحد النظيف (بدون تداخل إطارات) */
-    .poem-card {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border-radius: 12px;
-      border: 1px solid rgba(206, 179, 130, 0.32);
-      background: var(--poem-card-bg);
-      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.82);
-    }
-
-    /* زخارف زوايا رقيقة وهادئة */
-    .poem-corner {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      color: rgba(206, 179, 130, 0.62);
-      pointer-events: none;
-      z-index: 4;
-    }
-    .poem-corner svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .poem-corner-tl { top: 8px; left: 8px; }
-    .poem-corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    .poem-corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    .poem-corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
-
-    /* مساحة القراءة القابلة للتمرير للأسفل بسلاسة */
-    .poem-scroll-body {
-      position: relative;
-      z-index: 3;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      touch-action: pan-y;
-      padding: 34px 28px 34px;
-      text-align: center;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(206, 179, 130, 0.34) transparent;
-    }
-
-    .poem-scroll-body::-webkit-scrollbar { width: 5px; }
-    .poem-scroll-body::-webkit-scrollbar-track {
-      background: transparent;
-      margin: 16px 0;
-    }
-    .poem-scroll-body::-webkit-scrollbar-thumb {
-      background: rgba(206, 179, 130, 0.34);
-      border-radius: 999px;
-    }
-    .poem-scroll-body::-webkit-scrollbar-thumb:hover {
-      background: rgba(206, 179, 130, 0.58);
-    }
-
-    .poem-finial-top {
-      display: flex;
-      justify-content: center;
-      color: rgba(206, 179, 130, 0.62);
-      margin-bottom: 10px;
-    }
-
-    .poem-title-text {
-      font-family: 'Amiri', serif;
-      font-weight: 400;
-      font-size: clamp(1.85rem, 4.8vw, 2.3rem);
-      line-height: 1.45;
-      color: var(--poem-text);
-      margin-bottom: 14px;
-    }
-
-    /* خط أفقي ممتد وناعم تحت العنوان */
-    .poem-rule {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      margin: 0 auto 28px;
-      color: rgba(206, 179, 130, 0.62);
-    }
-    .poem-rule::before,
-    .poem-rule::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--poem-line);
-    }
-
-    .poem-card .verse-line {
-      font-family: 'Amiri', serif;
-      font-weight: 400;
-      font-size: clamp(1.36rem, 3.9vw, 1.8rem);
-      line-height: 2.15;
-      color: var(--poem-verse);
-      margin-bottom: 6px;
-      overflow-wrap: break-word;
-    }
-
-    .poem-stanza-gap {
-      height: 24px;
-    }
-
-    .poem-finial-bottom {
-      display: flex;
-      justify-content: center;
-      color: rgba(206, 179, 130, 0.58);
-      margin-top: 28px;
-    }
+    .poem-scroll-body { position: relative; z-index: 3; flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; padding: 34px 28px 34px; text-align: center; scrollbar-width: thin; scrollbar-color: rgba(206, 179, 130, 0.34) transparent; }
+    .poem-finial-top { display: flex; justify-content: center; color: rgba(206, 179, 130, 0.62); margin-bottom: 10px; }
+    .poem-title-text { font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(1.85rem, 4.8vw, 2.3rem); line-height: 1.45; color: var(--poem-text); margin-bottom: 14px; }
+    .poem-rule { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 0 auto 28px; color: rgba(206, 179, 130, 0.62); }
+    .poem-rule::before, .poem-rule::after { content: ''; flex: 1; height: 1px; background: var(--poem-line); }
+    .poem-card .verse-line { font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(1.36rem, 3.9vw, 1.8rem); line-height: 2.15; color: var(--poem-verse); margin-bottom: 6px; overflow-wrap: break-word; }
+    .poem-stanza-gap { height: 24px; }
+    .poem-finial-bottom { display: flex; justify-content: center; color: rgba(206, 179, 130, 0.58); margin-top: 28px; }
+    .poem-audio-note { margin-top: 12px; font-size: 0.8rem; color: rgba(206, 179, 130, 0.78); }
 
     @media (max-width: 480px) {
       #modalPoem { padding: 18px 16px; }
@@ -609,238 +234,44 @@
       .poem-corner { width: 24px; height: 24px; }
     }
 
-    /* التوقيع الخطي */
     .signature-svg { width: 190px; height: 64px; margin: 6px auto 0; display: block; }
-    .sig-path {
-      fill: none;
-      stroke: var(--ink-burgundy);
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      transition: stroke-dashoffset 2s ease;
-    }
+    .sig-path { fill: none; stroke: var(--ink-burgundy); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 2s ease; }
     .sig-path.drawn { stroke-dashoffset: 0; }
 
-    /* === تصميم قلب النجوم === */
-    .sky-container {
-      width: 100%;
-      max-width: 340px;
-      height: 280px;
-      position: relative;
-      margin: 14px auto 0;
-      transition: transform 0.6s ease;
-    }
-
-    .sky-container.heart-complete {
-      animation: heartBeatOnce 1.1s ease-in-out 1;
-    }
-
-    @keyframes heartBeatOnce {
-      0% { transform: scale(1); }
-      30% { transform: scale(1.07); }
-      55% { transform: scale(0.98); }
-      80% { transform: scale(1.04); }
-      100% { transform: scale(1); }
-    }
-
-    .sky-svg {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      overflow: visible;
-    }
-
-    .constellation-line {
-      stroke: url(#heartLineGrad);
-      stroke-width: 2.6;
-      stroke-linecap: round;
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
-      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 0 6px rgba(244, 183, 201, 0.65));
-    }
+    /* قلب النجوم */
+    .sky-container { width: 100%; max-width: 340px; height: 280px; position: relative; margin: 14px auto 0; transition: transform 0.6s ease; }
+    .sky-container.heart-complete { animation: heartBeatOnce 1.1s ease-in-out 1; }
+    @keyframes heartBeatOnce { 0% { transform: scale(1); } 30% { transform: scale(1.07); } 55% { transform: scale(0.98); } 80% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    .sky-svg { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: visible; }
+    .constellation-line { stroke: url(#heartLineGrad); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(244, 183, 201, 0.65)); }
     .constellation-line.connected { stroke-dashoffset: 0; }
+    .stardust { position: absolute; inset: 0; pointer-events: none; z-index: 1; background-image: radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.65), transparent), radial-gradient(1px 1px at 82% 18%, rgba(247,227,181,0.7), transparent), radial-gradient(1.5px 1.5px at 26% 78%, rgba(244,183,201,0.55), transparent), radial-gradient(1px 1px at 74% 80%, rgba(255,255,255,0.6), transparent), radial-gradient(1px 1px at 10% 56%, rgba(247,227,181,0.5), transparent), radial-gradient(1.5px 1.5px at 90% 48%, rgba(244,183,201,0.6), transparent), radial-gradient(1px 1px at 48% 10%, rgba(255,255,255,0.55), transparent); }
+    .heart-initials { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); font-family: 'Amiri', serif; font-size: 2.1rem; letter-spacing: 2px; color: var(--gold-star); opacity: 0.14; pointer-events: none; z-index: 3; transition: opacity 0.6s ease, text-shadow 0.6s ease, transform 0.6s ease; direction: ltr; white-space: nowrap; }
+    .heart-initials.glow-max { opacity: 1 !important; transform: translate(-50%, -50%) scale(1.08); text-shadow: 0 0 14px rgba(247, 227, 181, 0.9), 0 0 28px rgba(244, 183, 201, 0.75); }
+    .interactive-star { position: absolute; width: 42px; height: 42px; transform: translate(-50%, -50%); z-index: 10; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
+    .star-glyph { font-size: 1.4rem; color: rgba(247, 227, 181, 0.72); transition: transform 0.35s ease, color 0.35s ease, text-shadow 0.35s ease; animation: twinkle 2.5s infinite alternate; }
+    .interactive-star:hover .star-glyph { transform: scale(1.25); color: #fff; }
+    .interactive-star.locked .star-glyph { color: rgba(200, 190, 210, 0.34); font-size: 1.05rem; animation: none; }
+    .interactive-star.active .star-glyph { color: #fff; font-size: 1.55rem; text-shadow: 0 0 12px #f7e3b5, 0 0 24px #f4b7c9; animation: none; }
+    @keyframes twinkle { 0% { opacity: 0.45; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.12); } }
 
-    .stardust {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background-image:
-        radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1px 1px at 82% 18%, rgba(247,227,181,0.7), transparent),
-        radial-gradient(1.5px 1.5px at 26% 78%, rgba(244,183,201,0.55), transparent),
-        radial-gradient(1px 1px at 74% 80%, rgba(255,255,255,0.6), transparent),
-        radial-gradient(1px 1px at 10% 56%, rgba(247,227,181,0.5), transparent),
-        radial-gradient(1.5px 1.5px at 90% 48%, rgba(244,183,201,0.6), transparent),
-        radial-gradient(1px 1px at 48% 10%, rgba(255,255,255,0.55), transparent);
-    }
+    .star-message-stage { margin: 10px auto 0; min-height: 68px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(247, 227, 181, 0.28); display: flex; align-items: center; justify-content: center; position: relative; transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease; }
+    .star-message-stage.complete { background: rgba(247, 227, 181, 0.14); border-color: rgba(247, 227, 181, 0.8); box-shadow: 0 0 28px rgba(244, 183, 201, 0.26); }
+    .star-message-text { font-family: 'Amiri', serif; font-size: 1.2rem; line-height: 1.7; color: var(--gold-star); transition: opacity 0.28s ease, transform 0.28s ease; }
+    .star-message-text.switching { opacity: 0; transform: translateY(6px); }
+    .star-progress { margin-top: 8px; font-size: 0.8rem; color: rgba(220, 208, 214, 0.78); }
 
-    .heart-initials {
-      position: absolute;
-      top: 44%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: 'Amiri', serif;
-      font-size: 2.1rem;
-      letter-spacing: 2px;
-      color: var(--gold-star);
-      opacity: 0.14;
-      pointer-events: none;
-      z-index: 3;
-      transition: opacity 0.6s ease, text-shadow 0.6s ease, transform 0.6s ease;
-      direction: ltr;
-      white-space: nowrap;
-    }
-
-    .heart-initials.glow-max {
-      opacity: 1 !important;
-      transform: translate(-50%, -50%) scale(1.08);
-      text-shadow: 0 0 14px rgba(247, 227, 181, 0.9), 0 0 28px rgba(244, 183, 201, 0.75);
-    }
-
-    .interactive-star {
-      position: absolute;
-      width: 42px;
-      height: 42px;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .star-glyph {
-      font-size: 1.4rem;
-      color: rgba(247, 227, 181, 0.72);
-      transition: transform 0.35s ease, color 0.35s ease, text-shadow 0.35s ease;
-      animation: twinkle 2.5s infinite alternate;
-    }
-
-    .interactive-star:hover .star-glyph {
-      transform: scale(1.25);
-      color: #fff;
-    }
-
-    .interactive-star.locked .star-glyph {
-      color: rgba(200, 190, 210, 0.34);
-      font-size: 1.05rem;
-      animation: none;
-    }
-
-    .interactive-star.active .star-glyph {
-      color: #fff;
-      font-size: 1.55rem;
-      text-shadow: 0 0 12px #f7e3b5, 0 0 24px #f4b7c9;
-      animation: none;
-    }
-
-    @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.12); }
-    }
-
-    .star-message-stage {
-      margin: 10px auto 0;
-      min-height: 68px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(247, 227, 181, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    .star-message-stage.complete {
-      background: rgba(247, 227, 181, 0.14);
-      border-color: rgba(247, 227, 181, 0.8);
-      box-shadow: 0 0 28px rgba(244, 183, 201, 0.26);
-    }
-
-    .star-message-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.2rem;
-      line-height: 1.7;
-      color: var(--gold-star);
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .star-message-text.switching {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    .star-progress {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: rgba(220, 208, 214, 0.78);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border-paper);
-      background: var(--ink-burgundy);
-      color: #fff;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.94rem;
-      cursor: pointer;
-      margin-top: 16px;
-    }
-
-    .editor-toggle {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      z-index: 50;
-      padding: 6px 14px;
-      font-size: 0.8rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(24, 19, 38, 0.72);
-      color: #f7e3b5;
-      cursor: pointer;
-    }
-
-    .section-divider {
-      margin: 16px 0 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-paper);
-      color: var(--ink-burgundy);
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-align: right;
-    }
-
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--border-paper); background: var(--ink-burgundy); color: #fff; font-family: 'Tajawal', sans-serif; font-size: 0.94rem; cursor: pointer; margin-top: 16px; }
+    .btn-secondary { background: transparent; color: var(--ink-burgundy); margin-right: 8px; }
+    .editor-toggle { position: fixed; bottom: 14px; left: 14px; z-index: 50; padding: 6px 14px; font-size: 0.8rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(24, 19, 38, 0.72); color: #f7e3b5; cursor: pointer; }
+    .section-divider { margin: 16px 0 12px; padding-top: 12px; border-top: 1px dashed var(--border-paper); color: var(--ink-burgundy); font-weight: 700; font-size: 0.92rem; text-align: right; }
     .field-group { margin-bottom: 12px; text-align: right; }
     label { display: block; margin-bottom: 4px; color: var(--ink-muted); font-size: 0.85rem; }
-    input[type="text"], input[type="range"], textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-paper);
-      background: #fff;
-      color: var(--ink-dark);
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.9rem;
-    }
+    input[type="text"], input[type="range"], textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-paper); background: #fff; color: var(--ink-dark); font-family: 'Tajawal', sans-serif; font-size: 0.9rem; }
     textarea { min-height: 82px; }
   </style>
 </head>
 <body class="is-loading">
-  <!-- شاشة التحميل قبل الدخول على الصورة -->
   <div class="preloader-screen" id="preloaderScreen" role="status" aria-live="polite">
     <div class="preloader-content">
       <div class="preloader-ornament" aria-hidden="true">
@@ -872,27 +303,22 @@
 
   <div class="collage-stage" id="collageStage">
     <img src="cover.jpeg" alt="ديسمبر وأنتِ" class="layer-bg" />
-
     <div class="layer-item layer-night-right" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
       <img src="night-right.png" alt="السماء الليلية" />
       <span class="layer-tip">بوابة سمائنا ✦</span>
     </div>
-
     <div class="layer-item layer-night-left" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
       <img src="night-left.png" alt="السماء الليلية" />
       <span class="layer-tip">بوابة سمائنا ✦</span>
     </div>
-
     <div class="layer-item layer-title" onclick="openModal('modalLetter')" aria-label="الرسالة">
       <img src="title-paper.png" alt="ديسمبر وأنتِ" />
       <span class="layer-tip">اقرئي الرسالة</span>
     </div>
-
     <div class="layer-item layer-flower" onclick="openModal('modalSecret')" aria-label="همسة سرية">
       <img src="flower-top.png" alt="الوردة الحمراء" />
       <span class="layer-tip">همسة سرية ✦</span>
     </div>
-
     <div class="layer-item layer-couple" onclick="openPoemAndMusic()" aria-label="القصيدة واللحن">
       <img src="couple.png" alt="الحبيبين" />
       <span class="layer-tip">القصيدة واللحن ♪</span>
@@ -908,9 +334,7 @@
         <span class="corner-ornament corner-tr" aria-hidden="true">✦</span>
         <span class="corner-ornament corner-bl" aria-hidden="true">✦</span>
         <span class="corner-ornament corner-br" aria-hidden="true">✦</span>
-
         <div id="letterLinesContainer"></div>
-
         <div class="ornate-divider" aria-hidden="true">✦</div>
         <svg class="signature-svg" viewBox="0 0 240 80" aria-label="توقيع d و m">
           <path class="sig-path" d="M35 56 C35 28, 72 28, 72 56 C72 64, 52 64, 52 44 C52 24, 72 18, 72 18 L72 62" />
@@ -921,7 +345,7 @@
     </div>
   </div>
 
-  <!-- نافذة القصيدة: نجوم متحركة بوضوح بالخلفية لوحدها + مربع دافئ هادئ بزخارف ناعمة -->
+  <!-- نافذة القصيدة -->
   <div class="modal-overlay" id="modalPoem">
     <div class="poem-stars-layer" id="poemStarsLayer" aria-hidden="true">
       <div class="star-plane slow" id="starPlaneSlow"></div>
@@ -931,65 +355,32 @@
 
     <div class="poem-window-wrap">
       <div class="poem-actions-row">
-        <button type="button" class="poem-action-btn" id="copyPoemBtn">نسخ القصيدة</button>
+        <div class="poem-actions-group">
+          <button type="button" class="poem-action-btn" id="copyPoemBtn">نسخ القصيدة</button>
+          <button type="button" class="poem-action-btn" id="toggleAudioBtn">تشغيل اللحن ♪</button>
+        </div>
         <button type="button" class="poem-action-btn poem-close-btn" onclick="closeModal('modalPoem')" aria-label="إغلاق">×</button>
       </div>
 
       <div class="poem-card" id="poemCard">
-        <!-- زخارف زوايا رقيقة وناعمة -->
-        <span class="poem-corner poem-corner-tl" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
-            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
-            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
-          </svg>
-        </span>
-        <span class="poem-corner poem-corner-tr" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
-            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
-            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
-          </svg>
-        </span>
-        <span class="poem-corner poem-corner-bl" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
-            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
-            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
-          </svg>
-        </span>
-        <span class="poem-corner poem-corner-br" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/>
-            <path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
-            <circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/>
-          </svg>
-        </span>
+        <span class="poem-corner poem-corner-tl" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-tr" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-bl" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-br" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
 
         <div class="poem-scroll-body" id="poemScrollBody">
-          <!-- زخرفة علوية ناعمة -->
           <div class="poem-finial-top" aria-hidden="true">
             <svg width="160" height="20" viewBox="0 0 160 20" fill="none">
               <path d="M10 10 C32 10 42 4 58 10 C68 13.5 74 10 80 10" stroke="currentColor" stroke-width="0.9"/>
               <path d="M150 10 C128 10 118 4 102 10 C92 13.5 86 10 80 10" stroke="currentColor" stroke-width="0.9"/>
               <path d="M80 3.5 L85.5 10 L80 16.5 L74.5 10 Z" stroke="currentColor" stroke-width="0.9"/>
               <circle cx="80" cy="10" r="1.3" fill="currentColor"/>
-              <circle cx="4" cy="10" r="1" fill="currentColor" fill-opacity="0.6"/>
-              <circle cx="156" cy="10" r="1" fill="currentColor" fill-opacity="0.6"/>
             </svg>
           </div>
-
           <h2 class="poem-title-text" id="poemTitleDisplay"></h2>
-
-          <div class="poem-rule" aria-hidden="true">
-            <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
-              <path d="M8 1 L13 5 L8 9 L3 5 Z" stroke="currentColor" stroke-width="0.9"/>
-            </svg>
-          </div>
-
+          <div class="poem-rule" aria-hidden="true"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M8 1 L13 5 L8 9 L3 5 Z" stroke="currentColor" stroke-width="0.9"/></svg></div>
           <div id="poemLinesContainer"></div>
-
-          <!-- زخرفة ختامية ناعمة -->
+          <p class="poem-audio-note" id="poemAudioStatus"></p>
           <div class="poem-finial-bottom" aria-hidden="true">
             <svg width="120" height="18" viewBox="0 0 120 18" fill="none">
               <path d="M8 9 C26 9 36 14 48 9 C53 7 57 9 60 9" stroke="currentColor" stroke-width="0.85"/>
@@ -1025,11 +416,9 @@
       <button type="button" class="close-btn" onclick="closeModal('modalStars')">×</button>
       <h2 class="font-poem" style="font-size: 1.6rem; margin-bottom: 4px;">بوابة سمائنا ✦</h2>
       <p style="font-size: 0.85rem; color: rgba(220, 208, 214, 0.82);">كل ما تضيء نجمة نقترب من فتح البوابة</p>
-
       <div class="sky-container" id="skyContainer">
         <div class="stardust" aria-hidden="true"></div>
         <div class="heart-initials" id="heartInitials">d &amp; m</div>
-
         <svg class="sky-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
             <linearGradient id="heartLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1045,7 +434,6 @@
           <line id="line-4-5" class="constellation-line" x1="12" y1="38" x2="28" y2="14" />
           <line id="line-5-0" class="constellation-line" x1="28" y1="14" x2="50" y2="28" />
         </svg>
-
         <div class="interactive-star" data-index="0" style="left: 50%; top: 28%;"><span class="star-glyph">✦</span></div>
         <div class="interactive-star" data-index="1" style="left: 72%; top: 14%;"><span class="star-glyph">✦</span></div>
         <div class="interactive-star" data-index="2" style="left: 88%; top: 38%;"><span class="star-glyph">✦</span></div>
@@ -1053,10 +441,7 @@
         <div class="interactive-star" data-index="4" style="left: 12%; top: 38%;"><span class="star-glyph">✦</span></div>
         <div class="interactive-star" data-index="5" style="left: 28%; top: 14%;"><span class="star-glyph">✦</span></div>
       </div>
-
-      <div class="star-message-stage" id="starMessageStage">
-        <p class="star-message-text" id="starMessageText">اضغطي على النجوم المتاحة لإضاءتها...</p>
-      </div>
+      <div class="star-message-stage" id="starMessageStage"><p class="star-message-text" id="starMessageText">اضغطي على النجوم المتاحة لإضاءتها...</p></div>
       <div class="star-progress" id="starProgress"></div>
     </div>
   </div>
@@ -1066,36 +451,34 @@
     <div class="modal-paper">
       <button type="button" class="close-btn" onclick="closeModal('modalEditor')">×</button>
       <h3 style="color: var(--ink-burgundy); margin-bottom: 12px;">تخصيص المحتوى</h3>
-
-      <div class="field-group"><label for="unlockedStarsRange">حد النجوم المفتوحة (على عدد رسائلها): <span id="unlockedStarsLabel">2</span> / 6</label><input type="range" id="unlockedStarsRange" min="1" max="6" step="1" value="2" /></div>
-
-      <div class="section-divider">رسائل النجوم (اختياري — لو فاضي يطلع التنويه تلقائي)</div>
-      <div class="field-group"><label for="starMsg0">رسالة النجمة 1</label><input type="text" id="starMsg0" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
-      <div class="field-group"><label for="starMsg1">رسالة النجمة 2</label><input type="text" id="starMsg1" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
-      <div class="field-group"><label for="starMsg2">رسالة النجمة 3</label><input type="text" id="starMsg2" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
-      <div class="field-group"><label for="starMsg3">رسالة النجمة 4</label><input type="text" id="starMsg3" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
-      <div class="field-group"><label for="starMsg4">رسالة النجمة 5</label><input type="text" id="starMsg4" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
-      <div class="field-group"><label for="starMsg5">رسالة النجمة 6</label><input type="text" id="starMsg5" placeholder="اتركه فارغاً للتنويه التلقائي" /></div>
-
-      <div class="field-group"><label for="lockedStarMsgInput">تنويه النجمة المقفولة (لما تضغط على نجمة فوق الحد)</label><input type="text" id="lockedStarMsgInput" /></div>
-      <div class="field-group"><label for="finalGateMessageInput">الرسالة الخاصة عند فتح البوابة (بعد اكتمال الـ 6 نجوم)</label><textarea id="finalGateMessageInput"></textarea></div>
-
+      <div class="field-group"><label for="unlockedStarsRange">حد النجوم المفتوحة: <span id="unlockedStarsLabel">2</span> / 6</label><input type="range" id="unlockedStarsRange" min="1" max="6" step="1" value="2" /></div>
+      <div class="section-divider">رسائل النجوم (اختياري)</div>
+      <div class="field-group"><label for="starMsg0">رسالة النجمة 1</label><input type="text" id="starMsg0" /></div>
+      <div class="field-group"><label for="starMsg1">رسالة النجمة 2</label><input type="text" id="starMsg1" /></div>
+      <div class="field-group"><label for="starMsg2">رسالة النجمة 3</label><input type="text" id="starMsg2" /></div>
+      <div class="field-group"><label for="starMsg3">رسالة النجمة 4</label><input type="text" id="starMsg3" /></div>
+      <div class="field-group"><label for="starMsg4">رسالة النجمة 5</label><input type="text" id="starMsg4" /></div>
+      <div class="field-group"><label for="starMsg5">رسالة النجمة 6</label><input type="text" id="starMsg5" /></div>
+      <div class="field-group"><label for="lockedStarMsgInput">تنويه النجمة المقفولة</label><input type="text" id="lockedStarMsgInput" /></div>
+      <div class="field-group"><label for="finalGateMessageInput">الرسالة الخاصة عند فتح البوابة</label><textarea id="finalGateMessageInput"></textarea></div>
       <div class="section-divider">باقي محتوى الصفحة</div>
-      <div class="field-group"><label for="audioUrlInput">ملف الصوت (MP3)</label><input type="text" id="audioUrlInput" value="song.mp3" /></div>
+      <div class="field-group"><label for="audioUrlInput">ملف الصوت (MP3 أو رابط مباشر)</label><input type="text" id="audioUrlInput" value="song.mp3" /></div>
       <div class="field-group"><label for="lockedVolumeRange">مستوى الصوت: <span id="volumeLabel">70%</span></label><input type="range" id="lockedVolumeRange" min="0" max="100" step="5" value="70" /></div>
       <div class="field-group"><label for="letterLinesInput">أسطر الرسالة</label><textarea id="letterLinesInput"></textarea></div>
       <div class="field-group"><label for="poemTitleInput">عنوان القصيدة</label><input type="text" id="poemTitleInput" /></div>
       <div class="field-group"><label for="poemLinesInput">أبيات القصيدة</label><textarea id="poemLinesInput"></textarea></div>
-      <div class="field-group"><label for="secretNoteInput">الهمسة السرية (الوردة)</label><input type="text" id="secretNoteInput" /></div>
-      <div class="field-group"><label for="shareLinkOutput">رابط المشاركة</label><input type="text" id="shareLinkOutput" readonly /></div>
-      <button type="button" class="btn" id="saveAndCopyLinkBtn">حفظ ونسخ الرابط</button>
+      <div class="field-group"><label for="secretNoteInput">الهمسة السرية</label><input type="text" id="secretNoteInput" /></div>
+      <div class="field-group"><label for="shareLinkOutput">رابط المستلم (بدون زر تخصيص)</label><input type="text" id="shareLinkOutput" readonly /></div>
+      <button type="button" class="btn" id="saveAndCopyLinkBtn">حفظ ونسخ رابط المستلم</button>
+      <button type="button" class="btn btn-secondary" id="resetSavedBtn">استعادة الافتراضي</button>
     </div>
   </div>
 
   <button type="button" class="editor-toggle" onclick="openModal('modalEditor')">تخصيص</button>
-  <audio id="bgAudio" preload="auto" loop></audio>
+  <audio id="bgAudio" preload="auto" loop playsinline></audio>
 
   <script>
+    const STORAGE_KEY = 'december_and_you_sender_state_v1';
     const DEFAULT_STATE = {
       unlockedStars: 2,
       starMessages: ['', '', '', '', '', ''],
@@ -1103,29 +486,20 @@
       finalGateMessage: 'انفتحت البوابة أخيراً.. شكراً لكل رسالة أهديتِني إياها، أنتِ أجمل ما حدث في ديسمبر وكل عمري — d & m ✦',
       audioUrl: 'song.mp3',
       lockedVolume: 70,
-      letterLines: [
-        'يجيءُ ديسمبرُ',
-        'وأجيءُ أحمِلُ في يديَّ حكايةً',
-        'خبّأتُها عاماً كاملاً',
-        'كي أقولَ لكِ',
-        'كم كنتِ في أيّامي',
-        'وكم كنتِ في قلبي'
-      ],
+      letterLines: ['يجيءُ ديسمبرُ', 'وأجيءُ أحمِلُ في يديَّ حكايةً', 'خبّأتُها عاماً كاملاً', 'كي أقولَ لكِ', 'كم كنتِ في أيّامي', 'وكم كنتِ في قلبي'],
       poemTitle: 'حكاية ديسمبر',
-      poemLines: [
-        'وكم مرّةً',
-        'رأيتُ وجهَكِ في خيالي',
-        'حينَ أشتاقُ إليكِ',
-        'كأنّكِ النورُ الذي لا ينطفئُ في ليلي'
-      ],
+      poemLines: ['وكم مرّةً', 'رأيتُ وجهَكِ في خيالي', 'حينَ أشتاقُ إليكِ', 'كأنّكِ النورُ الذي لا ينطفئُ في ليلي'],
       secretNote: 'السر الذي لا يُقال بصوتٍ عالٍ: إنكِ أول ما يخطر ببالي وأجمل ما أتمناه في كل يوم.'
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let isRecipientLink = false;
     const litStars = new Set();
     const audioEl = document.getElementById('bgAudio');
+    const toggleAudioBtn = document.getElementById('toggleAudioBtn');
+    const poemAudioStatus = document.getElementById('poemAudioStatus');
 
-    /* === شاشة التحميل: انتظار كل الصور + فك تشفيرها + الخطوط قبل الكشف === */
+    /* شاشة التحميل */
     const preloaderEl = document.getElementById('preloaderScreen');
     const preloaderFill = document.getElementById('preloaderFill');
     const preloaderPercent = document.getElementById('preloaderPercent');
@@ -1138,60 +512,36 @@
       preloaderFill.style.width = '100%';
       preloaderPercent.textContent = '100%';
       preloaderStatus.textContent = 'اكتمل التحميل ✦';
-
-      const elapsed = Date.now() - tracker.startTime;
-      const waitMs = Math.max(300, 750 - elapsed);
-
+      const waitMs = Math.max(300, 750 - (Date.now() - tracker.startTime));
       setTimeout(() => {
         document.body.classList.remove('is-loading');
         preloaderEl.classList.add('is-hidden');
-        setTimeout(() => {
-          preloaderEl.remove();
-        }, 850);
+        setTimeout(() => preloaderEl.remove(), 850);
       }, waitMs);
     }
 
     function startPreloader() {
       const tracker = { done: false, startTime: Date.now(), loaded: 0 };
       const total = stageImages.length + 1;
-
       const tick = () => {
         if (tracker.done) return;
         tracker.loaded = Math.min(total, tracker.loaded + 1);
         const pct = Math.round((tracker.loaded / total) * 100);
         preloaderFill.style.width = pct + '%';
         preloaderPercent.textContent = pct + '%';
-        if (tracker.loaded >= total) {
-          finishPreloader(tracker);
-        }
+        if (tracker.loaded >= total) finishPreloader(tracker);
       };
-
       stageImages.forEach((img) => {
-        const settle = () => {
-          if (typeof img.decode === 'function' && img.naturalWidth > 0) {
-            img.decode().catch(() => {}).finally(tick);
-          } else {
-            tick();
-          }
-        };
-
-        if (img.complete) {
-          settle();
-        } else {
-          img.addEventListener('load', settle, { once: true });
-          img.addEventListener('error', tick, { once: true });
-        }
+        const settle = () => (typeof img.decode === 'function' && img.naturalWidth > 0 ? img.decode().catch(() => {}).finally(tick) : tick());
+        if (img.complete) settle();
+        else { img.addEventListener('load', settle, { once: true }); img.addEventListener('error', tick, { once: true }); }
       });
-
-      const fontsReady = document.fonts && document.fonts.ready
-        ? Promise.race([document.fonts.ready, new Promise((res) => setTimeout(res, 3000))])
-        : Promise.resolve();
+      const fontsReady = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]) : Promise.resolve();
       fontsReady.then(tick);
-
       setTimeout(() => finishPreloader(tracker), 12000);
     }
 
-    /* === توليد 3 طبقات نجوم CSS سلسة تتحرك قطرياً بلا توقف وبدون أي وهج === */
+    /* نجوم القصيدة */
     const poemModalEl = document.getElementById('modalPoem');
     const poemScrollEl = document.getElementById('poemScrollBody');
     const planeSlow = document.getElementById('starPlaneSlow');
@@ -1202,161 +552,115 @@
       planeEl.innerHTML = '';
       const frag = document.createDocumentFragment();
       const colors = ['#f4e8d2', '#e5d1ac', '#d7be92', '#ffffff'];
-
       for (let i = 0; i < count; i++) {
-        const x = Math.random() * 50;
-        const y = Math.random() * 50;
-        const isCross = Math.random() < crossChance;
-        const size = minSize + Math.random() * (maxSize - minSize);
-        const opacity = (0.45 + Math.random() * 0.5).toFixed(2);
-        const color = colors[i % colors.length];
-
-        const offsets = [[0, 0], [50, 0], [0, 50], [50, 50]];
-        for (const [ox, oy] of offsets) {
+        const x = Math.random() * 50, y = Math.random() * 50, isCross = Math.random() < crossChance;
+        const size = minSize + Math.random() * (maxSize - minSize), opacity = (0.45 + Math.random() * 0.5).toFixed(2), color = colors[i % colors.length];
+        for (const [ox, oy] of [[0, 0], [50, 0], [0, 50], [50, 50]]) {
           const el = document.createElement('span');
-          if (isCross) {
-            el.className = 'p-star-cross';
-            el.textContent = '✦';
-            el.style.fontSize = (size * 3.8).toFixed(1) + 'px';
-          } else {
-            el.className = 'p-star';
-            el.style.width = size.toFixed(1) + 'px';
-            el.style.height = size.toFixed(1) + 'px';
-            el.style.background = color;
-          }
-          el.style.left = (x + ox).toFixed(2) + '%';
-          el.style.top = (y + oy).toFixed(2) + '%';
-          el.style.opacity = opacity;
-          el.style.color = color;
+          if (isCross) { el.className = 'p-star-cross'; el.textContent = '✦'; el.style.fontSize = (size * 3.8).toFixed(1) + 'px'; }
+          else { el.className = 'p-star'; el.style.width = size.toFixed(1) + 'px'; el.style.height = size.toFixed(1) + 'px'; el.style.background = color; }
+          el.style.left = (x + ox).toFixed(2) + '%'; el.style.top = (y + oy).toFixed(2) + '%'; el.style.opacity = opacity; el.style.color = color;
           frag.appendChild(el);
         }
       }
       planeEl.appendChild(frag);
     }
 
-    function buildPoemStars() {
-      populateStarPlane(planeSlow, 22, 1.4, 2.0, 0.08);
-      populateStarPlane(planeMedium, 18, 1.8, 2.6, 0.14);
-      populateStarPlane(planeFast, 12, 2.2, 3.2, 0.22);
+    function buildPoemStars() { populateStarPlane(planeSlow, 22, 1.4, 2.0, 0.08); populateStarPlane(planeMedium, 18, 1.8, 2.6, 0.14); populateStarPlane(planeFast, 12, 2.2, 3.2, 0.22); }
+    function clearPoemStars() { planeSlow.innerHTML = ''; planeMedium.innerHTML = ''; planeFast.innerHTML = ''; }
+
+    /* الصوت */
+    function syncAudioSource() {
+      const targetUrl = (state.audioUrl || 'song.mp3').trim();
+      if (audioEl.getAttribute('src') !== targetUrl) {
+        audioEl.src = targetUrl;
+        audioEl.load();
+      }
+      audioEl.volume = Math.max(0, Math.min(1, (Number(state.lockedVolume) || 70) / 100));
     }
 
-    function clearPoemStars() {
-      planeSlow.innerHTML = '';
-      planeMedium.innerHTML = '';
-      planeFast.innerHTML = '';
+    async function playPoemAudio() {
+      syncAudioSource();
+      try {
+        await audioEl.play();
+        toggleAudioBtn.textContent = 'إيقاف اللحن';
+        poemAudioStatus.textContent = '';
+      } catch (_) {
+        toggleAudioBtn.textContent = 'تشغيل اللحن ♪';
+        poemAudioStatus.textContent = 'اضغطي على «تشغيل اللحن ♪» لتشغيل الصوت (تأكدي من وجود ملف song.mp3).';
+      }
     }
+
+    toggleAudioBtn.addEventListener('click', async () => {
+      if (!audioEl.paused) {
+        audioEl.pause();
+        toggleAudioBtn.textContent = 'تشغيل اللحن ♪';
+      } else {
+        await playPoemAudio();
+      }
+    });
+
+    audioEl.addEventListener('error', () => {
+      toggleAudioBtn.textContent = 'تشغيل اللحن ♪';
+      poemAudioStatus.textContent = 'تعذّر العثور على ملف الصوت المحدد.';
+    });
 
     function openModal(id) {
       document.getElementById(id).classList.add('open');
       if (id === 'modalLetter') {
-        document.querySelectorAll('#modalLetter .sig-path').forEach((p) => {
-          p.classList.remove('drawn');
-          void p.offsetWidth;
-          p.classList.add('drawn');
-        });
+        document.querySelectorAll('#modalLetter .sig-path').forEach((p) => { p.classList.remove('drawn'); void p.offsetWidth; p.classList.add('drawn'); });
       }
       if (id === 'modalStars') resetStarMap();
-      if (id === 'modalPoem') {
-        poemScrollEl.scrollTop = 0;
-        buildPoemStars();
-      }
+      if (id === 'modalPoem') { poemScrollEl.scrollTop = 0; buildPoemStars(); }
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
-      if (id === 'modalPoem') {
-        clearPoemStars();
-      }
+      if (id === 'modalPoem') clearPoemStars();
     }
 
-    document.querySelectorAll('.modal-overlay').forEach((ov) => {
-      ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(ov.id); });
-    });
+    document.querySelectorAll('.modal-overlay').forEach((ov) => ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(ov.id); }));
 
     async function openPoemAndMusic() {
       openModal('modalPoem');
-      if (state.audioUrl) {
-        if (audioEl.getAttribute('src') !== state.audioUrl) audioEl.src = state.audioUrl;
-        audioEl.volume = Math.max(0, Math.min(1, (Number(state.lockedVolume) || 70) / 100));
-        try { await audioEl.play(); } catch (_) {}
-      }
+      await playPoemAudio();
     }
 
+    /* النجوم التفاعلية */
     function showStarNotice(text, isComplete = false) {
-      const stage = document.getElementById('starMessageStage');
-      const el = document.getElementById('starMessageText');
+      const stage = document.getElementById('starMessageStage'), el = document.getElementById('starMessageText');
       el.classList.add('switching');
-      setTimeout(() => {
-        el.textContent = text;
-        el.classList.remove('switching');
-        stage.classList.toggle('complete', isComplete);
-      }, 220);
+      setTimeout(() => { el.textContent = text; el.classList.remove('switching'); stage.classList.toggle('complete', isComplete); }, 220);
     }
 
     function initStarMap() {
       const limit = Math.max(1, Math.min(6, Number(state.unlockedStars) || 2));
-      const stars = document.querySelectorAll('.interactive-star');
-      const initials = document.getElementById('heartInitials');
-      const progress = document.getElementById('starProgress');
-      const skyContainer = document.getElementById('skyContainer');
+      const stars = document.querySelectorAll('.interactive-star'), initials = document.getElementById('heartInitials'), progress = document.getElementById('starProgress'), skyContainer = document.getElementById('skyContainer');
       const customMsgs = Array.isArray(state.starMessages) ? state.starMessages : ['', '', '', '', '', ''];
-
       stars.forEach((star) => {
-        const idx = parseInt(star.dataset.index, 10);
-        const glyph = star.querySelector('.star-glyph');
-        const isLocked = idx >= limit;
-
-        star.classList.toggle('locked', isLocked);
-        glyph.textContent = isLocked ? '🔒' : '✦';
-
+        const idx = parseInt(star.dataset.index, 10), glyph = star.querySelector('.star-glyph'), isLocked = idx >= limit;
+        star.classList.toggle('locked', isLocked); glyph.textContent = isLocked ? '🔒' : '✦';
         star.onclick = () => {
-          if (isLocked) {
-            showStarNotice(state.lockedStarMessage || DEFAULT_STATE.lockedStarMessage, false);
-            return;
-          }
-
+          if (isLocked) { showStarNotice(state.lockedStarMessage || DEFAULT_STATE.lockedStarMessage, false); return; }
           const customText = (customMsgs[idx] || '').trim();
-
           if (!litStars.has(idx)) {
-            litStars.add(idx);
-            star.classList.add('active');
-
-            const nextIdx = (idx + 1) % 6;
-            const prevIdx = idx === 0 ? 5 : idx - 1;
-            const l1 = document.getElementById('line-' + idx + '-' + nextIdx);
-            const l2 = document.getElementById('line-' + prevIdx + '-' + idx);
+            litStars.add(idx); star.classList.add('active');
+            const nextIdx = (idx + 1) % 6, prevIdx = idx === 0 ? 5 : idx - 1;
+            const l1 = document.getElementById('line-' + idx + '-' + nextIdx), l2 = document.getElementById('line-' + prevIdx + '-' + idx);
             if (l1 && litStars.has(nextIdx)) l1.classList.add('connected');
             if (l2 && litStars.has(prevIdx)) l2.classList.add('connected');
-
-            const count = litStars.size;
-            const remaining = 6 - count;
+            const count = litStars.size, remaining = 6 - count;
             initials.style.opacity = String(0.14 + count * 0.14);
             progress.textContent = `${count} من 6 نجوم مضيئة (المتاح حالياً: ${limit} من 6)`;
-
             if (count === 6) {
-              for (let i = 0; i < 6; i++) {
-                const l = document.getElementById('line-' + i + '-' + ((i + 1) % 6));
-                if (l) l.classList.add('connected');
-              }
-              initials.classList.add('glow-max');
-              skyContainer.classList.remove('heart-complete');
-              void skyContainer.offsetWidth;
-              skyContainer.classList.add('heart-complete');
-              progress.textContent = 'انفتحت البوابة ✦';
-              showStarNotice(state.finalGateMessage || DEFAULT_STATE.finalGateMessage, true);
-              return;
+              for (let i = 0; i < 6; i++) { const l = document.getElementById('line-' + i + '-' + ((i + 1) % 6)); if (l) l.classList.add('connected'); }
+              initials.classList.add('glow-max'); skyContainer.classList.remove('heart-complete'); void skyContainer.offsetWidth; skyContainer.classList.add('heart-complete');
+              progress.textContent = 'انفتحت البوابة ✦'; showStarNotice(state.finalGateMessage || DEFAULT_STATE.finalGateMessage, true); return;
             }
-
-            if (customText) {
-              showStarNotice(`${customText} — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
-            } else if (count === limit) {
-              showStarNotice(`أضأتِ كل النجوم المتاحة (${limit} من 6) — باقي ${remaining} نجوم وتنفتح البوابة عند وصول الرابط القادم.`, false);
-            } else {
-              showStarNotice(`أضأتِ نجمة جديدة — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
-            }
-          } else if (customText) {
-            showStarNotice(customText, litStars.size === 6);
-          }
+            if (customText) showStarNotice(`${customText} — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
+            else if (count === limit) showStarNotice(`أضأتِ كل النجوم المتاحة (${limit} من 6) — باقي ${remaining} نجوم وتنفتح البوابة عند وصول الرابط القادم.`, false);
+            else showStarNotice(`أضأتِ نجمة جديدة — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
+          } else if (customText) showStarNotice(customText, litStars.size === 6);
         };
       });
     }
@@ -1366,9 +670,7 @@
       litStars.clear();
       document.querySelectorAll('.interactive-star').forEach((s) => s.classList.remove('active'));
       document.querySelectorAll('.constellation-line').forEach((l) => l.classList.remove('connected'));
-      const initials = document.getElementById('heartInitials');
-      initials.classList.remove('glow-max');
-      initials.style.opacity = '0.14';
+      const initials = document.getElementById('heartInitials'); initials.classList.remove('glow-max'); initials.style.opacity = '0.14';
       document.getElementById('skyContainer').classList.remove('heart-complete');
       document.getElementById('starProgress').textContent = `0 من 6 نجوم مضيئة (المتاح حالياً: ${limit} من 6)`;
       document.getElementById('starMessageStage').classList.remove('complete');
@@ -1376,42 +678,10 @@
       initStarMap();
     }
 
-    function renderAll() {
-      document.getElementById('secretNoteText').textContent = state.secretNote || DEFAULT_STATE.secretNote;
-      document.getElementById('poemTitleDisplay').textContent = state.poemTitle || DEFAULT_STATE.poemTitle;
-
-      const lCont = document.getElementById('letterLinesContainer');
-      lCont.innerHTML = '';
-      (state.letterLines || []).forEach((line) => {
-        const p = document.createElement('p');
-        p.className = 'verse-line';
-        p.textContent = line;
-        lCont.appendChild(p);
-      });
-
-      const pCont = document.getElementById('poemLinesContainer');
-      pCont.innerHTML = '';
-      (state.poemLines || []).forEach((line) => {
-        if (!line.trim()) {
-          const gap = document.createElement('div');
-          gap.className = 'poem-stanza-gap';
-          pCont.appendChild(gap);
-          return;
-        }
-        const p = document.createElement('p');
-        p.className = 'verse-line';
-        p.textContent = line;
-        pCont.appendChild(p);
-      });
-
-      initStarMap();
-      syncEditorFromState();
-    }
-
+    /* الحفظ والروابط */
     function encodeStateToHash(obj) {
       const bytes = new TextEncoder().encode(JSON.stringify(obj));
-      let bin = '';
-      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); });
       return '#data=' + encodeURIComponent(btoa(bin));
     }
 
@@ -1426,14 +696,42 @@
       } catch (_) { return null; }
     }
 
+    function loadSavedSenderState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
+    }
+
+    function saveSenderState(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+    }
+
+    function buildRecipientLink(obj) {
+      return window.location.origin + window.location.pathname + encodeStateToHash(obj);
+    }
+
+    function renderAll() {
+      document.getElementById('secretNoteText').textContent = state.secretNote || DEFAULT_STATE.secretNote;
+      document.getElementById('poemTitleDisplay').textContent = state.poemTitle || DEFAULT_STATE.poemTitle;
+      const lCont = document.getElementById('letterLinesContainer'); lCont.innerHTML = '';
+      (state.letterLines || []).forEach((line) => { const p = document.createElement('p'); p.className = 'verse-line'; p.textContent = line; lCont.appendChild(p); });
+      const pCont = document.getElementById('poemLinesContainer'); pCont.innerHTML = '';
+      (state.poemLines || []).forEach((line) => {
+        if (!line.trim()) { const gap = document.createElement('div'); gap.className = 'poem-stanza-gap'; pCont.appendChild(gap); return; }
+        const p = document.createElement('p'); p.className = 'verse-line'; p.textContent = line; pCont.appendChild(p);
+      });
+      syncAudioSource();
+      initStarMap();
+      syncEditorFromState();
+    }
+
     function syncEditorFromState() {
       const limit = Math.max(1, Math.min(6, Number(state.unlockedStars) || 2));
       const msgs = Array.isArray(state.starMessages) ? state.starMessages : ['', '', '', '', '', ''];
       document.getElementById('unlockedStarsRange').value = String(limit);
       document.getElementById('unlockedStarsLabel').textContent = String(limit);
-      for (let i = 0; i < 6; i++) {
-        document.getElementById('starMsg' + i).value = msgs[i] || '';
-      }
+      for (let i = 0; i < 6; i++) document.getElementById('starMsg' + i).value = msgs[i] || '';
       document.getElementById('lockedStarMsgInput').value = state.lockedStarMessage || DEFAULT_STATE.lockedStarMessage;
       document.getElementById('finalGateMessageInput').value = state.finalGateMessage || DEFAULT_STATE.finalGateMessage;
       document.getElementById('audioUrlInput').value = state.audioUrl || 'song.mp3';
@@ -1443,16 +741,11 @@
       document.getElementById('poemTitleInput').value = state.poemTitle;
       document.getElementById('poemLinesInput').value = (state.poemLines || []).join('\n');
       document.getElementById('secretNoteInput').value = state.secretNote;
-      document.getElementById('shareLinkOutput').value = window.location.href.split('#')[0] + encodeStateToHash(state);
+      document.getElementById('shareLinkOutput').value = buildRecipientLink(state);
     }
 
-    document.getElementById('unlockedStarsRange').addEventListener('input', (e) => {
-      document.getElementById('unlockedStarsLabel').textContent = e.target.value;
-    });
-
-    document.getElementById('lockedVolumeRange').addEventListener('input', (e) => {
-      document.getElementById('volumeLabel').textContent = e.target.value + '%';
-    });
+    document.getElementById('unlockedStarsRange').addEventListener('input', (e) => { document.getElementById('unlockedStarsLabel').textContent = e.target.value; });
+    document.getElementById('lockedVolumeRange').addEventListener('input', (e) => { document.getElementById('volumeLabel').textContent = e.target.value + '%'; });
 
     document.getElementById('copyPoemBtn').addEventListener('click', async () => {
       try {
@@ -1474,66 +767,53 @@
       const rawPoemLines = document.getElementById('poemLinesInput').value.replace(/\r/g, '').trim();
       state.poemLines = rawPoemLines ? rawPoemLines.split('\n').map((s) => s.trim()) : [];
       state.secretNote = document.getElementById('secretNoteInput').value.trim() || DEFAULT_STATE.secretNote;
+
+      saveSenderState(state);
       renderAll();
-      const link = window.location.href.split('#')[0] + encodeStateToHash(state);
-      window.location.hash = encodeStateToHash(state);
-      document.getElementById('shareLinkOutput').value = link;
-      try { await navigator.clipboard.writeText(link); alert('تم حفظ التعديلات ونسخ الرابط.'); }
-      catch (_) { alert('تم تحديث الرابط.'); }
+
+      const recipientLink = buildRecipientLink(state);
+      document.getElementById('shareLinkOutput').value = recipientLink;
+      try { await navigator.clipboard.writeText(recipientLink); alert('تم حفظ التعديلات محلياً ونسخ رابط المستلم (بدون زر التخصيص).'); }
+      catch (_) { alert('تم حفظ التعديلات محلياً وتحديث رابط المستلم.'); }
     });
 
+    document.getElementById('resetSavedBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderAll();
+      alert('تمت استعادة الإعدادات الافتراضية.');
+    });
+
+    /* أثر اللمس والكولاج */
     const trail = document.getElementById('touchTrail');
     let last = 0;
     window.addEventListener('pointermove', (e) => {
       if (document.body.classList.contains('is-loading') || poemModalEl.classList.contains('open')) return;
-      const now = Date.now();
-      if (now - last < 45) return;
-      last = now;
-      const p = document.createElement('span');
-      p.className = 'trail-particle';
-      const size = 5 + Math.random() * 6;
-      p.style.width = size + 'px';
-      p.style.height = size + 'px';
-      p.style.left = e.clientX + 'px';
-      p.style.top = e.clientY + 'px';
-      trail.appendChild(p);
-      setTimeout(() => p.remove(), 800);
+      const now = Date.now(); if (now - last < 45) return; last = now;
+      const p = document.createElement('span'); p.className = 'trail-particle';
+      const size = 5 + Math.random() * 6; p.style.width = size + 'px'; p.style.height = size + 'px'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+      trail.appendChild(p); setTimeout(() => p.remove(), 800);
     }, { passive: true });
 
     const stage = document.getElementById('collageStage');
-    const layers = Array.from(stage.querySelectorAll('.layer-item'))
-      .sort((a, b) => (parseInt(getComputedStyle(b).zIndex) || 0) - (parseInt(getComputedStyle(a).zIndex) || 0));
+    const layers = Array.from(stage.querySelectorAll('.layer-item')).sort((a, b) => (parseInt(getComputedStyle(b).zIndex) || 0) - (parseInt(getComputedStyle(a).zIndex) || 0));
 
     function getTopVisibleLayer(clientX, clientY) {
       const rect = stage.getBoundingClientRect();
-      const nx = (clientX - rect.left) / rect.width;
-      const ny = (clientY - rect.top) / rect.height;
+      const nx = (clientX - rect.left) / rect.width, ny = (clientY - rect.top) / rect.height;
       if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
-
       for (const layer of layers) {
         const img = layer.querySelector('img');
         if (!img || !img.complete || !img.naturalWidth) continue;
-
-        const canvas = document.createElement('canvas');
-        canvas.width = 1;
-        canvas.height = 1;
+        const canvas = document.createElement('canvas'); canvas.width = 1; canvas.height = 1;
         const ctx = canvas.getContext('2d');
-        const sx = Math.floor(nx * img.naturalWidth);
-        const sy = Math.floor(ny * img.naturalHeight);
-        ctx.drawImage(img, sx, sy, 1, 1, 0, 0, 1, 1);
-        const alpha = ctx.getImageData(0, 0, 1, 1).data[3];
-        if (alpha > 20) return layer;
+        ctx.drawImage(img, Math.floor(nx * img.naturalWidth), Math.floor(ny * img.naturalHeight), 1, 1, 0, 0, 1, 1);
+        if (ctx.getImageData(0, 0, 1, 1).data[3] > 20) return layer;
       }
       return null;
     }
 
-    stage.addEventListener('click', (e) => {
-      const hit = getTopVisibleLayer(e.clientX, e.clientY);
-      if (hit && typeof hit.onclick === 'function') {
-        hit.onclick(e);
-      }
-    });
-
+    stage.addEventListener('click', (e) => { const hit = getTopVisibleLayer(e.clientX, e.clientY); if (hit && typeof hit.onclick === 'function') hit.onclick(e); });
     let activeHoverLayer = null;
     stage.addEventListener('pointermove', (e) => {
       const hit = getTopVisibleLayer(e.clientX, e.clientY);
@@ -1545,8 +825,19 @@
       stage.style.cursor = hit ? 'pointer' : 'default';
     });
 
-    const loaded = decodeStateFromHash();
-    if (loaded) state = Object.assign({}, DEFAULT_STATE, loaded);
+    /* تهيئة الحالة حسب نوع الرابط */
+    const params = new URLSearchParams(window.location.search);
+    const forceEdit = params.get('edit') === '1' || window.location.hash === '#edit';
+    const hashState = decodeStateFromHash();
+    const savedState = loadSavedSenderState();
+
+    if (hashState && !forceEdit) {
+      isRecipientLink = true;
+      document.body.classList.add('is-recipient');
+      state = Object.assign({}, DEFAULT_STATE, hashState);
+    } else if (savedState) {
+      state = Object.assign({}, DEFAULT_STATE, savedState);
+    }
 
     renderAll();
     startPreloader();
