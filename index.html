@@ -46,12 +46,14 @@
     }
 
     body.is-loading { overflow: hidden; }
+    body.is-loading .editor-toggle,
+    body.is-loading .drawing-trigger { opacity: 0; pointer-events: none; }
     body.is-recipient .editor-toggle { display: none !important; }
 
     .font-poem { font-family: 'Amiri', serif; }
     .font-letter { font-family: 'Amiri', serif; }
 
-    /* شاشة التحميل */
+    /* === شاشة التحميل === */
     .preloader-screen {
       position: fixed;
       inset: 0;
@@ -92,7 +94,7 @@
     .preloader-meta { display: flex; align-items: center; justify-content: space-between; width: min(240px, 72vw); font-size: 0.82rem; color: rgba(235, 224, 204, 0.72); }
     .preloader-percent { direction: ltr; font-variant-numeric: tabular-nums; color: var(--poem-gold); }
 
-    /* مسرح الكولاج */
+    /* === مسرح الكولاج === */
     .collage-stage {
       position: relative;
       width: 100%;
@@ -143,7 +145,7 @@
     .trail-particle { position: fixed; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fff 0%, #f4b7c9 65%, transparent 100%); animation: trailFade 0.8s ease-out forwards; }
     @keyframes trailFade { 0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; } 100% { transform: translate(-50%, -65px) scale(0.15); opacity: 0; } }
 
-    /* النوافذ المنبثقة */
+    /* === النوافذ المنبثقة === */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -185,6 +187,25 @@
     .ornate-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto 18px; color: rgba(122, 35, 53, 0.55); font-size: 0.85rem; }
     .ornate-divider::before, .ornate-divider::after { content: ''; height: 1px; width: 56px; background: linear-gradient(90deg, transparent, rgba(122, 35, 53, 0.45), transparent); }
 
+    .archive-entry-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 18px auto 0;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 35, 53, 0.3);
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--ink-burgundy);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .archive-entry-btn:hover { background: rgba(122, 35, 53, 0.08); border-color: rgba(122, 35, 53, 0.55); }
+    .archive-entry-btn.is-visible { display: inline-flex; }
+
     .modal-night {
       background: radial-gradient(circle at 20% 20%, rgba(244, 183, 201, 0.08), transparent 40%), radial-gradient(circle at 80% 75%, rgba(247, 227, 181, 0.08), transparent 45%), radial-gradient(circle at 50% 35%, var(--night-mid), var(--night-deep));
       color: var(--gold-star);
@@ -196,24 +217,36 @@
     .modal-night .close-btn { background: rgba(255, 255, 255, 0.14); color: var(--gold-star); border-color: rgba(247, 227, 181, 0.32); }
     .verse-line { font-family: 'Amiri', serif; font-size: clamp(1.35rem, 3.6vw, 1.8rem); line-height: 2.2; color: var(--ink-burgundy); margin-bottom: 6px; }
 
-    /* نافذة القصيدة */
-    #modalPoem { background: var(--poem-sky); backdrop-filter: none; -webkit-backdrop-filter: none; overflow: hidden; padding: 24px 18px; }
+    /* === النجوم المتحركة المشتركة للقصيدة واللوحة والأرشيف === */
+    #modalPoem, #modalDrawing, #modalArchive {
+      background: var(--poem-sky);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      overflow: hidden;
+      padding: 24px 18px;
+    }
     .poem-stars-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .star-plane { position: absolute; top: -100%; left: 0; width: 200%; height: 200%; will-change: transform; animation-name: starDriftDiag; animation-timing-function: linear; animation-iteration-count: infinite; }
-    .star-plane.slow { animation-duration: 44s; } .star-plane.medium { animation-duration: 24s; } .star-plane.fast { animation-duration: 14s; }
+    .star-plane.slow { animation-duration: 44s; }
+    .star-plane.medium { animation-duration: 24s; }
+    .star-plane.fast { animation-duration: 14s; }
     @keyframes starDriftDiag { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 50%, 0); } }
     .p-star { position: absolute; border-radius: 50%; background: #efe2c8; display: block; }
     .p-star-cross { position: absolute; color: #f3e6cc; line-height: 1; font-family: serif; user-select: none; transform: translate(-50%, -50%); }
 
+    /* === غلاف البطاقات الدافئة === */
     .poem-window-wrap { position: relative; z-index: 2; width: 100%; max-width: 530px; max-height: 82vh; max-height: 82dvh; display: flex; flex-direction: column; gap: 10px; }
+    .drawing-window-wrap { max-width: 480px; max-height: 90vh; max-height: 90dvh; }
+    .archive-window-wrap { max-width: 560px; max-height: 88vh; max-height: 88dvh; }
     .poem-actions-row { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; direction: rtl; }
-    .poem-actions-group { display: flex; align-items: center; gap: 8px; }
-    .poem-action-btn { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(206, 179, 130, 0.34); background: rgba(14, 10, 7, 0.88); color: var(--poem-text); font-family: 'Tajawal', sans-serif; font-size: 0.82rem; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
-    .poem-action-btn:hover { background: rgba(206, 179, 130, 0.14); border-color: rgba(206, 179, 130, 0.62); }
-    .poem-close-btn { width: 32px; padding: 0; font-size: 1.15rem; line-height: 1; }
+    .poem-actions-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .poem-action-btn { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(206, 179, 130, 0.34); background: rgba(14, 10, 7, 0.88); color: var(--poem-text); font-family: 'Tajawal', sans-serif; font-size: 0.82rem; white-space: nowrap; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+    .poem-action-btn:hover:not(:disabled) { background: rgba(206, 179, 130, 0.14); border-color: rgba(206, 179, 130, 0.62); }
+    .poem-action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .poem-close-btn { width: 32px; padding: 0; font-size: 1.15rem; line-height: 1; flex: 0 0 auto; }
 
     .poem-card { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; border: 1px solid rgba(206, 179, 130, 0.32); background: var(--poem-card-bg); box-shadow: 0 22px 58px rgba(0, 0, 0, 0.82); }
-    .poem-corner { position: absolute; width: 28px; height: 28px; color: rgba(206, 179, 130, 0.62); pointer-events: none; z-index: 4; }
+    .poem-corner { position: absolute; width: 28px; height: 28px; color: rgba(206, 179, 130, 0.62); pointer-events: none; z-index: 6; }
     .poem-corner svg { width: 100%; height: 100%; display: block; }
     .poem-corner-tl { top: 8px; left: 8px; } .poem-corner-tr { top: 8px; right: 8px; transform: scaleX(-1); } .poem-corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); } .poem-corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
@@ -227,18 +260,211 @@
     .poem-finial-bottom { display: flex; justify-content: center; color: rgba(206, 179, 130, 0.58); margin-top: 28px; }
     .poem-audio-note { margin-top: 12px; font-size: 0.8rem; color: rgba(206, 179, 130, 0.78); }
 
+    /* === نافذة أرشيف الذكريات (فهرس + 3 تبويبات) === */
+    .archive-body {
+      position: relative;
+      z-index: 3;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 28px 22px 24px;
+      text-align: center;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(206, 179, 130, 0.34) transparent;
+    }
+
+    .archive-list-title { font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(1.65rem, 4.5vw, 2rem); color: var(--poem-text); margin-bottom: 4px; }
+    .archive-list-sub { font-size: 0.82rem; color: rgba(206, 179, 130, 0.76); margin-bottom: 18px; }
+    .archive-cards-grid { display: flex; flex-direction: column; gap: 10px; text-align: right; }
+
+    .archive-memory-card {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(206, 179, 130, 0.24);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--poem-text);
+      font-family: 'Tajawal', sans-serif;
+      text-align: right;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .archive-memory-card:hover { background: rgba(206, 179, 130, 0.09); border-color: rgba(206, 179, 130, 0.56); transform: translateY(-1px); }
+    .archive-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .archive-card-title { font-family: 'Amiri', serif; font-size: 1.24rem; color: var(--poem-text); }
+    .archive-card-date { font-size: 0.74rem; color: var(--poem-gold); white-space: nowrap; }
+    .archive-card-snippet { font-size: 0.83rem; color: rgba(235, 224, 204, 0.68); line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; }
+    .archive-card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .archive-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(206, 179, 130, 0.28);
+      color: rgba(206, 179, 130, 0.88);
+      background: rgba(206, 179, 130, 0.06);
+    }
+
+    .archive-empty-state {
+      padding: 26px 16px;
+      color: rgba(235, 224, 204, 0.72);
+      font-size: 0.9rem;
+      line-height: 1.85;
+      text-align: center;
+    }
+
+    .archive-detail-header { margin-bottom: 14px; }
+    .archive-detail-title { font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(1.45rem, 4.2vw, 1.8rem); color: var(--poem-text); line-height: 1.35; }
+    .archive-detail-date { font-size: 0.8rem; color: var(--poem-gold); margin-top: 2px; }
+
+    .archive-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 auto 16px;
+    }
+    .archive-tab-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(206, 179, 130, 0.28);
+      background: transparent;
+      color: rgba(235, 224, 204, 0.76);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .archive-tab-btn:hover { border-color: rgba(206, 179, 130, 0.56); color: var(--poem-text); }
+    .archive-tab-btn.is-active { background: rgba(206, 179, 130, 0.18); border-color: rgba(206, 179, 130, 0.72); color: var(--poem-text); }
+
+    .archive-panel { display: none; }
+    .archive-panel.is-active { display: block; animation: modalIn 0.22s ease; }
+
+    /* ورقة كريمية مطابقة لنافذة الرسالة والهمسة */
+    .archive-cream-sheet {
+      border-radius: 14px;
+      padding: 16px;
+      background: radial-gradient(circle at 50% 0%, rgba(244, 183, 201, 0.2), transparent 55%), linear-gradient(170deg, #fffaf5, var(--paper-aged));
+      border: 1px solid rgba(122, 35, 53, 0.3);
+    }
+    .archive-cream-sheet .ornate-inner { padding: 24px 16px; }
+    .archive-cream-sheet .verse-line { font-size: clamp(1.24rem, 3.6vw, 1.58rem); line-height: 2.05; }
+
+    /* لوح القصيدة الدافئ */
+    .archive-poem-sheet {
+      border-radius: 10px;
+      padding: 24px 18px 22px;
+      border: 1px solid rgba(206, 179, 130, 0.26);
+      background: rgba(8, 5, 3, 0.65);
+      text-align: center;
+    }
+    .archive-poem-sheet .poem-title-text { font-size: clamp(1.5rem, 4.2vw, 1.9rem); margin-bottom: 10px; }
+    .archive-poem-sheet .poem-rule { margin-bottom: 18px; }
+    .archive-poem-sheet .verse-line { font-family: 'Amiri', serif; font-size: clamp(1.26rem, 3.7vw, 1.62rem); line-height: 2.05; color: var(--poem-verse); margin-bottom: 4px; }
+    .archive-copy-row { display: flex; justify-content: center; margin-top: 16px; }
+
+    .archive-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(206, 179, 130, 0.16);
+    }
+    .archive-counter { font-size: 0.78rem; color: rgba(206, 179, 130, 0.74); font-variant-numeric: tabular-nums; }
+
+    /* === نافذة اللوحة السرية وطبقة المسح التفاعلية === */
+    .drawing-body {
+      position: relative;
+      z-index: 3;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 28px 22px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(206, 179, 130, 0.34) transparent;
+    }
+
+    .drawing-title { font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(1.5rem, 4.4vw, 1.85rem); color: var(--poem-text); margin-bottom: 4px; }
+    .drawing-sub { font-size: 0.82rem; color: rgba(206, 179, 130, 0.78); margin-bottom: 14px; }
+    .drawing-frame-outer { width: 100%; display: flex; justify-content: center; align-items: center; }
+
+    .drawing-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 220px;
+      min-height: 220px;
+      max-width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(206, 179, 130, 0.34);
+      background: #140f0b;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    }
+
+    .drawing-img { display: block; max-width: 100%; max-height: 50dvh; width: auto; height: auto; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      cursor: crosshair;
+      touch-action: none;
+      opacity: 1;
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #scratchCanvas.is-cleared { opacity: 0; pointer-events: none; }
+
+    .drawing-missing-note { display: none; padding: 28px 18px; max-width: 280px; color: var(--poem-gold); font-size: 0.88rem; line-height: 1.85; text-align: center; }
+    .drawing-progress-row { margin-top: 12px; width: min(260px, 82%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .drawing-progress-track { width: 100%; height: 2px; background: rgba(206, 179, 130, 0.18); border-radius: 999px; overflow: hidden; }
+    .drawing-progress-fill { width: 0%; height: 100%; background: var(--poem-gold); transition: width 0.2s ease; }
+    .drawing-progress-text { font-size: 0.78rem; color: rgba(235, 224, 204, 0.68); font-variant-numeric: tabular-nums; }
+
+    .drawing-reveal-footer {
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.85s ease 0.25s, transform 0.85s ease 0.25s, max-height 0.6s ease;
+    }
+    .drawing-reveal-footer.is-revealed { opacity: 1; transform: translateY(0); max-height: 180px; }
+    .drawing-caption { font-family: 'Amiri', serif; font-size: clamp(1.18rem, 3.4vw, 1.38rem); color: var(--poem-text); line-height: 1.85; }
+
+    .sig-path-gold { fill: none; stroke: var(--poem-gold); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 2s ease; }
+    .sig-path-gold.drawn { stroke-dashoffset: 0; }
+
     @media (max-width: 480px) {
-      #modalPoem { padding: 18px 16px; }
-      .poem-window-wrap { max-height: 78dvh; }
+      #modalPoem, #modalDrawing, #modalArchive { padding: 16px 14px; }
+      .poem-window-wrap { max-height: 80dvh; }
+      .drawing-window-wrap, .archive-window-wrap { max-height: 88dvh; }
       .poem-scroll-body { padding: 28px 20px 28px; }
+      .drawing-body, .archive-body { padding: 24px 16px 20px; }
       .poem-corner { width: 24px; height: 24px; }
     }
 
     .signature-svg { width: 190px; height: 64px; margin: 6px auto 0; display: block; }
+    .signature-svg-sm { width: 140px; height: 46px; margin: 6px auto 0; display: block; }
     .sig-path { fill: none; stroke: var(--ink-burgundy); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 2s ease; }
     .sig-path.drawn { stroke-dashoffset: 0; }
 
-    /* قلب النجوم */
+    /* === قلب النجوم === */
     .sky-container { width: 100%; max-width: 340px; height: 280px; position: relative; margin: 14px auto 0; transition: transform 0.6s ease; }
     .sky-container.heart-complete { animation: heartBeatOnce 1.1s ease-in-out 1; }
     @keyframes heartBeatOnce { 0% { transform: scale(1); } 30% { transform: scale(1.07); } 55% { transform: scale(0.98); } 80% { transform: scale(1.04); } 100% { transform: scale(1); } }
@@ -255,23 +481,141 @@
     .interactive-star.active .star-glyph { color: #fff; font-size: 1.55rem; text-shadow: 0 0 12px #f7e3b5, 0 0 24px #f4b7c9; animation: none; }
     @keyframes twinkle { 0% { opacity: 0.45; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.12); } }
 
-    .star-message-stage { margin: 10px auto 0; min-height: 68px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(247, 227, 181, 0.28); display: flex; align-items: center; justify-content: center; position: relative; transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease; }
+    .star-message-stage { margin: 10px auto 0; min-height: 68px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(247, 227, 181, 0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease; }
     .star-message-stage.complete { background: rgba(247, 227, 181, 0.14); border-color: rgba(247, 227, 181, 0.8); box-shadow: 0 0 28px rgba(244, 183, 201, 0.26); }
     .star-message-text { font-family: 'Amiri', serif; font-size: 1.2rem; line-height: 1.7; color: var(--gold-star); transition: opacity 0.28s ease, transform 0.28s ease; }
     .star-message-text.switching { opacity: 0; transform: translateY(6px); }
     .star-progress { margin-top: 8px; font-size: 0.8rem; color: rgba(220, 208, 214, 0.78); }
 
+    .open-gift-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(206, 179, 130, 0.72);
+      background: #0e0a07;
+      color: var(--poem-text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .open-gift-btn:hover { background: rgba(206, 179, 130, 0.2); transform: translateY(-1px); }
+    .open-gift-btn.is-visible { display: inline-flex; }
+
+    /* الأزرار السفلية */
+    .editor-toggle {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 50;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(24, 19, 38, 0.72);
+      color: #f7e3b5;
+      cursor: pointer;
+      transition: opacity 0.4s ease;
+    }
+
+    .drawing-trigger {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 50;
+      padding: 7px 15px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.82rem;
+      border-radius: 999px;
+      border: 1px solid rgba(206, 179, 130, 0.42);
+      background: rgba(14, 10, 7, 0.86);
+      color: var(--poem-text);
+      cursor: pointer;
+      transition: opacity 0.4s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .drawing-trigger:hover { background: rgba(206, 179, 130, 0.18); border-color: rgba(206, 179, 130, 0.72); }
+
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--border-paper); background: var(--ink-burgundy); color: #fff; font-family: 'Tajawal', sans-serif; font-size: 0.94rem; cursor: pointer; margin-top: 16px; }
-    .btn-secondary { background: transparent; color: var(--ink-burgundy); margin-right: 8px; }
-    .editor-toggle { position: fixed; bottom: 14px; left: 14px; z-index: 50; padding: 6px 14px; font-size: 0.8rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(24, 19, 38, 0.72); color: #f7e3b5; cursor: pointer; }
+    .btn-secondary { background: transparent; color: var(--ink-burgundy); margin-right: 4px; }
+    .btn-compact { padding: 7px 14px; font-size: 0.82rem; margin-top: 6px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; margin-top: 4px; }
     .section-divider { margin: 16px 0 12px; padding-top: 12px; border-top: 1px dashed var(--border-paper); color: var(--ink-burgundy); font-weight: 700; font-size: 0.92rem; text-align: right; }
     .field-group { margin-bottom: 12px; text-align: right; }
+    .field-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 440px) { .field-grid-2 { grid-template-columns: 1fr; } }
     label { display: block; margin-bottom: 4px; color: var(--ink-muted); font-size: 0.85rem; }
-    input[type="text"], input[type="range"], textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-paper); background: #fff; color: var(--ink-dark); font-family: 'Tajawal', sans-serif; font-size: 0.9rem; }
+    input[type="text"], input[type="range"], textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-paper);
+      background: #fff;
+      color: var(--ink-dark);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+    }
     textarea { min-height: 82px; }
+
+    /* قائمة الأرشيف داخل نافذة التخصيص */
+    .archive-feedback {
+      min-height: 18px;
+      margin: 8px 0;
+      font-size: 0.82rem;
+      color: var(--ink-burgundy);
+      text-align: right;
+      line-height: 1.6;
+    }
+    .archive-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 8px 0 10px;
+      max-height: 210px;
+      overflow-y: auto;
+      text-align: right;
+    }
+    .archive-editor-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-paper);
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .archive-editor-info { min-width: 0; flex: 1; }
+    .archive-editor-name { font-size: 0.86rem; font-weight: 700; color: var(--ink-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .archive-editor-meta { font-size: 0.74rem; color: var(--ink-muted); }
+    .archive-editor-del {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 35, 53, 0.35);
+      background: transparent;
+      color: var(--ink-burgundy);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .archive-editor-del:hover { background: rgba(122, 35, 53, 0.1); }
+    .editor-hint { font-size: 0.76rem; color: var(--ink-muted); text-align: right; line-height: 1.65; margin-bottom: 8px; }
+    .archive-code-box {
+      min-height: 86px;
+      max-height: 160px;
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      background: #fdf9f4;
+    }
   </style>
 </head>
 <body class="is-loading">
+  <!-- شاشة التحميل -->
   <div class="preloader-screen" id="preloaderScreen" role="status" aria-live="polite">
     <div class="preloader-content">
       <div class="preloader-ornament" aria-hidden="true">
@@ -301,6 +645,7 @@
 
   <div class="touch-trail" id="touchTrail" aria-hidden="true"></div>
 
+  <!-- الكولاج -->
   <div class="collage-stage" id="collageStage">
     <img src="cover.jpeg" alt="ديسمبر وأنتِ" class="layer-bg" />
     <div class="layer-item layer-night-right" onclick="openModal('modalStars')" aria-label="سماء ليلتنا">
@@ -341,6 +686,7 @@
           <path class="sig-path" d="M102 60 L114 26 L128 52 L144 26 L156 60" />
           <path class="sig-path" d="M174 56 C188 52, 204 54, 214 58" />
         </svg>
+        <button type="button" class="archive-entry-btn" id="openArchiveFromLetterBtn">أرشيف الذكريات ✦</button>
       </div>
     </div>
   </div>
@@ -387,6 +733,162 @@
               <path d="M112 9 C94 9 84 14 72 9 C67 7 63 9 60 9" stroke="currentColor" stroke-width="0.85"/>
               <path d="M60 4 L64.5 9 L60 14 L55.5 9 Z" stroke="currentColor" stroke-width="0.85"/>
               <circle cx="60" cy="9" r="1.2" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة أرشيف الذكريات -->
+  <div class="modal-overlay" id="modalArchive">
+    <div class="poem-stars-layer" aria-hidden="true">
+      <div class="star-plane slow" id="archivePlaneSlow"></div>
+      <div class="star-plane medium" id="archivePlaneMedium"></div>
+      <div class="star-plane fast" id="archivePlaneFast"></div>
+    </div>
+
+    <div class="poem-window-wrap archive-window-wrap">
+      <div class="poem-actions-row">
+        <div class="poem-actions-group">
+          <button type="button" class="poem-action-btn" id="archiveBackToListBtn" style="display: none;">العودة للأرشيف</button>
+        </div>
+        <button type="button" class="poem-action-btn poem-close-btn" onclick="closeModal('modalArchive')" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="poem-card">
+        <span class="poem-corner poem-corner-tl" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-tr" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-bl" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-br" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+
+        <div class="archive-body" id="archiveScrollBody">
+          <!-- عرض الفهرس -->
+          <div id="archiveListView">
+            <h2 class="archive-list-title">أرشيف الذكريات ✦</h2>
+            <p class="archive-list-sub" id="archiveSubtitle">كل نسخة خُبّئت لكِ في وقتها</p>
+            <div class="archive-cards-grid" id="archiveListContainer"></div>
+          </div>
+
+          <!-- عرض الذكرى الواحدة بـ 3 تبويبات -->
+          <div id="archiveDetailView" style="display: none;">
+            <div class="archive-detail-header">
+              <h2 class="archive-detail-title" id="archiveDetailTitle"></h2>
+              <p class="archive-detail-date" id="archiveDetailDate"></p>
+            </div>
+
+            <div class="archive-tabs" role="tablist">
+              <button type="button" class="archive-tab-btn" id="archiveTabLetter" role="tab" onclick="switchArchiveTab('letter')">الرسالة</button>
+              <button type="button" class="archive-tab-btn" id="archiveTabPoem" role="tab" onclick="switchArchiveTab('poem')">القصيدة</button>
+              <button type="button" class="archive-tab-btn" id="archiveTabSecret" role="tab" onclick="switchArchiveTab('secret')">الهمسة</button>
+            </div>
+
+            <!-- تبويب الرسالة (ورق كريمي) -->
+            <div class="archive-panel" id="archivePanelLetter">
+              <div class="archive-cream-sheet">
+                <div class="ornate-inner">
+                  <span class="corner-ornament corner-tl" aria-hidden="true">✦</span>
+                  <span class="corner-ornament corner-tr" aria-hidden="true">✦</span>
+                  <span class="corner-ornament corner-bl" aria-hidden="true">✦</span>
+                  <span class="corner-ornament corner-br" aria-hidden="true">✦</span>
+                  <div id="archiveLetterLines"></div>
+                  <div class="ornate-divider" aria-hidden="true">✦</div>
+                  <svg class="signature-svg-sm" viewBox="0 0 240 80" aria-label="توقيع d و m">
+                    <path class="sig-path" d="M35 56 C35 28, 72 28, 72 56 C72 64, 52 64, 52 44 C52 24, 72 18, 72 18 L72 62" />
+                    <path class="sig-path" d="M102 60 L114 26 L128 52 L144 26 L156 60" />
+                    <path class="sig-path" d="M174 56 C188 52, 204 54, 214 58" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- تبويب القصيدة (المربع الدافئ) -->
+            <div class="archive-panel" id="archivePanelPoem">
+              <div class="archive-poem-sheet">
+                <h3 class="poem-title-text" id="archivePoemTitle"></h3>
+                <div class="poem-rule" aria-hidden="true"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M8 1 L13 5 L8 9 L3 5 Z" stroke="currentColor" stroke-width="0.9"/></svg></div>
+                <div id="archivePoemLines"></div>
+                <div class="archive-copy-row">
+                  <button type="button" class="poem-action-btn" id="archiveCopyPoemBtn">نسخ القصيدة</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- تبويب الهمسة (ورق كريمي) -->
+            <div class="archive-panel" id="archivePanelSecret">
+              <div class="archive-cream-sheet">
+                <div class="ornate-inner">
+                  <span class="corner-ornament corner-tl" aria-hidden="true">✦</span>
+                  <span class="corner-ornament corner-tr" aria-hidden="true">✦</span>
+                  <span class="corner-ornament corner-bl" aria-hidden="true">✦</span>
+                  <span class="corner-ornament corner-br" aria-hidden="true">✦</span>
+                  <p style="color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 4px;">همسة ذاك اليوم — d &amp; m</p>
+                  <div class="ornate-divider" aria-hidden="true">✦</div>
+                  <p class="font-letter" id="archiveSecretText" style="font-size: 1.26rem; color: var(--ink-burgundy); line-height: 1.9;"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="archive-nav-row">
+              <button type="button" class="poem-action-btn" id="archivePrevBtn">السابقة</button>
+              <span class="archive-counter" id="archiveCounterText">1 / 1</span>
+              <button type="button" class="poem-action-btn" id="archiveNextBtn">التالية</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الجائزة المخفية: الرسمة خلف طبقة المسح التفاعلية -->
+  <div class="modal-overlay" id="modalDrawing">
+    <div class="poem-stars-layer" aria-hidden="true">
+      <div class="star-plane slow" id="drawPlaneSlow"></div>
+      <div class="star-plane medium" id="drawPlaneMedium"></div>
+      <div class="star-plane fast" id="drawPlaneFast"></div>
+    </div>
+
+    <div class="poem-window-wrap drawing-window-wrap">
+      <div class="poem-actions-row">
+        <div class="poem-actions-group">
+          <button type="button" class="poem-action-btn" id="revealAllBtn">كشف كامل</button>
+          <button type="button" class="poem-action-btn" id="resetScratchBtn">إعادة التغطية</button>
+        </div>
+        <button type="button" class="poem-action-btn poem-close-btn" onclick="closeModal('modalDrawing')" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="poem-card">
+        <span class="poem-corner poem-corner-tl" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-tr" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-bl" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+        <span class="poem-corner poem-corner-br" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 34 C4 14 14 4 34 4" stroke="currentColor" stroke-width="0.95"/><path d="M9 24 C9 15 15 9 24 9" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/><circle cx="8" cy="8" r="1.3" fill="currentColor" fill-opacity="0.8"/></svg></span>
+
+        <div class="drawing-body">
+          <h2 class="drawing-title">هدية مخفية ✦</h2>
+          <p class="drawing-sub" id="drawingSubText">امسحي الغبار برفق بإصبعكِ أو الماوس لتظهر</p>
+
+          <div class="drawing-frame-outer">
+            <div class="drawing-frame" id="drawingFrame">
+              <img id="drawingImg" class="drawing-img" alt="لوحة خاصة" draggable="false" />
+              <canvas id="scratchCanvas"></canvas>
+              <div class="drawing-missing-note" id="drawingMissingNote">
+                لم يتم العثور على ملف الرسمة بعد.<br />
+                ارفع الرسمة بجانب <code>index.html</code> باسم <strong id="drawingMissingFile">portrait.jpg</strong> (أو عدّل اسم الملف من «تخصيص»).
+              </div>
+            </div>
+          </div>
+
+          <div class="drawing-progress-row" id="drawingProgressRow">
+            <div class="drawing-progress-track"><div class="drawing-progress-fill" id="drawingProgressFill"></div></div>
+            <span class="drawing-progress-text" id="drawingProgressText">تم الكشف: 0%</span>
+          </div>
+
+          <div class="drawing-reveal-footer" id="drawingRevealFooter">
+            <p class="drawing-caption" id="drawingCaptionDisplay"></p>
+            <svg class="signature-svg-sm" viewBox="0 0 240 80" aria-label="توقيع d و m">
+              <path class="sig-path-gold" d="M35 56 C35 28, 72 28, 72 56 C72 64, 52 64, 52 44 C52 24, 72 18, 72 18 L72 62" />
+              <path class="sig-path-gold" d="M102 60 L114 26 L128 52 L144 26 L156 60" />
+              <path class="sig-path-gold" d="M174 56 C188 52, 204 54, 214 58" />
             </svg>
           </div>
         </div>
@@ -441,7 +943,10 @@
         <div class="interactive-star" data-index="4" style="left: 12%; top: 38%;"><span class="star-glyph">✦</span></div>
         <div class="interactive-star" data-index="5" style="left: 28%; top: 14%;"><span class="star-glyph">✦</span></div>
       </div>
-      <div class="star-message-stage" id="starMessageStage"><p class="star-message-text" id="starMessageText">اضغطي على النجوم المتاحة لإضاءتها...</p></div>
+      <div class="star-message-stage" id="starMessageStage">
+        <p class="star-message-text" id="starMessageText">اضغطي على النجوم المتاحة لإضاءتها...</p>
+        <button type="button" class="open-gift-btn" id="openHiddenGiftBtn">اكشفي الهدية المخفية ✦</button>
+      </div>
       <div class="star-progress" id="starProgress"></div>
     </div>
   </div>
@@ -452,6 +957,53 @@
       <button type="button" class="close-btn" onclick="closeModal('modalEditor')">×</button>
       <h3 style="color: var(--ink-burgundy); margin-bottom: 12px;">تخصيص المحتوى</h3>
       <div class="field-group"><label for="unlockedStarsRange">حد النجوم المفتوحة: <span id="unlockedStarsLabel">2</span> / 6</label><input type="range" id="unlockedStarsRange" min="1" max="6" step="1" value="2" /></div>
+
+      <!-- قسم الأرشيف المدمج داخل index.html -->
+      <div class="section-divider">أرشيف الذكريات (داخل index.html)</div>
+      <p class="editor-hint">الصق أي رابط قديم يحتوي على <code>#data=</code> لاستخراج الرسالة والقصيدة والهمسة السرية معاً، ثم انسخ الكود بالأسفل واستبدل به السطر الموجود بين علامتَي <strong>بداية / نهاية أرشيف الذكريات</strong> داخل <code>index.html</code> على GitHub.</p>
+      <div class="field-group">
+        <label for="importArchiveUrlInput">رابط النسخة القديمة</label>
+        <input type="text" id="importArchiveUrlInput" placeholder="https://.../#data=..." dir="ltr" />
+      </div>
+      <div class="field-grid-2">
+        <div class="field-group">
+          <label for="archiveDateInput">التاريخ المعروض</label>
+          <input type="text" id="archiveDateInput" placeholder="27 ديسمبر 2026" />
+        </div>
+        <div class="field-group">
+          <label for="archiveTitleInput">عنوان الذكرى (اختياري)</label>
+          <input type="text" id="archiveTitleInput" placeholder="تلقائي من القصيدة أو الرسالة" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-compact" id="importArchiveBtn" style="margin-top: 0;">استيراد الرابط للأرشيف</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="archiveCurrentBtn" style="margin-top: 0;">أرشفة المحتوى الحالي</button>
+      </div>
+      <div class="archive-feedback" id="archiveFeedback"></div>
+      <div class="archive-editor-list" id="archiveEditorList"></div>
+      <div class="field-group" style="margin-top: 6px;">
+        <label for="archiveSnippetOutput">كود الأرشيف الجاهز للصق داخل <code>index.html</code></label>
+        <textarea id="archiveSnippetOutput" class="archive-code-box" readonly></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-compact" id="copyArchiveCodeBtn" style="margin-top: 0;">نسخ كود الأرشيف</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="previewArchiveBtn" style="margin-top: 0;">معاينة الأرشيف ✦</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="syncArchiveBtn" style="margin-top: 0;">مزامنة من index.html</button>
+      </div>
+
+      <div class="section-divider">اللوحة السرية (الرسمة)</div>
+      <div class="field-group"><label for="drawingUrlInput">ملف الرسمة (بجانب index.html أو رابط مباشر)</label><input type="text" id="drawingUrlInput" value="portrait.jpg" /></div>
+      <div class="field-group">
+        <label for="drawingModeSelect">طريقة فتح اللوحة</label>
+        <select id="drawingModeSelect">
+          <option value="gate">مخفية حتى تكتمل النجوم الـ 6 (مفاجأة)</option>
+          <option value="direct">متاحة مباشرة من الزر مع طبقة المسح</option>
+        </select>
+      </div>
+      <div class="field-group"><label for="drawingHintInput">النص المكتوب فوق غبار المسح</label><input type="text" id="drawingHintInput" /></div>
+      <div class="field-group"><label for="drawingCaptionInput">الجملة التي تظهر بعد كشف الرسمة</label><textarea id="drawingCaptionInput" style="min-height: 58px;"></textarea></div>
+      <button type="button" class="btn btn-secondary btn-compact" id="previewDrawingBtn">معاينة الرسمة الآن ✦</button>
+
       <div class="section-divider">رسائل النجوم (اختياري)</div>
       <div class="field-group"><label for="starMsg0">رسالة النجمة 1</label><input type="text" id="starMsg0" /></div>
       <div class="field-group"><label for="starMsg1">رسالة النجمة 2</label><input type="text" id="starMsg1" /></div>
@@ -461,6 +1013,7 @@
       <div class="field-group"><label for="starMsg5">رسالة النجمة 6</label><input type="text" id="starMsg5" /></div>
       <div class="field-group"><label for="lockedStarMsgInput">تنويه النجمة المقفولة</label><input type="text" id="lockedStarMsgInput" /></div>
       <div class="field-group"><label for="finalGateMessageInput">الرسالة الخاصة عند فتح البوابة</label><textarea id="finalGateMessageInput"></textarea></div>
+
       <div class="section-divider">باقي محتوى الصفحة</div>
       <div class="field-group"><label for="audioUrlInput">ملف الصوت (MP3 أو رابط مباشر)</label><input type="text" id="audioUrlInput" value="song.mp3" /></div>
       <div class="field-group"><label for="lockedVolumeRange">مستوى الصوت: <span id="volumeLabel">70%</span></label><input type="range" id="lockedVolumeRange" min="0" max="100" step="5" value="70" /></div>
@@ -475,12 +1028,25 @@
   </div>
 
   <button type="button" class="editor-toggle" onclick="openModal('modalEditor')">تخصيص</button>
-  <audio id="bgAudio" preload="auto" loop playsinline></audio>
+  <button type="button" class="drawing-trigger" id="drawingTriggerBtn">لوحة مخفية 🔒</button>
+  <audio id="bgAudio" preload="metadata" loop playsinline></audio>
 
   <script>
     const STORAGE_KEY = 'december_and_you_sender_state_v1';
+    const ARCHIVE_STORAGE_KEY = 'december_and_you_archive_draft_v1';
+
+    // === بداية أرشيف الذكريات (استبدل السطر بين العلامتين) ===
+    const DEFAULT_ARCHIVE = [];
+    // === نهاية أرشيف الذكريات ===
+
+    const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
     const DEFAULT_STATE = {
       unlockedStars: 2,
+      drawingUrl: 'portrait.jpg',
+      drawingMode: 'gate',
+      drawingHint: 'امسحي الغبار برفق…',
+      drawingCaption: 'هكذا أراكِ حين يسكن الليل — d & m ✦',
       starMessages: ['', '', '', '', '', ''],
       lockedStarMessage: '🔒 هذه النجمة مقفولة حالياً — تفتح لما توصلك النسخة الجديدة بعد ما تكمّلي رسائلك.',
       finalGateMessage: 'انفتحت البوابة أخيراً.. شكراً لكل رسالة أهديتِني إياها، أنتِ أجمل ما حدث في ديسمبر وكل عمري — d & m ✦',
@@ -493,13 +1059,25 @@
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    let isRecipientLink = false;
+    let isRecipientMode = false;
+    let archiveItems = [];
+    let currentArchiveIndex = -1;
+    let gateUnlockedOnce = false;
     const litStars = new Set();
+
     const audioEl = document.getElementById('bgAudio');
     const toggleAudioBtn = document.getElementById('toggleAudioBtn');
     const poemAudioStatus = document.getElementById('poemAudioStatus');
+    const drawingTriggerBtn = document.getElementById('drawingTriggerBtn');
+    const openHiddenGiftBtn = document.getElementById('openHiddenGiftBtn');
+    const openArchiveFromLetterBtn = document.getElementById('openArchiveFromLetterBtn');
 
-    /* شاشة التحميل */
+    function getTodayArabicDate() {
+      const d = new Date();
+      return `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    /* === شاشة التحميل === */
     const preloaderEl = document.getElementById('preloaderScreen');
     const preloaderFill = document.getElementById('preloaderFill');
     const preloaderPercent = document.getElementById('preloaderPercent');
@@ -522,7 +1100,7 @@
 
     function startPreloader() {
       const tracker = { done: false, startTime: Date.now(), loaded: 0 };
-      const total = stageImages.length + 1;
+      const total = stageImages.length + 2;
       const tick = () => {
         if (tracker.done) return;
         tracker.loaded = Math.min(total, tracker.loaded + 1);
@@ -536,17 +1114,22 @@
         if (img.complete) settle();
         else { img.addEventListener('load', settle, { once: true }); img.addEventListener('error', tick, { once: true }); }
       });
+
+      const preloadDrawing = new Image();
+      preloadDrawing.onload = tick;
+      preloadDrawing.onerror = tick;
+      preloadDrawing.src = (state.drawingUrl || 'portrait.jpg').trim();
+
       const fontsReady = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]) : Promise.resolve();
       fontsReady.then(tick);
       setTimeout(() => finishPreloader(tracker), 12000);
     }
 
-    /* نجوم القصيدة */
+    /* === نجوم الخلفية المتحركة === */
     const poemModalEl = document.getElementById('modalPoem');
+    const drawingModalEl = document.getElementById('modalDrawing');
+    const archiveModalEl = document.getElementById('modalArchive');
     const poemScrollEl = document.getElementById('poemScrollBody');
-    const planeSlow = document.getElementById('starPlaneSlow');
-    const planeMedium = document.getElementById('starPlaneMedium');
-    const planeFast = document.getElementById('starPlaneFast');
 
     function populateStarPlane(planeEl, count, minSize, maxSize, crossChance) {
       planeEl.innerHTML = '';
@@ -566,13 +1149,24 @@
       planeEl.appendChild(frag);
     }
 
-    function buildPoemStars() { populateStarPlane(planeSlow, 22, 1.4, 2.0, 0.08); populateStarPlane(planeMedium, 18, 1.8, 2.6, 0.14); populateStarPlane(planeFast, 12, 2.2, 3.2, 0.22); }
-    function clearPoemStars() { planeSlow.innerHTML = ''; planeMedium.innerHTML = ''; planeFast.innerHTML = ''; }
+    function fillStarSet(prefix) {
+      populateStarPlane(document.getElementById(prefix + 'Slow'), 22, 1.4, 2.0, 0.08);
+      populateStarPlane(document.getElementById(prefix + 'Medium'), 18, 1.8, 2.6, 0.14);
+      populateStarPlane(document.getElementById(prefix + 'Fast'), 12, 2.2, 3.2, 0.22);
+    }
 
-    /* الصوت */
+    function clearStarSet(prefix) {
+      ['Slow', 'Medium', 'Fast'].forEach((k) => { document.getElementById(prefix + k).innerHTML = ''; });
+    }
+
+    /* === الصوت === */
+    let pendingAutoPlay = false;
+    let firstInteractionAudioArmed = false;
+
     function syncAudioSource() {
-      const targetUrl = (state.audioUrl || 'song.mp3').trim();
-      if (audioEl.getAttribute('src') !== targetUrl) {
+      const rawUrl = (state.audioUrl || 'song.mp3').trim();
+      const targetUrl = new URL(rawUrl, window.location.href).href;
+      if (audioEl.src !== targetUrl) {
         audioEl.src = targetUrl;
         audioEl.load();
       }
@@ -581,18 +1175,51 @@
 
     async function playPoemAudio() {
       syncAudioSource();
+      poemAudioStatus.textContent = audioEl.readyState < 2 ? 'جارٍ تجهيز اللحن...' : '';
+      if (audioEl.readyState < 2) pendingAutoPlay = true;
       try {
         await audioEl.play();
+        pendingAutoPlay = false;
         toggleAudioBtn.textContent = 'إيقاف اللحن';
         poemAudioStatus.textContent = '';
+        return true;
       } catch (_) {
         toggleAudioBtn.textContent = 'تشغيل اللحن ♪';
-        poemAudioStatus.textContent = 'اضغطي على «تشغيل اللحن ♪» لتشغيل الصوت (تأكدي من وجود ملف song.mp3).';
+        if (poemModalEl.classList.contains('open')) {
+          poemAudioStatus.textContent = 'اضغطي على «تشغيل اللحن ♪» لتشغيل الصوت.';
+        }
+        return false;
       }
+    }
+
+    audioEl.addEventListener('canplay', async () => {
+      if (!pendingAutoPlay) return;
+      try {
+        await audioEl.play();
+        pendingAutoPlay = false;
+        toggleAudioBtn.textContent = 'إيقاف اللحن';
+        poemAudioStatus.textContent = '';
+      } catch (_) {}
+    });
+
+    function armFirstInteractionAudio() {
+      if (firstInteractionAudioArmed) return;
+      firstInteractionAudioArmed = true;
+      const unlock = async () => {
+        if (document.body.classList.contains('is-loading')) return;
+        const played = await playPoemAudio();
+        if (played || !audioEl.paused) {
+          document.removeEventListener('pointerdown', unlock, true);
+          document.removeEventListener('keydown', unlock, true);
+        }
+      };
+      document.addEventListener('pointerdown', unlock, true);
+      document.addEventListener('keydown', unlock, true);
     }
 
     toggleAudioBtn.addEventListener('click', async () => {
       if (!audioEl.paused) {
+        pendingAutoPlay = false;
         audioEl.pause();
         toggleAudioBtn.textContent = 'تشغيل اللحن ♪';
       } else {
@@ -601,32 +1228,747 @@
     });
 
     audioEl.addEventListener('error', () => {
+      pendingAutoPlay = false;
       toggleAudioBtn.textContent = 'تشغيل اللحن ♪';
       poemAudioStatus.textContent = 'تعذّر العثور على ملف الصوت المحدد.';
     });
 
+    /* === النوافذ المنبثقة === */
     function openModal(id) {
       document.getElementById(id).classList.add('open');
       if (id === 'modalLetter') {
+        updateArchiveEntryButton();
         document.querySelectorAll('#modalLetter .sig-path').forEach((p) => { p.classList.remove('drawn'); void p.offsetWidth; p.classList.add('drawn'); });
       }
       if (id === 'modalStars') resetStarMap();
-      if (id === 'modalPoem') { poemScrollEl.scrollTop = 0; buildPoemStars(); }
+      if (id === 'modalPoem') { poemScrollEl.scrollTop = 0; fillStarSet('starPlane'); }
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
-      if (id === 'modalPoem') clearPoemStars();
+      if (id === 'modalPoem') clearStarSet('starPlane');
+      if (id === 'modalDrawing') clearStarSet('drawPlane');
+      if (id === 'modalArchive') clearStarSet('archivePlane');
     }
 
     document.querySelectorAll('.modal-overlay').forEach((ov) => ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(ov.id); }));
 
     async function openPoemAndMusic() {
       openModal('modalPoem');
-      await playPoemAudio();
+      if (audioEl.paused) await playPoemAudio();
+      else toggleAudioBtn.textContent = 'إيقاف اللحن';
     }
 
-    /* النجوم التفاعلية */
+    /* === أرشيف الذكريات (مدمج داخل index.html + استيراد من الرابط + عرض بـ 3 تبويبات) === */
+    const archiveFeedback = document.getElementById('archiveFeedback');
+    const archiveEditorList = document.getElementById('archiveEditorList');
+    const archiveSnippetOutput = document.getElementById('archiveSnippetOutput');
+    const archiveListView = document.getElementById('archiveListView');
+    const archiveDetailView = document.getElementById('archiveDetailView');
+    const archiveBackToListBtn = document.getElementById('archiveBackToListBtn');
+    const archiveScrollBody = document.getElementById('archiveScrollBody');
+
+    function trimBlankEdges(lines) {
+      const cleaned = lines.map((s) => String(s ?? '').trim());
+      while (cleaned.length && !cleaned[0]) cleaned.shift();
+      while (cleaned.length && !cleaned[cleaned.length - 1]) cleaned.pop();
+      return cleaned;
+    }
+
+    function normalizeArchiveEntry(raw, fallbackDate) {
+      if (!raw || typeof raw !== 'object') return null;
+      const letterLines = Array.isArray(raw.letterLines)
+        ? raw.letterLines.map((s) => String(s ?? '').trim()).filter(Boolean)
+        : (typeof raw.letterLines === 'string' ? raw.letterLines.split('\n').map((s) => s.trim()).filter(Boolean) : []);
+      const poemLines = Array.isArray(raw.poemLines)
+        ? trimBlankEdges(raw.poemLines)
+        : (typeof raw.poemLines === 'string' ? trimBlankEdges(raw.poemLines.replace(/\r/g, '').split('\n')) : []);
+      const poemTitle = String(raw.poemTitle || '').trim();
+      const secretNote = String(raw.secretNote || '').trim();
+
+      const hasLetter = letterLines.length > 0;
+      const hasPoem = poemLines.some((l) => l.length > 0);
+      const hasSecret = secretNote.length > 0;
+      if (!hasLetter && !hasPoem && !hasSecret) return null;
+
+      const date = String(raw.date || fallbackDate || getTodayArabicDate()).trim();
+      const autoTitle = poemTitle || (letterLines[0] ? letterLines[0].slice(0, 36) : 'ذكرى محفوظة');
+      const title = String(raw.title || autoTitle).trim();
+      const id = String(raw.id || ('mem-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)));
+
+      return { id, date, title, letterLines, poemTitle: poemTitle || (hasPoem ? 'قصيدة' : ''), poemLines, secretNote };
+    }
+
+    function parseEmbeddedArchive() {
+      return Array.isArray(DEFAULT_ARCHIVE)
+        ? DEFAULT_ARCHIVE.map((e) => normalizeArchiveEntry(e)).filter(Boolean)
+        : [];
+    }
+
+    function buildArchiveJsSnippet() {
+      const safeJson = JSON.stringify(archiveItems, null, 2).replace(/<\/script/gi, '<\\/script');
+      return `const DEFAULT_ARCHIVE = ${safeJson};`;
+    }
+
+    function entryFingerprint(item) {
+      return JSON.stringify({
+        l: item.letterLines || [],
+        pt: item.poemTitle || '',
+        p: item.poemLines || [],
+        s: item.secretNote || ''
+      });
+    }
+
+    function saveArchiveDraftLocal() {
+      try { localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(archiveItems)); } catch (_) {}
+    }
+
+    function loadArchiveDraftLocal() {
+      try {
+        const raw = localStorage.getItem(ARCHIVE_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.map((e) => normalizeArchiveEntry(e)).filter(Boolean) : null;
+      } catch (_) { return null; }
+    }
+
+    function setArchiveFeedback(msg) {
+      archiveFeedback.textContent = msg;
+    }
+
+    function updateArchiveEntryButton() {
+      const count = archiveItems.length;
+      const show = count > 0 || !isRecipientMode;
+      openArchiveFromLetterBtn.classList.toggle('is-visible', show);
+      openArchiveFromLetterBtn.textContent = count > 0 ? `أرشيف الذكريات (${count}) ✦` : 'أرشيف الذكريات ✦';
+    }
+
+    function renderArchiveEditorList() {
+      archiveEditorList.innerHTML = '';
+      archiveSnippetOutput.value = buildArchiveJsSnippet();
+
+      if (!archiveItems.length) {
+        const empty = document.createElement('p');
+        empty.className = 'editor-hint';
+        empty.style.margin = '4px 0';
+        empty.textContent = 'الأرشيف فارغ حالياً — الصق رابطاً قديماً أو اضغط «أرشفة المحتوى الحالي».';
+        archiveEditorList.appendChild(empty);
+        return;
+      }
+
+      archiveItems.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'archive-editor-item';
+
+        const info = document.createElement('div');
+        info.className = 'archive-editor-info';
+
+        const name = document.createElement('div');
+        name.className = 'archive-editor-name';
+        name.textContent = item.title;
+
+        const parts = [];
+        if (item.letterLines.length) parts.push(`رسالة (${item.letterLines.length})`);
+        if (item.poemLines.some(Boolean)) parts.push('قصيدة');
+        if (item.secretNote) parts.push('همسة');
+
+        const meta = document.createElement('div');
+        meta.className = 'archive-editor-meta';
+        meta.textContent = `${item.date} · ${parts.join(' · ')}`;
+
+        info.appendChild(name);
+        info.appendChild(meta);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'archive-editor-del';
+        delBtn.textContent = 'حذف';
+        delBtn.onclick = () => {
+          archiveItems.splice(idx, 1);
+          saveArchiveDraftLocal();
+          renderArchiveEditorList();
+          updateArchiveEntryButton();
+          setArchiveFeedback('تم حذف الذكرى محلياً — انسخ كود الأرشيف وحدّث السطر داخل index.html.');
+        };
+
+        row.appendChild(info);
+        row.appendChild(delBtn);
+        archiveEditorList.appendChild(row);
+      });
+    }
+
+    function decodeHashString(rawInput) {
+      const text = String(rawInput || '').trim();
+      const match = text.match(/#data=([^\s&]+)/);
+      const token = match ? match[1] : (text.startsWith('data=') ? text.slice(5) : null);
+      if (!token) return null;
+      const tryDecode = (b64) => {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      };
+      try { return tryDecode(decodeURIComponent(token)); }
+      catch (_) {
+        try { return tryDecode(token); } catch (__) { return null; }
+      }
+    }
+
+    function addEntryToArchive(entry, sourceLabel) {
+      if (!entry) {
+        setArchiveFeedback('لم يتم العثور على رسالة أو قصيدة أو همسة صالحة.');
+        return false;
+      }
+      const fp = entryFingerprint(entry);
+      if (archiveItems.some((existing) => entryFingerprint(existing) === fp)) {
+        setArchiveFeedback('هذه النسخة موجودة مسبقاً في الأرشيف.');
+        return false;
+      }
+      archiveItems.unshift(entry);
+      saveArchiveDraftLocal();
+      renderArchiveEditorList();
+      updateArchiveEntryButton();
+
+      const parts = [];
+      if (entry.letterLines.length) parts.push(`رسالة ${entry.letterLines.length} أسطر`);
+      if (entry.poemLines.some(Boolean)) parts.push(`قصيدة: ${entry.poemTitle}`);
+      if (entry.secretNote) parts.push('همسة موجودة');
+      setArchiveFeedback(`تمت الأرشفة من ${sourceLabel}: ${parts.join(' · ')}. الآن اضغط «نسخ كود الأرشيف» واستبدل السطر داخل index.html.`);
+      return true;
+    }
+
+    document.getElementById('importArchiveBtn').addEventListener('click', () => {
+      const rawUrl = document.getElementById('importArchiveUrlInput').value.trim();
+      const dateVal = document.getElementById('archiveDateInput').value.trim() || getTodayArabicDate();
+      const titleVal = document.getElementById('archiveTitleInput').value.trim();
+      if (!rawUrl) {
+        setArchiveFeedback('الصق رابط النسخة القديمة أولاً (يجب أن يحتوي على #data=).');
+        return;
+      }
+      const decoded = decodeHashString(rawUrl);
+      if (!decoded) {
+        setArchiveFeedback('الرابط لا يحتوي على #data= صالح أو قد يكون مقصوصاً.');
+        return;
+      }
+      const entry = normalizeArchiveEntry({
+        date: dateVal,
+        title: titleVal,
+        letterLines: decoded.letterLines,
+        poemTitle: decoded.poemTitle,
+        poemLines: decoded.poemLines,
+        secretNote: decoded.secretNote
+      }, dateVal);
+      if (addEntryToArchive(entry, 'الرابط القديم')) {
+        document.getElementById('importArchiveUrlInput').value = '';
+        document.getElementById('archiveTitleInput').value = '';
+      }
+    });
+
+    document.getElementById('archiveCurrentBtn').addEventListener('click', () => {
+      const dateVal = document.getElementById('archiveDateInput').value.trim() || getTodayArabicDate();
+      const titleVal = document.getElementById('archiveTitleInput').value.trim();
+      const entry = normalizeArchiveEntry({
+        date: dateVal,
+        title: titleVal,
+        letterLines: document.getElementById('letterLinesInput').value.split('\n'),
+        poemTitle: document.getElementById('poemTitleInput').value,
+        poemLines: document.getElementById('poemLinesInput').value.replace(/\r/g, '').split('\n'),
+        secretNote: document.getElementById('secretNoteInput').value
+      }, dateVal);
+      if (addEntryToArchive(entry, 'المحتوى الحالي')) {
+        document.getElementById('archiveTitleInput').value = '';
+      }
+    });
+
+    document.getElementById('copyArchiveCodeBtn').addEventListener('click', async () => {
+      const snippet = buildArchiveJsSnippet();
+      archiveSnippetOutput.value = snippet;
+      try {
+        await navigator.clipboard.writeText(snippet);
+        setArchiveFeedback('تم نسخ الكود — افتح index.html على GitHub واستبدل السطر بين علامتَي بداية/نهاية أرشيف الذكريات ثم اضغط Commit.');
+      } catch (_) {
+        archiveSnippetOutput.focus();
+        archiveSnippetOutput.select();
+        setArchiveFeedback('تم تحديد الكود داخل المربع — اضغط نسخ يدوياً ثم استبدل السطر داخل index.html.');
+      }
+    });
+
+    document.getElementById('syncArchiveBtn').addEventListener('click', () => {
+      archiveItems = parseEmbeddedArchive();
+      saveArchiveDraftLocal();
+      renderArchiveEditorList();
+      updateArchiveEntryButton();
+      setArchiveFeedback(`تمت المزامنة مع المحفوظ في index.html (${archiveItems.length} ذكرى).`);
+    });
+
+    function initArchive() {
+      const embedded = parseEmbeddedArchive();
+      if (isRecipientMode) {
+        archiveItems = embedded;
+      } else {
+        const localDraft = loadArchiveDraftLocal();
+        archiveItems = localDraft !== null ? localDraft : embedded;
+      }
+      renderArchiveEditorList();
+      updateArchiveEntryButton();
+    }
+
+    function openArchiveModal() {
+      closeModal('modalLetter');
+      closeModal('modalEditor');
+      showArchiveListView();
+      archiveModalEl.classList.add('open');
+      fillStarSet('archivePlane');
+    }
+
+    function showArchiveListView() {
+      currentArchiveIndex = -1;
+      archiveListView.style.display = 'block';
+      archiveDetailView.style.display = 'none';
+      archiveBackToListBtn.style.display = 'none';
+      archiveScrollBody.scrollTop = 0;
+
+      const listEl = document.getElementById('archiveListContainer');
+      const subEl = document.getElementById('archiveSubtitle');
+      listEl.innerHTML = '';
+
+      if (!archiveItems.length) {
+        subEl.textContent = 'لم تُضَف ذكريات بعد';
+        const empty = document.createElement('div');
+        empty.className = 'archive-empty-state';
+        empty.textContent = isRecipientMode
+          ? 'لا توجد ذكريات مؤرشفة حالياً — ستظهر هنا عند إضافة أول نسخة.'
+          : 'أضف أول نسخة قديمة من «تخصيص ← أرشيف الذكريات» ثم انسخ الكود إلى DEFAULT_ARCHIVE داخل index.html.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      subEl.textContent = `${archiveItems.length} من الذكريات المحفوظة — اختاري أي نسخة لقراءتها`;
+      archiveItems.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'archive-memory-card';
+        card.onclick = () => openArchiveDetail(idx);
+
+        const top = document.createElement('div');
+        top.className = 'archive-card-top';
+
+        const title = document.createElement('span');
+        title.className = 'archive-card-title';
+        title.textContent = item.title;
+
+        const date = document.createElement('span');
+        date.className = 'archive-card-date';
+        date.textContent = item.date;
+
+        top.appendChild(title);
+        top.appendChild(date);
+
+        const snippetText = item.letterLines[0] || item.poemLines.find(Boolean) || item.secretNote || '';
+        const snippet = document.createElement('div');
+        snippet.className = 'archive-card-snippet';
+        snippet.textContent = snippetText;
+
+        const badges = document.createElement('div');
+        badges.className = 'archive-card-badges';
+        if (item.letterLines.length) {
+          const b = document.createElement('span'); b.className = 'archive-badge'; b.textContent = 'الرسالة'; badges.appendChild(b);
+        }
+        if (item.poemLines.some(Boolean)) {
+          const b = document.createElement('span'); b.className = 'archive-badge'; b.textContent = 'القصيدة'; badges.appendChild(b);
+        }
+        if (item.secretNote) {
+          const b = document.createElement('span'); b.className = 'archive-badge'; b.textContent = 'الهمسة'; badges.appendChild(b);
+        }
+
+        card.appendChild(top);
+        card.appendChild(snippet);
+        card.appendChild(badges);
+        listEl.appendChild(card);
+      });
+    }
+
+    function openArchiveDetail(idx) {
+      if (idx < 0 || idx >= archiveItems.length) return;
+      currentArchiveIndex = idx;
+      const item = archiveItems[idx];
+
+      archiveListView.style.display = 'none';
+      archiveDetailView.style.display = 'block';
+      archiveBackToListBtn.style.display = 'inline-flex';
+      archiveScrollBody.scrollTop = 0;
+
+      document.getElementById('archiveDetailTitle').textContent = item.title;
+      document.getElementById('archiveDetailDate').textContent = item.date;
+
+      const lCont = document.getElementById('archiveLetterLines');
+      lCont.innerHTML = '';
+      item.letterLines.forEach((line) => {
+        const p = document.createElement('p');
+        p.className = 'verse-line';
+        p.textContent = line;
+        lCont.appendChild(p);
+      });
+
+      document.getElementById('archivePoemTitle').textContent = item.poemTitle || 'قصيدة';
+      const pCont = document.getElementById('archivePoemLines');
+      pCont.innerHTML = '';
+      item.poemLines.forEach((line) => {
+        if (!line.trim()) {
+          const gap = document.createElement('div');
+          gap.className = 'poem-stanza-gap';
+          pCont.appendChild(gap);
+          return;
+        }
+        const p = document.createElement('p');
+        p.className = 'verse-line';
+        p.textContent = line;
+        pCont.appendChild(p);
+      });
+
+      document.getElementById('archiveSecretText').textContent = item.secretNote || '';
+
+      const hasLetter = item.letterLines.length > 0;
+      const hasPoem = item.poemLines.some(Boolean);
+      const hasSecret = Boolean(item.secretNote);
+      document.getElementById('archiveTabLetter').style.display = hasLetter ? 'inline-flex' : 'none';
+      document.getElementById('archiveTabPoem').style.display = hasPoem ? 'inline-flex' : 'none';
+      document.getElementById('archiveTabSecret').style.display = hasSecret ? 'inline-flex' : 'none';
+
+      const prevBtn = document.getElementById('archivePrevBtn');
+      const nextBtn = document.getElementById('archiveNextBtn');
+      prevBtn.disabled = idx >= archiveItems.length - 1;
+      nextBtn.disabled = idx <= 0;
+      document.getElementById('archiveCounterText').textContent = `${idx + 1} / ${archiveItems.length}`;
+
+      const firstTab = hasLetter ? 'letter' : (hasPoem ? 'poem' : 'secret');
+      switchArchiveTab(firstTab);
+    }
+
+    function switchArchiveTab(tabName) {
+      const map = {
+        letter: { btn: 'archiveTabLetter', panel: 'archivePanelLetter' },
+        poem: { btn: 'archiveTabPoem', panel: 'archivePanelPoem' },
+        secret: { btn: 'archiveTabSecret', panel: 'archivePanelSecret' }
+      };
+      Object.keys(map).forEach((k) => {
+        document.getElementById(map[k].btn).classList.toggle('is-active', k === tabName);
+        document.getElementById(map[k].panel).classList.toggle('is-active', k === tabName);
+      });
+      if (tabName === 'letter') {
+        document.querySelectorAll('#archivePanelLetter .sig-path').forEach((p) => {
+          p.classList.remove('drawn');
+          void p.offsetWidth;
+          p.classList.add('drawn');
+        });
+      }
+      archiveScrollBody.scrollTop = 0;
+    }
+
+    openArchiveFromLetterBtn.addEventListener('click', openArchiveModal);
+    document.getElementById('previewArchiveBtn').addEventListener('click', openArchiveModal);
+    archiveBackToListBtn.addEventListener('click', showArchiveListView);
+    document.getElementById('archivePrevBtn').addEventListener('click', () => {
+      if (currentArchiveIndex < archiveItems.length - 1) openArchiveDetail(currentArchiveIndex + 1);
+    });
+    document.getElementById('archiveNextBtn').addEventListener('click', () => {
+      if (currentArchiveIndex > 0) openArchiveDetail(currentArchiveIndex - 1);
+    });
+    document.getElementById('archiveCopyPoemBtn').addEventListener('click', async () => {
+      const item = archiveItems[currentArchiveIndex];
+      if (!item) return;
+      try {
+        await navigator.clipboard.writeText((item.poemTitle ? item.poemTitle + '\n\n' : '') + item.poemLines.join('\n'));
+        const btn = document.getElementById('archiveCopyPoemBtn');
+        btn.textContent = 'تم النسخ';
+        setTimeout(() => { btn.textContent = 'نسخ القصيدة'; }, 1500);
+      } catch (_) {}
+    });
+
+    /* === اللوحة المخفية وطبقة المسح التفاعلية === */
+    const drawingImg = document.getElementById('drawingImg');
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+    const drawingMissingNote = document.getElementById('drawingMissingNote');
+    const drawingMissingFile = document.getElementById('drawingMissingFile');
+    const drawingProgressRow = document.getElementById('drawingProgressRow');
+    const drawingProgressFill = document.getElementById('drawingProgressFill');
+    const drawingProgressText = document.getElementById('drawingProgressText');
+    const drawingRevealFooter = document.getElementById('drawingRevealFooter');
+    const drawingCaptionDisplay = document.getElementById('drawingCaptionDisplay');
+    const drawingSubText = document.getElementById('drawingSubText');
+
+    let isScratching = false;
+    let isDrawingRevealed = false;
+    let lastScratchX = 0;
+    let lastScratchY = 0;
+    let lastPctCheck = 0;
+    let canvasCssW = 0;
+    let canvasCssH = 0;
+
+    function updateDrawingTrigger() {
+      const unlocked = state.drawingMode === 'direct' || gateUnlockedOnce;
+      drawingTriggerBtn.textContent = unlocked ? 'اكشفي اللوحة ✦' : 'لوحة مخفية 🔒';
+    }
+
+    function openDrawingModal() {
+      closeModal('modalStars');
+      drawingCaptionDisplay.textContent = state.drawingCaption || DEFAULT_STATE.drawingCaption;
+      drawingMissingFile.textContent = state.drawingUrl || 'portrait.jpg';
+      drawingSubText.textContent = 'امسحي الغبار برفق بإصبعكِ أو الماوس لتظهر';
+      isDrawingRevealed = false;
+      scratchCanvas.classList.remove('is-cleared');
+      scratchCanvas.style.display = 'block';
+      drawingRevealFooter.classList.remove('is-revealed');
+      drawingProgressRow.style.display = 'flex';
+      drawingProgressFill.style.width = '0%';
+      drawingProgressText.textContent = 'تم الكشف: 0%';
+      document.querySelectorAll('#modalDrawing .sig-path-gold').forEach((p) => p.classList.remove('drawn'));
+
+      drawingModalEl.classList.add('open');
+      fillStarSet('drawPlane');
+
+      const rawUrl = (state.drawingUrl || 'portrait.jpg').trim();
+      const targetUrl = new URL(rawUrl, window.location.href).href;
+
+      const onReady = () => {
+        if (drawingImg.naturalWidth > 0) {
+          drawingImg.style.display = 'block';
+          drawingMissingNote.style.display = 'none';
+          requestAnimationFrame(() => requestAnimationFrame(initScratchLayer));
+        } else {
+          showMissingDrawing();
+        }
+      };
+
+      const showMissingDrawing = () => {
+        drawingImg.style.display = 'none';
+        scratchCanvas.style.display = 'none';
+        drawingProgressRow.style.display = 'none';
+        drawingMissingNote.style.display = 'block';
+        drawingSubText.textContent = 'أضف ملف الرسمة لعرضها هنا';
+      };
+
+      if (drawingImg.src !== targetUrl) {
+        drawingMissingNote.style.display = 'none';
+        drawingImg.style.display = 'block';
+        drawingImg.onload = onReady;
+        drawingImg.onerror = showMissingDrawing;
+        drawingImg.src = targetUrl;
+      } else if (drawingImg.complete) {
+        onReady();
+      } else {
+        drawingImg.onload = onReady;
+        drawingImg.onerror = showMissingDrawing;
+      }
+    }
+
+    function initScratchLayer() {
+      const rect = drawingImg.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasCssW = Math.round(rect.width);
+      canvasCssH = Math.round(rect.height);
+      scratchCanvas.width = Math.floor(canvasCssW * dpr);
+      scratchCanvas.height = Math.floor(canvasCssH * dpr);
+      scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      paintCharcoalDust(canvasCssW, canvasCssH);
+      isDrawingRevealed = false;
+      scratchCanvas.classList.remove('is-cleared');
+      drawingProgressFill.style.width = '0%';
+      drawingProgressText.textContent = 'تم الكشف: 0%';
+    }
+
+    function paintCharcoalDust(w, h) {
+      scratchCtx.globalCompositeOperation = 'source-over';
+      scratchCtx.clearRect(0, 0, w, h);
+
+      const bg = scratchCtx.createRadialGradient(w * 0.5, h * 0.44, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+      bg.addColorStop(0, '#241c16');
+      bg.addColorStop(0.65, '#15100c');
+      bg.addColorStop(1, '#0d0907');
+      scratchCtx.fillStyle = bg;
+      scratchCtx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 26; i++) {
+        const rx = Math.random() * w;
+        const ry = Math.random() * h;
+        const rad = 28 + Math.random() * 88;
+        const mist = scratchCtx.createRadialGradient(rx, ry, 2, rx, ry, rad);
+        const warm = i % 3 === 0 ? 'rgba(206, 179, 130, 0.055)' : 'rgba(92, 74, 58, 0.08)';
+        mist.addColorStop(0, warm);
+        mist.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        scratchCtx.fillStyle = mist;
+        scratchCtx.beginPath();
+        scratchCtx.arc(rx, ry, rad, 0, Math.PI * 2);
+        scratchCtx.fill();
+      }
+
+      const dotCount = Math.min(1100, Math.floor((w * h) / 140));
+      for (let i = 0; i < dotCount; i++) {
+        const px = Math.random() * w;
+        const py = Math.random() * h;
+        const ps = Math.random() < 0.85 ? 1 : 1.7;
+        scratchCtx.fillStyle = Math.random() < 0.42 ? 'rgba(222, 198, 155, 0.14)' : 'rgba(10, 7, 5, 0.35)';
+        scratchCtx.fillRect(px, py, ps, ps);
+      }
+
+      scratchCtx.strokeStyle = 'rgba(206, 179, 130, 0.24)';
+      scratchCtx.lineWidth = 1;
+      scratchCtx.strokeRect(10, 10, w - 20, h - 20);
+
+      const hint = (state.drawingHint || DEFAULT_STATE.drawingHint).trim();
+      if (hint) {
+        scratchCtx.save();
+        scratchCtx.fillStyle = 'rgba(235, 224, 204, 0.72)';
+        const fontSize = Math.max(17, Math.min(24, Math.round(w * 0.068)));
+        scratchCtx.font = `${fontSize}px Amiri, serif`;
+        scratchCtx.textAlign = 'center';
+        scratchCtx.textBaseline = 'middle';
+        scratchCtx.direction = 'rtl';
+        scratchCtx.fillText(hint, w / 2, h / 2 - 6, w - 42);
+        scratchCtx.fillStyle = 'rgba(206, 179, 130, 0.65)';
+        scratchCtx.font = '14px serif';
+        scratchCtx.fillText('✦', w / 2, h / 2 + 24);
+        scratchCtx.restore();
+      }
+    }
+
+    function eraseSoftDot(x, y, radius) {
+      const grad = scratchCtx.createRadialGradient(x, y, radius * 0.22, x, y, radius);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 1)');
+      grad.addColorStop(0.65, 'rgba(0, 0, 0, 0.85)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      scratchCtx.globalCompositeOperation = 'destination-out';
+      scratchCtx.fillStyle = grad;
+      scratchCtx.beginPath();
+      scratchCtx.arc(x, y, radius, 0, Math.PI * 2);
+      scratchCtx.fill();
+    }
+
+    function eraseStrokeTo(x, y) {
+      const radius = Math.max(22, Math.min(34, Math.round(canvasCssW * 0.088)));
+      const dx = x - lastScratchX;
+      const dy = y - lastScratchY;
+      const dist = Math.hypot(dx, dy);
+      const step = Math.max(4, radius * 0.28);
+      const count = Math.max(1, Math.ceil(dist / step));
+      for (let i = 1; i <= count; i++) {
+        const t = i / count;
+        eraseSoftDot(lastScratchX + dx * t, lastScratchY + dy * t, radius);
+      }
+      lastScratchX = x;
+      lastScratchY = y;
+    }
+
+    function getCanvasPoint(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function computeClearedPercent() {
+      const cw = scratchCanvas.width;
+      const ch = scratchCanvas.height;
+      if (!cw || !ch) return 0;
+      const data = scratchCtx.getImageData(0, 0, cw, ch).data;
+      const stride = Math.max(8, Math.floor(cw / 42));
+      let cleared = 0;
+      let total = 0;
+      for (let y = 0; y < ch; y += stride) {
+        const row = y * cw * 4;
+        for (let x = 0; x < cw; x += stride) {
+          total++;
+          if (data[row + x * 4 + 3] < 105) cleared++;
+        }
+      }
+      return total ? Math.round((cleared / total) * 100) : 0;
+    }
+
+    function completeReveal() {
+      if (isDrawingRevealed) return;
+      isDrawingRevealed = true;
+      scratchCanvas.classList.add('is-cleared');
+      drawingProgressFill.style.width = '100%';
+      drawingProgressText.textContent = 'اكتمل الكشف ✦';
+      drawingSubText.textContent = 'أخيراً… إليكِ اللوحة كما أراها';
+      drawingRevealFooter.classList.add('is-revealed');
+      setTimeout(() => {
+        document.querySelectorAll('#modalDrawing .sig-path-gold').forEach((p) => {
+          p.classList.remove('drawn');
+          void p.offsetWidth;
+          p.classList.add('drawn');
+        });
+      }, 300);
+    }
+
+    function updateScratchProgress(force) {
+      if (isDrawingRevealed) return;
+      const now = Date.now();
+      if (!force && now - lastPctCheck < 180) return;
+      lastPctCheck = now;
+      const pct = computeClearedPercent();
+      drawingProgressFill.style.width = Math.min(100, pct) + '%';
+      drawingProgressText.textContent = `تم الكشف: ${Math.min(100, pct)}%`;
+      if (pct >= 65) completeReveal();
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      if (isDrawingRevealed) return;
+      e.preventDefault();
+      isScratching = true;
+      scratchCanvas.setPointerCapture?.(e.pointerId);
+      const pt = getCanvasPoint(e);
+      lastScratchX = pt.x;
+      lastScratchY = pt.y;
+      eraseSoftDot(pt.x, pt.y, Math.max(22, Math.min(34, Math.round(canvasCssW * 0.088))));
+      updateScratchProgress(false);
+    });
+
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (!isScratching || isDrawingRevealed) return;
+      e.preventDefault();
+      const pt = getCanvasPoint(e);
+      eraseStrokeTo(pt.x, pt.y);
+      updateScratchProgress(false);
+    });
+
+    const endScratch = (e) => {
+      if (!isScratching) return;
+      isScratching = false;
+      try { scratchCanvas.releasePointerCapture?.(e.pointerId); } catch (_) {}
+      updateScratchProgress(true);
+    };
+    scratchCanvas.addEventListener('pointerup', endScratch);
+    scratchCanvas.addEventListener('pointercancel', endScratch);
+
+    document.getElementById('revealAllBtn').addEventListener('click', completeReveal);
+    document.getElementById('resetScratchBtn').addEventListener('click', () => {
+      if (drawingImg.naturalWidth <= 0) return;
+      drawingRevealFooter.classList.remove('is-revealed');
+      drawingSubText.textContent = 'امسحي الغبار برفق بإصبعكِ أو الماوس لتظهر';
+      initScratchLayer();
+    });
+
+    drawingTriggerBtn.addEventListener('click', () => {
+      if (state.drawingMode === 'direct' || gateUnlockedOnce) {
+        openDrawingModal();
+      } else {
+        openModal('modalStars');
+        showStarNotice('هذه اللوحة مخفية خلف بوابة النجوم — أضيئي النجوم الست لتنفتح لكِ ✦', false);
+      }
+    });
+
+    openHiddenGiftBtn.addEventListener('click', openDrawingModal);
+
+    window.addEventListener('resize', () => {
+      if (drawingModalEl.classList.contains('open') && !isDrawingRevealed && drawingImg.naturalWidth > 0) {
+        initScratchLayer();
+      }
+    });
+
+    /* === النجوم التفاعلية === */
     function showStarNotice(text, isComplete = false) {
       const stage = document.getElementById('starMessageStage'), el = document.getElementById('starMessageText');
       el.classList.add('switching');
@@ -653,9 +1995,14 @@
             initials.style.opacity = String(0.14 + count * 0.14);
             progress.textContent = `${count} من 6 نجوم مضيئة (المتاح حالياً: ${limit} من 6)`;
             if (count === 6) {
+              gateUnlockedOnce = true;
+              updateDrawingTrigger();
               for (let i = 0; i < 6; i++) { const l = document.getElementById('line-' + i + '-' + ((i + 1) % 6)); if (l) l.classList.add('connected'); }
               initials.classList.add('glow-max'); skyContainer.classList.remove('heart-complete'); void skyContainer.offsetWidth; skyContainer.classList.add('heart-complete');
-              progress.textContent = 'انفتحت البوابة ✦'; showStarNotice(state.finalGateMessage || DEFAULT_STATE.finalGateMessage, true); return;
+              progress.textContent = 'انفتحت البوابة ✦';
+              openHiddenGiftBtn.classList.add('is-visible');
+              showStarNotice(state.finalGateMessage || DEFAULT_STATE.finalGateMessage, true);
+              return;
             }
             if (customText) showStarNotice(`${customText} — باقي ${remaining} نجوم وتنفتح البوابة ✦`, false);
             else if (count === limit) showStarNotice(`أضأتِ كل النجوم المتاحة (${limit} من 6) — باقي ${remaining} نجوم وتنفتح البوابة عند وصول الرابط القادم.`, false);
@@ -667,18 +2014,34 @@
 
     function resetStarMap() {
       const limit = Math.max(1, Math.min(6, Number(state.unlockedStars) || 2));
+      const initials = document.getElementById('heartInitials');
+      if (gateUnlockedOnce && limit === 6) {
+        litStars.clear();
+        for (let i = 0; i < 6; i++) litStars.add(i);
+        document.querySelectorAll('.interactive-star').forEach((s) => s.classList.add('active'));
+        document.querySelectorAll('.constellation-line').forEach((l) => l.classList.add('connected'));
+        initials.classList.add('glow-max');
+        initials.style.opacity = '1';
+        document.getElementById('starProgress').textContent = 'انفتحت البوابة ✦';
+        document.getElementById('starMessageStage').classList.add('complete');
+        document.getElementById('starMessageText').textContent = state.finalGateMessage || DEFAULT_STATE.finalGateMessage;
+        openHiddenGiftBtn.classList.add('is-visible');
+        initStarMap();
+        return;
+      }
       litStars.clear();
       document.querySelectorAll('.interactive-star').forEach((s) => s.classList.remove('active'));
       document.querySelectorAll('.constellation-line').forEach((l) => l.classList.remove('connected'));
-      const initials = document.getElementById('heartInitials'); initials.classList.remove('glow-max'); initials.style.opacity = '0.14';
+      initials.classList.remove('glow-max'); initials.style.opacity = '0.14';
       document.getElementById('skyContainer').classList.remove('heart-complete');
       document.getElementById('starProgress').textContent = `0 من 6 نجوم مضيئة (المتاح حالياً: ${limit} من 6)`;
       document.getElementById('starMessageStage').classList.remove('complete');
       document.getElementById('starMessageText').textContent = 'اضغطي على النجوم المتاحة لإضاءتها...';
+      openHiddenGiftBtn.classList.toggle('is-visible', gateUnlockedOnce);
       initStarMap();
     }
 
-    /* الحفظ والروابط */
+    /* === الحفظ والروابط === */
     function encodeStateToHash(obj) {
       const bytes = new TextEncoder().encode(JSON.stringify(obj));
       let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); });
@@ -688,19 +2051,12 @@
     function decodeStateFromHash() {
       const hash = window.location.hash || '';
       if (!hash.startsWith('#data=')) return null;
-      try {
-        const bin = atob(decodeURIComponent(hash.slice(6)));
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return JSON.parse(new TextDecoder().decode(bytes));
-      } catch (_) { return null; }
+      return decodeHashString(hash);
     }
 
     function loadSavedSenderState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) { return null; }
+      try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; }
+      catch (_) { return null; }
     }
 
     function saveSenderState(obj) {
@@ -723,6 +2079,8 @@
       });
       syncAudioSource();
       initStarMap();
+      updateDrawingTrigger();
+      updateArchiveEntryButton();
       syncEditorFromState();
     }
 
@@ -731,6 +2089,13 @@
       const msgs = Array.isArray(state.starMessages) ? state.starMessages : ['', '', '', '', '', ''];
       document.getElementById('unlockedStarsRange').value = String(limit);
       document.getElementById('unlockedStarsLabel').textContent = String(limit);
+      if (!document.getElementById('archiveDateInput').value) {
+        document.getElementById('archiveDateInput').value = getTodayArabicDate();
+      }
+      document.getElementById('drawingUrlInput').value = state.drawingUrl || 'portrait.jpg';
+      document.getElementById('drawingModeSelect').value = state.drawingMode === 'direct' ? 'direct' : 'gate';
+      document.getElementById('drawingHintInput').value = state.drawingHint || DEFAULT_STATE.drawingHint;
+      document.getElementById('drawingCaptionInput').value = state.drawingCaption || DEFAULT_STATE.drawingCaption;
       for (let i = 0; i < 6; i++) document.getElementById('starMsg' + i).value = msgs[i] || '';
       document.getElementById('lockedStarMsgInput').value = state.lockedStarMessage || DEFAULT_STATE.lockedStarMessage;
       document.getElementById('finalGateMessageInput').value = state.finalGateMessage || DEFAULT_STATE.finalGateMessage;
@@ -747,6 +2112,14 @@
     document.getElementById('unlockedStarsRange').addEventListener('input', (e) => { document.getElementById('unlockedStarsLabel').textContent = e.target.value; });
     document.getElementById('lockedVolumeRange').addEventListener('input', (e) => { document.getElementById('volumeLabel').textContent = e.target.value + '%'; });
 
+    document.getElementById('previewDrawingBtn').addEventListener('click', () => {
+      state.drawingUrl = document.getElementById('drawingUrlInput').value.trim() || 'portrait.jpg';
+      state.drawingHint = document.getElementById('drawingHintInput').value.trim() || DEFAULT_STATE.drawingHint;
+      state.drawingCaption = document.getElementById('drawingCaptionInput').value.trim() || DEFAULT_STATE.drawingCaption;
+      closeModal('modalEditor');
+      openDrawingModal();
+    });
+
     document.getElementById('copyPoemBtn').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(state.poemTitle + '\n\n' + (state.poemLines || []).join('\n'));
@@ -757,6 +2130,10 @@
 
     document.getElementById('saveAndCopyLinkBtn').addEventListener('click', async () => {
       state.unlockedStars = Math.max(1, Math.min(6, Number(document.getElementById('unlockedStarsRange').value) || 2));
+      state.drawingUrl = document.getElementById('drawingUrlInput').value.trim() || 'portrait.jpg';
+      state.drawingMode = document.getElementById('drawingModeSelect').value === 'direct' ? 'direct' : 'gate';
+      state.drawingHint = document.getElementById('drawingHintInput').value.trim() || DEFAULT_STATE.drawingHint;
+      state.drawingCaption = document.getElementById('drawingCaptionInput').value.trim() || DEFAULT_STATE.drawingCaption;
       state.starMessages = [0, 1, 2, 3, 4, 5].map((i) => document.getElementById('starMsg' + i).value.trim());
       state.lockedStarMessage = document.getElementById('lockedStarMsgInput').value.trim() || DEFAULT_STATE.lockedStarMessage;
       state.finalGateMessage = document.getElementById('finalGateMessageInput').value.trim() || DEFAULT_STATE.finalGateMessage;
@@ -780,15 +2157,21 @@
     document.getElementById('resetSavedBtn').addEventListener('click', () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      gateUnlockedOnce = false;
       renderAll();
-      alert('تمت استعادة الإعدادات الافتراضية.');
+      alert('تمت استعادة الإعدادات الافتراضية (الأرشيف محفوظ ولم يُحذف).');
     });
 
-    /* أثر اللمس والكولاج */
+    /* === أثر اللمس والكولاج === */
     const trail = document.getElementById('touchTrail');
     let last = 0;
     window.addEventListener('pointermove', (e) => {
-      if (document.body.classList.contains('is-loading') || poemModalEl.classList.contains('open')) return;
+      if (
+        document.body.classList.contains('is-loading') ||
+        poemModalEl.classList.contains('open') ||
+        drawingModalEl.classList.contains('open') ||
+        archiveModalEl.classList.contains('open')
+      ) return;
       const now = Date.now(); if (now - last < 45) return; last = now;
       const p = document.createElement('span'); p.className = 'trail-particle';
       const size = 5 + Math.random() * 6; p.style.width = size + 'px'; p.style.height = size + 'px'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
@@ -825,14 +2208,14 @@
       stage.style.cursor = hit ? 'pointer' : 'default';
     });
 
-    /* تهيئة الحالة حسب نوع الرابط */
+    /* === تهيئة الحالة حسب نوع الرابط === */
     const params = new URLSearchParams(window.location.search);
     const forceEdit = params.get('edit') === '1' || window.location.hash === '#edit';
     const hashState = decodeStateFromHash();
     const savedState = loadSavedSenderState();
 
     if (hashState && !forceEdit) {
-      isRecipientLink = true;
+      isRecipientMode = true;
       document.body.classList.add('is-recipient');
       state = Object.assign({}, DEFAULT_STATE, hashState);
     } else if (savedState) {
@@ -840,6 +2223,8 @@
     }
 
     renderAll();
+    initArchive();
+    armFirstInteractionAudio();
     startPreloader();
   </script>
 </body>
